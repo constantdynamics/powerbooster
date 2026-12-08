@@ -6,7 +6,7 @@ een ruimte-label, een volgnummer en onleesbare blobs.
 
 Code: `app/src/main/java/nl/constantdynamics/powerbooster/tablet/`. `PbLan.kt` en `Wire.kt` zijn, op de
 package-naam na, gelijk aan die in `sync/lan/` van de [Tep-repo](https://github.com/constantdynamics/tep), en
-beide hebben dezelfde testwaarden (onderaan). Het origineel van deze tekst staat in Tep's `docs/PROTOCOL.md` §8.
+beide hebben dezelfde testwaarden (onderaan). Het origineel van deze tekst staat in Tep's `docs/PROTOCOL.md` §9.
 
 ## Sleutels en koppelen
 
@@ -95,7 +95,7 @@ Verzoek (`req`), de dag zoals de telefoon hem toont, met alle teksten al in het 
 Antwoord (`res`), wat er op de tablet is aangetikt en wat de telefoon nog niet heeft bevestigd:
 
 ```json
-{"actions":[{"id":"a2","type":"done","momentId":"coffee-1","date":"2026-12-08","at":1765185300000}],"tep":"1.4.0"}
+{"actions":[{"id":"a2","type":"done","momentId":"coffee-1","date":"2026-12-08","at":1765185300000}],"tep":"1.5.0"}
 ```
 
 | `type` | Extra veld | Op de telefoon |
