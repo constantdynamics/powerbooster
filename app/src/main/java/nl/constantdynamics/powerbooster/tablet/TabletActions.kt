@@ -1,0 +1,29 @@
+package nl.constantdynamics.powerbooster.tablet
+
+import nl.constantdynamics.powerbooster.planner.Choices
+import nl.constantdynamics.powerbooster.planner.DayPlan
+import nl.constantdynamics.powerbooster.planner.ExerciseLibrary
+import nl.constantdynamics.powerbooster.planner.ExercisePrefs
+import nl.constantdynamics.powerbooster.planner.Planner
+import nl.constantdynamics.powerbooster.planner.Status
+import java.time.LocalDateTime
+
+/** What a tap on the tablet does to the plan: the same as the same tap in the app. Stale taps change nothing. */
+object TabletActions {
+
+    fun apply(plan: DayPlan, a: TabletAction, now: LocalDateTime, library: ExerciseLibrary, prefs: ExercisePrefs): DayPlan {
+        if (a.date != plan.date.toString()) return plan
+        val m = plan.moment(a.momentId) ?: return plan
+        return when (a.type) {
+            "done" -> if (m.isOpen) Planner.markDone(plan, m.id, now) else plan
+            "undo" -> if (m.status == Status.DONE) Planner.undoDone(plan, m.id, now) else plan
+            "later" -> if (m.isOpen && a.minutes in 1..240) Planner.snooze(plan, m.id, a.minutes, now) else plan
+            "choose" -> {
+                if (!m.isOpen) return plan
+                val choice = Choices.forMoment(plan, m.id, library, prefs, now).firstOrNull { it.id == a.choiceId }
+                if (choice != null) Choices.applyToMoment(plan, m.id, choice, now) else Planner.markDone(plan, m.id, now)
+            }
+            else -> plan
+        }
+    }
+}

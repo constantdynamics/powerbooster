@@ -37,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import nl.constantdynamics.powerbooster.data.AppPrefs
 import nl.constantdynamics.powerbooster.data.Mode
@@ -69,7 +70,13 @@ class MainActivity : ComponentActivity() {
             }
         }
         lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) { vm.tick() }
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                vm.tick()
+                while (true) {
+                    vm.tabletSyncSoon()
+                    delay(60_000)
+                }
+            }
         }
     }
 

@@ -39,6 +39,9 @@ telefoon: geen account, geen cloud, geen tracking.
   bewust, en na bewaren kies je of vandaag ook wordt aangepast (wat je al hebt gedaan blijft staan).
 - **Drie stijlen**: Zonsopkomst (standaard), Citrus en Gloed, elk licht of donker of volgens je telefoon.
 - **Back-up**: exporteer en importeer al je instellingen en geschiedenis als één bestand.
+- **Op je tablet** met [Tep](https://github.com/constantdynamics/tep): je dag op het dashboard, met het
+  volgende moment groot in beeld. Op de tablet tik je **Gedaan**, **Later** of **Andere optie**, en dat komt
+  terug op je telefoon. Alleen via je eigen wifi, zonder server.
 
 ## Installeren op je telefoon
 
@@ -73,6 +76,32 @@ met dezelfde sleutel is ondertekend (zie *Ondertekenen*).
 - `powerbooster-x.y.z.apk` is de gewone app.
 - `powerbooster-x.y.z-debug.apk` (alleen in de bouw-artefacten) is een testversie met de naam *Power Booster
   (debug)*. Die staat los van de gewone app, zodat je hem ernaast kunt proberen.
+
+## Koppelen met je tablet (Tep)
+
+<img src="docs/screenshots/tep.png" width="600" alt="Power Booster op Tep: het volgende moment met Gedaan, Later en Andere optie">
+
+Je hebt Tep 1.4 of nieuwer nodig op de tablet, en telefoon en tablet moeten op hetzelfde wifi-netwerk zitten.
+
+1. Open op je telefoon Power Booster → **Instellingen** → **Tablet (Tep)** → **Koppel met Tep** → **Toon QR-code**.
+2. Tik op de tablet op het scherm, dan op het **tandwiel** → **Koppelen met QR-code**, en scan de code.
+3. Na een paar seconden staat er op je telefoon *Gekoppeld met Tep* en verschijnt je dag op de tablet.
+
+Daarna gaat het vanzelf:
+
+- Je telefoon stuurt je dag naar de tablet na elke wijziging, elke minuut zolang de app open is, vlak voor elke
+  herinnering en verder elk kwartier.
+- Een moment springt op de tablet naar voren vanaf een paar minuten ervoor (net als je herinnering) tot je het
+  afvinkt.
+- Wat je op de tablet aantikt, komt bij de volgende keer bijwerken op je telefoon; meestal binnen een paar
+  minuten. **Nu bijwerken** in de instellingen doet het meteen.
+
+Vindt je telefoon de tablet niet (sommige routers houden dat tegen)? In Tep staat in de instellingen bij Power
+Booster het adres, zoals `192.168.1.23:47474`. Typ dat op je telefoon in bij **Tablet (Tep)** → *Adres van de
+tablet*. **Ontkoppelen** kan op beide toestellen.
+
+De QR-code bevat de sleutel waarmee alles versleuteld wordt; laat hem dus alleen je eigen tablet scannen. Hoe het
+werkt staat in [docs/TEP.md](docs/TEP.md).
 
 ## Hoe de planning werkt
 
@@ -110,7 +139,8 @@ nog bij dezelfde dag. Zomer- en wintertijd worden in echte uren gerekend.
 - Alles staat alleen op je telefoon. Er is geen account, geen analyse en geen reclame.
 - Android maakt geen automatische back-up van de app; je maakt zelf een back-upbestand via Instellingen.
 - De app gaat alleen het internet op om op GitHub te kijken of er een nieuwere versie is (uit te zetten in
-  Instellingen). De verbinding met je tablet (fase 2) blijft binnen je eigen wifi.
+  Instellingen). De verbinding met je tablet blijft binnen je eigen wifi en is versleuteld met een sleutel die
+  alleen je telefoon en je tablet kennen.
 
 ## Voor ontwikkelaars
 
@@ -119,7 +149,7 @@ De planner is een losse Kotlin-module zonder Android (`planner/`), zodat de rege
 
 ```
 planner/   pure Kotlin: dagplan maken, verschuiven, waarschuwingen, inhalen, leren, oefeningen (nl.json)
-app/       de Android-app: schermen, opslag, meldingen, widget
+app/       de Android-app: schermen, opslag, meldingen, widget, en tablet/ voor de koppeling met Tep
 ```
 
 Benodigd: JDK 17 en de Android SDK (compileSdk 36). Zet `sdk.dir` in `local.properties`.

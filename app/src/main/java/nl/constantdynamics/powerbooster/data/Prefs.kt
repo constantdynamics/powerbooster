@@ -9,11 +9,17 @@ enum class Mode { SYSTEM, LIGHT, DARK }
 /** The tablet link: the key never leaves the phone except in the QR code the user shows to their own tablet. */
 @Serializable
 data class TabletLink(
+    /** The master key M from the QR code (base64url, 32 bytes). Never leaves the phone except in the QR code. */
     val key: String,
     val room: String,
     val manualAddress: String? = null,
+    /** Epoch ms of the last successful exchange; 0 = Tep has not answered yet (QR not scanned). */
     val lastSeen: Long = 0,
     val lastAddress: String? = null,
+    /** Last sequence number sent; every request uses a higher one, so a recorded request cannot be replayed. */
+    val seq: Long = 0,
+    /** Ids of tablet actions already applied (the newest 100), sent back so Tep can forget them. */
+    val applied: List<String> = emptyList(),
 )
 
 /** Everything the app remembers besides the plan settings. */

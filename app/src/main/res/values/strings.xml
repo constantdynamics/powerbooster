@@ -473,6 +473,16 @@
     <string name="tablet_unpair">Ontkoppelen</string>
     <string name="tablet_address">Adres van de tablet (alleen als hij niet vanzelf gevonden wordt)</string>
     <string name="tablet_sync_now">Nu bijwerken</string>
+    <string name="tablet_not_found">Tep is niet gevonden in dit wifi-netwerk. Staat de tablet aan en zit hij op hetzelfde netwerk?</string>
+    <string name="tablet_unknown">Tep kent deze koppeling (nog) niet. Toon de QR-code en scan hem op de tablet.</string>
+    <string name="tablet_failed">Bijwerken lukte niet. Probeer het zo nog eens.</string>
+    <string name="tablet_busy">Bezig met bijwerken…</string>
+    <string name="tablet_waiting">Wachten tot de tablet de code scant…</string>
+    <string name="tablet_paired_now">Gekoppeld met Tep. Je dag staat nu op de tablet.</string>
+    <string name="tablet_save_address">Bewaar</string>
+    <string name="tablet_qr_cd">QR-code om te koppelen met Tep</string>
+    <string name="tablet_unpair_title">Ontkoppelen van Tep?</string>
+    <string name="tablet_unpair_text">De tablet krijgt je dag dan niet meer. Op de tablet kun je Power Booster daarna ook ontkoppelen.</string>
 
     <!-- Notifications -->
     <string name="channel_moments">Momenten</string>

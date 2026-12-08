@@ -5,6 +5,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import nl.constantdynamics.powerbooster.container
 import nl.constantdynamics.powerbooster.planner.Planner
 import java.time.LocalDateTime
@@ -20,6 +21,10 @@ private fun BroadcastReceiver.async(context: Context, block: suspend () -> Unit)
 class AlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) = async(context) {
         val repo = context.container.repo
+        // First hear from Tep: what was ticked off on the tablet needs no reminder on the phone.
+        if (intent.action != Scheduler.ACTION_MORNING && repo.prefsNow().tablet != null) {
+            withTimeoutOrNull(6_000) { context.container.tablet.sync() }
+        }
         val plan = repo.ensureToday()
         when (intent.action) {
             Scheduler.ACTION_REMIND -> {

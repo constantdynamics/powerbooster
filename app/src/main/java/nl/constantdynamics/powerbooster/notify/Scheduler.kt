@@ -68,9 +68,14 @@ object Scheduler {
         // The widget changes when a moment comes close, and when a missed one moves on.
         val lead = settings.notifyLeadMin.toLong()
         val grace = plan.rules.missGraceMin.toLong() + 1
+        // With a tablet: while a moment is at hand, ask Tep every 3 minutes whether it was ticked off there.
+        val atHand = prefs.tablet != null && plan.moments.any {
+            it.isOpen && it.time != null && now >= it.time!!.minusMinutes(lead) && now <= it.time!!.plusMinutes(grace)
+        }
         val tick = plan.moments.filter { it.isOpen && it.time != null }
             .flatMap { listOf(it.time!!.minusMinutes(lead), it.time!!.plusMinutes(grace)) }
             .plus(plan.anchors.bed.plusMinutes(61))
+            .plus(listOfNotNull(if (atHand) now.plusMinutes(3) else null))
             .filter { it > now }
             .minOrNull()
         if (tick != null) set(context, am, tick, ACTION_TICK, RC_TICK, exact = false) {}
@@ -113,6 +118,7 @@ object Scheduler {
 class RefreshWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         Scheduler.refresh(applicationContext)
+        runCatching { applicationContext.container.tablet.sync() }
         return Result.success()
     }
 }

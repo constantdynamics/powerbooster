@@ -12,6 +12,7 @@ import nl.constantdynamics.powerbooster.data.Store
 import nl.constantdynamics.powerbooster.notify.Notifier
 import nl.constantdynamics.powerbooster.notify.Scheduler
 import nl.constantdynamics.powerbooster.planner.ExerciseLibrary
+import nl.constantdynamics.powerbooster.tablet.TabletSync
 import nl.constantdynamics.powerbooster.widget.PowerWidget
 
 class PowerBoosterApp : Application() {
@@ -33,12 +34,15 @@ class AppContainer(private val context: Context) {
     val db: AppDb = AppDb.open(context)
     val library: ExerciseLibrary by lazy { ExerciseLibrary.bundled() }
     val repo: Repository by lazy { Repository(store, db, library).also { r -> wire(r) } }
+    /** The link with Tep on the tablet (docs/TEP.md). */
+    val tablet = TabletSync(context, scope, { repo }, { library })
 
     private fun wire(r: Repository) {
         r.afterChange = { plan ->
             // Reminders and widget always follow the stored plan.
             scope.launch { Scheduler.schedule(context, plan, r.settingsNow(), r.prefsNow()) }
             scope.launch { runCatching { PowerWidget.refresh(context) } }
+            tablet.requestSoon()
         }
     }
 }

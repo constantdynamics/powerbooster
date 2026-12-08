@@ -162,6 +162,10 @@ fun SettingsScreen(vm: MainViewModel, onClose: () -> Unit) {
                 }
             }
 
+            SectionTitle(stringResource(R.string.section_tablet))
+            val tabletStatus by vm.tabletStatus.collectAsState()
+            TabletSection(vm, p.tablet, tabletStatus)
+
             SectionTitle(stringResource(R.string.section_backup))
             Card {
                 Text(stringResource(R.string.backup_text), style = MaterialTheme.typography.bodyMedium, color = c.ink)

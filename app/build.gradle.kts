@@ -10,7 +10,7 @@ plugins {
 
 // Version: one source of truth. The version code follows from it (1.2.3 → 10203), so every release installs over the
 // previous one and the in-app update check can compare versions.
-val pbVersionName = "1.0.0"
+val pbVersionName = "1.1.0"
 val pbVersionCode = pbVersionName.split(".").map { it.toInt() }.let { (a, b, c) -> a * 10_000 + b * 100 + c }
 
 // Release signing comes from keystore.properties (local) or environment variables (CI secrets).

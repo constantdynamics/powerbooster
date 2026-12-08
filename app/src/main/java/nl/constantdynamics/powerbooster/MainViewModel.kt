@@ -1,5 +1,8 @@
 package nl.constantdynamics.powerbooster
 
+import nl.constantdynamics.powerbooster.tablet.TabletResult
+import nl.constantdynamics.powerbooster.tablet.TabletStatus
+
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -203,6 +206,18 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun resetLearned(key: String) = viewModelScope.launch { repo.resetLearned(key) }
 
     fun say(text: String) { _messages.tryEmit(Message(text)) }
+
+    // ---- Tablet (Tep) ----
+
+    val tabletStatus: StateFlow<TabletStatus> = c.tablet.status
+    fun tabletSyncSoon() = c.tablet.requestSoon()
+    suspend fun tabletSync(): TabletResult = c.tablet.sync()
+    fun tabletNewLink() = viewModelScope.launch { c.tablet.newLink() }
+    fun tabletUnlink() = viewModelScope.launch { c.tablet.unlink() }
+    fun tabletAddress(text: String?) = viewModelScope.launch {
+        c.tablet.setManualAddress(text)
+        c.tablet.sync()
+    }
 
     // ---- Backup and updates ----
 
