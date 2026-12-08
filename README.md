@@ -81,7 +81,7 @@ met dezelfde sleutel is ondertekend (zie *Ondertekenen*).
 
 <img src="docs/screenshots/tep.png" width="600" alt="Power Booster op Tep: het volgende moment met Gedaan, Later en Andere optie">
 
-Je hebt Tep 1.5 of nieuwer nodig op de tablet, en telefoon en tablet moeten op hetzelfde wifi-netwerk zitten.
+Je hebt Tep 1.6 of nieuwer nodig op de tablet, en telefoon en tablet moeten op hetzelfde wifi-netwerk zitten.
 
 1. Open op je telefoon Power Booster → **Instellingen** → **Tablet (Tep)** → **Koppel met Tep** → **Toon QR-code**.
 2. Tik op de tablet op het scherm, dan op het **tandwiel** → **Koppelen met QR-code**, en scan de code.

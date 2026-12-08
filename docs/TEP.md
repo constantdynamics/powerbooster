@@ -95,7 +95,7 @@ Verzoek (`req`), de dag zoals de telefoon hem toont, met alle teksten al in het 
 Antwoord (`res`), wat er op de tablet is aangetikt en wat de telefoon nog niet heeft bevestigd:
 
 ```json
-{"actions":[{"id":"a2","type":"done","momentId":"coffee-1","date":"2026-12-08","at":1765185300000}],"tep":"1.5.0"}
+{"actions":[{"id":"a2","type":"done","momentId":"coffee-1","date":"2026-12-08","at":1765185300000}],"tep":"1.6.0"}
 ```
 
 | `type` | Extra veld | Op de telefoon |
