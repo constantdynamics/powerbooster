@@ -1,0 +1,487 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Power Booster</string>
+    <string name="widget_name">Power Booster</string>
+    <string name="widget_description">Je volgende moment, je voortgang of de rest van je dag. Afvinken kan direct.</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">Vandaag</string>
+    <string name="nav_plan">Plan</string>
+    <string name="nav_settings">Instellingen</string>
+    <string name="back">Terug</string>
+    <string name="close">Sluiten</string>
+    <string name="ok">Oké</string>
+    <string name="cancel">Annuleren</string>
+    <string name="save">Opslaan</string>
+    <string name="delete">Verwijderen</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nee</string>
+    <string name="next">Volgende</string>
+    <string name="done_short">Klaar</string>
+
+    <!-- Day types -->
+    <string name="daytype_office">Kantoordag</string>
+    <string name="daytype_home">Thuiswerkdag</string>
+    <string name="daytype_weekend">Weekend</string>
+    <string name="daytype_office_short">Kantoor</string>
+    <string name="daytype_home_short">Thuis</string>
+    <string name="daytype_weekend_short">Vrij</string>
+
+    <!-- Categories -->
+    <string name="cat_coffee">Koffie</string>
+    <string name="cat_water">Water</string>
+    <string name="cat_movement">Beweging</string>
+    <string name="cat_walk">Wandeling</string>
+    <string name="cat_tea">Thee</string>
+    <string name="progress_count">%1$d van %2$d</string>
+    <string name="progress_water">%1$s van %2$s l</string>
+    <string name="progress_a11y">%1$s: %2$s</string>
+
+    <!-- Weekdays -->
+    <string-array name="weekday_short">
+        <item>Ma</item><item>Di</item><item>Wo</item><item>Do</item><item>Vr</item><item>Za</item><item>Zo</item>
+    </string-array>
+    <string-array name="weekday_long">
+        <item>maandag</item><item>dinsdag</item><item>woensdag</item><item>donderdag</item><item>vrijdag</item><item>zaterdag</item><item>zondag</item>
+    </string-array>
+    <string-array name="weekday_title">
+        <item>Maandag</item><item>Dinsdag</item><item>Woensdag</item><item>Donderdag</item><item>Vrijdag</item><item>Zaterdag</item><item>Zondag</item>
+    </string-array>
+    <string-array name="month_long">
+        <item>januari</item><item>februari</item><item>maart</item><item>april</item><item>mei</item><item>juni</item>
+        <item>juli</item><item>augustus</item><item>september</item><item>oktober</item><item>november</item><item>december</item>
+    </string-array>
+    <string name="date_title">%1$s %2$d %3$s</string>
+
+    <!-- Moment titles -->
+    <string name="title_water_wake">Water bij het opstaan</string>
+    <string name="title_water_lunch">Water voor de lunch</string>
+    <string name="title_water_dinner">Water voor het eten</string>
+    <string name="title_water_after_walk">Koud water na je wandeling</string>
+    <string name="title_water">Glas water</string>
+    <string name="title_water_cold">Glas koud water</string>
+    <string name="title_coffee">Koffie</string>
+    <string name="title_coffee_n">Koffie %1$d</string>
+    <string name="title_coffee_as_tea">Rooibos in plaats van koffie</string>
+    <string name="title_tea_green">Groene thee</string>
+    <string name="title_tea_black">Zwarte thee</string>
+    <string name="title_tea_rooibos">Rooibos</string>
+    <string name="title_tea_herbal">Kruidenthee</string>
+    <string name="title_tea">Thee</string>
+    <string name="title_walk_lunch">Wandeling na de lunch</string>
+    <string name="title_walk_morning">Ochtendwandeling</string>
+    <string name="title_walk">Wandeling</string>
+    <string name="title_walk_daylight">Even naar buiten, in het daglicht</string>
+    <string name="title_walk_short">Korte wandeling</string>
+    <string name="title_micro">Even opstaan</string>
+    <string name="title_movement">Beweging</string>
+    <string name="title_choose_movement">Kies je beweging</string>
+    <string name="title_stretch_short">2 minuten rekken</string>
+
+    <!-- Moment details -->
+    <string name="amount_ml">%1$d ml</string>
+    <string name="amount_cup">1 kop</string>
+    <string name="minutes_n">%1$d minuten</string>
+    <string name="minute_1">1 minuut</string>
+    <string name="reps_n">%1$d herhalingen</string>
+    <string name="reps_per_side">%1$d per kant</string>
+    <string name="sub_joined">%1$s · %2$s</string>
+    <string name="sub_caffeine">bevat cafeïne</string>
+    <string name="sub_decaf">cafeïnevrij</string>
+    <string name="sub_outside">liefst buiten</string>
+    <string name="sub_last_coffee">laatste kan tot %1$s</string>
+    <string name="sub_options">%1$d opties</string>
+    <string name="sub_bonus">extra</string>
+    <string name="sub_standup">haal het staand</string>
+    <string name="shifted_from">Doorgeschoven van %1$s</string>
+    <string name="planned_was">Stond om %1$s</string>
+    <string name="pinned_by_you">Door jou op deze tijd gezet.</string>
+    <string name="from_energizer">Met de energizer gedaan.</string>
+    <string name="done_at">Gedaan om %1$s</string>
+
+    <!-- Why now -->
+    <string name="why_water_wake">Na een nacht slapen heeft je lichaam vocht nodig. Een glas water meteen bij het opstaan is een makkelijk begin van je dag.</string>
+    <string name="why_coffee_1">Je eerste koffie staat %1$d minuten na het opstaan. Dat is een richtlijn: veel mensen merken dat koffie later in de ochtend beter werkt dan meteen na het wakker worden. Je stelt dit zelf in bij Koffie en cafeïne.</string>
+    <string name="why_coffee_2">Na de lunch komt vaak een dip. Deze koffie staat ruim voor je cafeïnegrens van %1$s, zodat hij je nachtrust niet in de weg zit.</string>
+    <string name="why_coffee_3">Er zit minstens 2,5 uur tussen je koffies en deze valt nog voor je cafeïnegrens van %1$s. Laat hem gerust staan als je genoeg hebt.</string>
+    <string name="why_coffee_as_tea">Een koffie past vandaag niet meer voor je cafeïnegrens van %1$s. Cafeïne werkt nog uren na. Rooibos geeft wel een warm moment, zonder cafeïne.</string>
+    <string name="why_tea_caffeine">Groene en zwarte thee bevatten cafeïne. Daarom staat deze thee voor je cafeïnegrens van %1$s.</string>
+    <string name="why_tea_decaf">Na je cafeïnegrens van %1$s alleen cafeïnevrije thee, zodat je goed slaapt. Een warm moment om even pauze te nemen.</string>
+    <string name="why_tea_counts">Telt mee voor je vochtdoel.</string>
+    <string name="why_water_meal">Een glas water een halfuur voor het eten is een vast moment dat je makkelijk onthoudt, en het helpt je dagdoel.</string>
+    <string name="why_water_after_walk">Na het wandelen even bijvullen. Koud water is meteen een frisse prikkel.</string>
+    <string name="why_water_regular">Verspreid drinken houdt je fris. Dit glas vult het gat tussen je andere drinkmomenten.</string>
+    <string name="why_water_progress">Vandaag zit je op %1$s van %2$s liter.</string>
+    <string name="why_water_late">Vlak voor het slapen houd je het klein, zodat je er \'s nachts niet uit hoeft.</string>
+    <string name="why_move_morning">Halverwege de ochtend helpt een korte inspanning je hartslag en je aandacht weer omhoog. Een paar minuten is genoeg.</string>
+    <string name="why_move_dip">Tussen half drie en vier zakt de energie bij veel mensen in. Even bewegen werkt dan vaak beter dan nog een koffie.</string>
+    <string name="why_move_extra">Op een thuiswerkdag loop je veel minder dan op kantoor. Dit extra moment haalt dat een beetje in.</string>
+    <string name="why_move_extra_other">Een extra moment om in beweging te komen, mooi verspreid over je dag.</string>
+    <string name="why_walk_lunch">Een korte wandeling na het eten helpt je lichaam de maaltijd te verwerken en houdt de middagdip kleiner. Buiten krijg je er daglicht bij.</string>
+    <string name="why_walk_morning">Daglicht in de ochtend zet je biologische klok goed: je wordt wakkerder en valt \'s avonds makkelijker in slaap.</string>
+    <string name="why_walk_daylight">Na een korte nacht helpt daglicht in de ochtend je om wakker te worden. Tien minuten buiten is genoeg. Koffie blijft gewoon op de normale tijden.</string>
+    <string name="why_walk_extra">Een rustige wandeling na het avondeten is een fijne afsluiting van je dag.</string>
+    <string name="why_micro">Je zit al een tijdje. Sta even op, rek je uit en loop een rondje; daarna zit je weer fris.</string>
+    <string name="why_standup">Haal het staand en loop er een stukje bij, dan zit je niet te lang achter elkaar.</string>
+    <string name="why_smaller">De kleinere versie: beter een beetje dan niets.</string>
+
+    <!-- Warnings and compromises -->
+    <string name="warn_coffee_after_limit">Koffie om %1$s valt na je cafeïnegrens van %2$s. Cafeïne werkt nog uren na en kan je slaap verstoren.</string>
+    <string name="warn_coffee_too_close">Deze koffie staat minder dan 2,5 uur na je koffie van %2$s. Met meer tijd ertussen werkt cafeïne beter en rustiger.</string>
+    <string name="warn_coffee_too_early">Koffie meteen na het opstaan werkt bij veel mensen minder goed. De richtlijn is 60 tot 90 minuten na het opstaan (%2$s).</string>
+    <string name="warn_movement_close">Dit bewegingsmoment staat minder dan 90 minuten van je beweging om %2$s. Verspreid over de dag onderbreek je het zitten vaker.</string>
+    <string name="warn_late_water">Een groot glas vlak voor je bedtijd van %2$s kan je nachtrust onderbreken.</string>
+    <string name="warn_in_busy">Dit moment valt in een bezette periode (tot %2$s). Je krijgt er dan geen melding voor.</string>
+    <string name="warn_before_wake">Dit moment staat voor je wektijd van %2$s.</string>
+    <string name="warn_after_bed">Dit moment staat vlak bij je bedtijd van %2$s.</string>
+    <string name="fix_title">Voorstel</string>
+    <string name="fix_move_to">Om %1$s</string>
+    <string name="fix_coffee_at">Koffie om %1$s</string>
+    <string name="fix_decaf">Rooibos, zonder cafeïne</string>
+    <string name="fix_amount">Maak er %1$d ml van</string>
+    <string name="keep_choice">Zo laten</string>
+    <string name="unplaced_coffee">%1$s past vandaag niet meer voor je cafeïnegrens van %2$s.</string>
+    <string name="unplaced_other">%1$s past vandaag niet meer in je dag.</string>
+
+    <!-- Choices -->
+    <string name="choice_walk5">5 minuten wandelen</string>
+    <string name="choice_water_shoulders">Glas koud water + %1$s</string>
+    <string name="choice_stairs">Trap op en af</string>
+    <string name="choice_water">Glas water</string>
+    <string name="choice_water_lemon">Bruiswater met citroen</string>
+    <string name="choice_herbal">Kruidenthee</string>
+    <string name="choice_green">Groene thee</string>
+    <string name="choice_black">Zwarte thee</string>
+    <string name="choice_rooibos">Rooibos</string>
+    <string name="choice_outside">2 minuten naar buiten</string>
+    <string name="choice_water_outside">Glas water en even naar buiten</string>
+    <string name="choice_planned">Zoals gepland</string>
+    <string name="choices_title">Andere optie</string>
+    <string name="choices_hint">Wat je kiest, telt mee voor je dagdoel.</string>
+    <string name="counts_as">Telt als %1$s</string>
+    <string name="counts_as_two">Telt als %1$s en %2$s</string>
+
+    <!-- Energizer -->
+    <string name="energizer_button">Energizer</string>
+    <string name="energizer_title">Ik kan wel een energizer gebruiken</string>
+    <string name="energizer_question">Wat voor energie heb je nodig?</string>
+    <string name="need_mental">Mentaal</string>
+    <string name="need_mental_sub">Helder in je hoofd</string>
+    <string name="need_physical">Fysiek</string>
+    <string name="need_physical_sub">Bloed laten stromen</string>
+    <string name="need_hydration">Hydratatie</string>
+    <string name="need_hydration_sub">Iets drinken</string>
+    <string name="energizer_options">Drie snelle opties</string>
+    <string name="energizer_counts">Wat je doet, telt mee voor vandaag.</string>
+    <string name="energizer_logged">Genoteerd. Lekker bezig!</string>
+
+    <!-- Home -->
+    <string name="home_next">Volgend moment</string>
+    <string name="home_in_min">over %1$d min</string>
+    <string name="home_in_hours">over %1$d u %2$d min</string>
+    <string name="home_now">nu</string>
+    <string name="home_at">%1$s · %2$s</string>
+    <string name="home_why">Waarom nu?</string>
+    <string name="btn_done">Gedaan</string>
+    <string name="btn_later">Later</string>
+    <string name="btn_other">Andere optie</string>
+    <string name="btn_skip">Overslaan</string>
+    <string name="btn_start_exercise">Start oefening</string>
+    <string name="later_15">Over 15 minuten</string>
+    <string name="later_30">Over 30 minuten</string>
+    <string name="later_60">Over een uur</string>
+    <string name="home_overdue">Nog even inhalen</string>
+    <string name="home_overdue_suggest">Voorstel: om %1$s</string>
+    <string name="home_overdue_none">Past vandaag niet meer. Geen probleem.</string>
+    <string name="home_rest">Rest van de dag</string>
+    <string name="home_completed">Voltooid</string>
+    <string name="home_undo">Terugdraaien</string>
+    <string name="home_week">Deze week</string>
+    <string name="home_week_value">%1$d%% gedaan</string>
+    <string name="home_moments_done">%1$s · %2$d van %3$d momenten gedaan</string>
+    <string name="home_all_planned">Voor vandaag staat alles erop. Rustig aan.</string>
+    <string name="home_not_today">Vandaag niet</string>
+    <string name="home_checkin_cta">Start je dag</string>
+    <string name="home_checkin_text">Bevestig even je dag, dan staat je plan klaar.</string>
+    <string name="mark_done_a11y">%1$s afvinken</string>
+    <string name="undo_done_a11y">%1$s terugdraaien</string>
+
+    <!-- Catch-up -->
+    <string name="catchup_water">Je loopt %1$d glazen water achter. Drie makkelijke manieren om bij te komen:</string>
+    <string name="catchup_water_one">Je loopt een glas water achter. Zo kom je makkelijk bij:</string>
+    <string name="catchup_drink_now">Nu een groot glas (%1$d ml)</string>
+    <string name="catchup_spread">Verdeel het over de rest van de dag</string>
+    <string name="catchup_stack">Een extra glas bij je %1$s om %2$s</string>
+    <string name="catchup_smaller">Kleinere versie nu: %1$s</string>
+    <string name="catchup_later">Inhalen om %1$s</string>
+
+    <!-- Rewards and nudges: varied wording against getting used to it. -->
+    <string-array name="reward">
+        <item>Lekker bezig!</item>
+        <item>Weer een vinkje.</item>
+        <item>Goed zo.</item>
+        <item>Die staat.</item>
+        <item>Mooi, weer een stapje.</item>
+        <item>Top, door naar de volgende.</item>
+    </string-array>
+    <string-array name="nudge_water">
+        <item>Tijd voor %1$s.</item>
+        <item>Even bijvullen: %1$s.</item>
+        <item>%1$s staat klaar.</item>
+        <item>Pak er even %1$s bij.</item>
+    </string-array>
+    <string-array name="nudge_move">
+        <item>Even bewegen: %1$s.</item>
+        <item>Klaar voor %1$s?</item>
+        <item>Twee minuten voor jezelf: %1$s.</item>
+        <item>Sta even op voor %1$s.</item>
+    </string-array>
+    <string-array name="nudge_walk">
+        <item>Tijd voor %1$s.</item>
+        <item>Even naar buiten: %1$s.</item>
+        <item>Frisse lucht: %1$s.</item>
+    </string-array>
+    <string-array name="nudge_drink">
+        <item>Tijd voor %1$s.</item>
+        <item>%1$s staat klaar.</item>
+        <item>Even pauze met %1$s.</item>
+    </string-array>
+    <string-array name="nudge_playful">
+        <item>Je stoel mist je heus niet: %1$s.</item>
+        <item>Kleine moeite, groot effect: %1$s.</item>
+        <item>Wie het eerst klaar is: %1$s.</item>
+    </string-array>
+    <string name="nudge_after_coffee">Na je koffie: %1$s.</string>
+    <string name="nudge_after_busy">Na je %2$s even bewegen: %1$s.</string>
+    <string name="nudge_after_lunch">Na de lunch: %1$s.</string>
+    <string name="fresh_week">Nieuwe week, frisse start.</string>
+
+    <!-- End of the day -->
+    <string name="eod_title">Mooi geweest vandaag</string>
+    <string name="eod_done">Je deed %1$d van de %2$d momenten.</string>
+    <string name="eod_water">Je dronk %1$s liter.</string>
+    <string name="eod_move">Je kwam %1$d keer in beweging.</string>
+    <string name="eod_walk">Je wandelde %1$d keer.</string>
+    <string-array name="eod_close">
+        <item>Morgen weer een nieuwe dag.</item>
+        <item>Slaap lekker straks.</item>
+        <item>Elke stap telt, ook de kleine.</item>
+        <item>Goed bezig, gun jezelf nu wat rust.</item>
+    </string-array>
+
+    <!-- Check-in -->
+    <string name="checkin_hi">Hoi, lekker geslapen?</string>
+    <string name="sleep_good">Lekker</string>
+    <string name="sleep_okay">Gaat wel</string>
+    <string name="sleep_bad">Slecht</string>
+    <string name="checkin_daytype_office">Klopt het dat je vandaag op kantoor werkt?</string>
+    <string name="checkin_daytype_home">Klopt het dat je vandaag thuis werkt?</string>
+    <string name="checkin_daytype_weekend">Klopt het dat je vandaag vrij bent?</string>
+    <string name="checkin_daytype_other">Nee, anders</string>
+    <string name="checkin_daytype_pick">Wat voor dag is het?</string>
+    <string name="checkin_wake">Hoe laat ben je opgestaan?</string>
+    <string name="checkin_wake_hint">Je plan rekent vanaf deze tijd.</string>
+    <string name="checkin_plan">Je dag</string>
+    <string name="checkin_plan_hint">Houd een blok ingedrukt en sleep het naar een andere tijd. Of tik erop.</string>
+    <string name="checkin_start">Start mijn dag</string>
+    <string name="checkin_skip">Overslaan</string>
+    <string name="checkin_bad_night">Na een korte nacht staat er een korte wandeling in het daglicht voor je klaar. Je koffie blijft op de normale tijden.</string>
+
+    <!-- Plan screen -->
+    <string name="plan_title">Dagplan</string>
+    <string name="plan_busy">Bezet</string>
+    <string name="plan_reset">Herstel voorstel</string>
+    <string name="plan_reset_done">Het oorspronkelijke voorstel staat weer klaar.</string>
+    <string name="plan_undo">Ongedaan maken</string>
+    <string name="plan_redo">Opnieuw</string>
+    <string name="plan_hint">Houd een blok ingedrukt om het te verslepen. Wat je verplaatst, blijft staan; de rest schuift mee.</string>
+    <string name="plan_now">Nu</string>
+    <string name="plan_pinned">Vastgezet</string>
+    <string name="plan_unpin">Losmaken</string>
+    <string name="plan_pick_time">Andere tijd kiezen</string>
+    <string name="plan_block_a11y">%1$s om %2$s. Tik voor details en een andere tijd.</string>
+    <string name="plan_busy_a11y">Bezet van %1$s tot %2$s, %3$s</string>
+    <string name="busy_title">Bezette periode</string>
+    <string name="busy_from">Van</string>
+    <string name="busy_to">Tot</string>
+    <string name="busy_label">Omschrijving, bijvoorbeeld overleg</string>
+    <string name="busy_default">bezet</string>
+    <string name="busy_hint">Hier plant Power Booster niets en je krijgt geen meldingen.</string>
+    <string name="pick_time">Kies een tijd</string>
+
+    <!-- Exercise -->
+    <string name="ex_step">Stap %1$d van %2$d</string>
+    <string name="ex_pause">Pauze</string>
+    <string name="ex_resume">Verder</string>
+    <string name="ex_restart">Opnieuw</string>
+    <string name="ex_easier">Makkelijker</string>
+    <string name="ex_safety">Let op</string>
+    <string name="ex_swap">Andere oefening</string>
+    <string name="ex_favorite">Favoriet</string>
+    <string name="ex_unfavorite">Geen favoriet meer</string>
+    <string name="ex_exclude">Niet meer voorstellen</string>
+    <string name="ex_excluded">Deze oefening komt niet meer terug. Terugzetten kan in Instellingen.</string>
+    <string name="ex_office">Kantoorgeschikt</string>
+    <string name="ex_needs">Nodig: %1$s</string>
+    <string name="ex_seconds_left">nog %1$d s</string>
+    <string name="ex_finished">Klaar! Tik op Gedaan.</string>
+    <string name="intensity_calm">Rustig</string>
+    <string name="intensity_moderate">Matig</string>
+    <string name="intensity_brisk">Pittig</string>
+    <string name="equipment_none">niets</string>
+    <string name="equipment_chair">een stoel</string>
+    <string name="equipment_wall">een muur</string>
+    <string name="equipment_desk">een bureau</string>
+    <string name="equipment_stairs">een trap</string>
+    <string name="category_neck_shoulders">Nek en schouders</string>
+    <string name="category_arms_wrists">Armen en polsen</string>
+    <string name="category_back_core">Rug en core</string>
+    <string name="category_legs_hips">Benen en heupen</string>
+    <string name="category_mobility">Mobiliteit en rekken</string>
+    <string name="category_full_body">Hele lichaam</string>
+    <string name="category_breath_eyes">Ademhaling en ogen</string>
+    <string name="safety_title">Even vooraf</string>
+    <string name="safety_text">Stop als iets pijn doet en pas een oefening aan je eigen lichaam aan. Twijfel je over je gezondheid, overleg dan eerst met je huisarts.</string>
+    <string name="safety_ok">Begrepen</string>
+
+    <!-- Learning -->
+    <string name="learn_title">Een voorstel</string>
+    <string name="learn_skipped">Je slaat %1$s op %2$s om %3$s vaak over. Zal ik hem naar %4$s zetten?</string>
+    <string name="learn_later">Je doet %1$s op %2$s meestal later dan gepland. Zal ik hem voortaan om %4$s zetten?</string>
+    <string name="learn_earlier">Je doet %1$s op %2$s meestal eerder dan gepland. Zal ik hem voortaan om %4$s zetten?</string>
+    <string name="learn_yes">Ja, doe maar</string>
+    <string name="learn_no">Nee, laat staan</string>
+    <string name="learn_applied">Afgesproken. Vanaf de volgende %1$s staat het zo.</string>
+    <string name="learned_item">%1$s op %2$s: %3$s</string>
+    <string name="learned_shift_later">%1$d min later</string>
+    <string name="learned_shift_earlier">%1$d min eerder</string>
+    <string name="learned_reset">Terugzetten</string>
+    <string name="learned_none">Nog niets. Na een paar weken stelt de app aanpassingen voor op basis van wat je echt doet.</string>
+    <string name="slot_coffee">je koffie</string>
+    <string name="slot_water">je glas water</string>
+    <string name="slot_tea">je thee</string>
+    <string name="slot_movement">je beweging</string>
+    <string name="slot_walk">je wandeling</string>
+
+    <!-- Settings and onboarding -->
+    <string name="settings_title">Instellingen</string>
+    <string name="section_day">Je dag</string>
+    <string name="section_week">Werkweek</string>
+    <string name="section_targets">Doelen per dagtype</string>
+    <string name="section_caffeine">Koffie en cafeïne</string>
+    <string name="section_fluid">Water en thee</string>
+    <string name="section_notify">Meldingen</string>
+    <string name="section_style">Stijl</string>
+    <string name="section_exercises">Oefeningen</string>
+    <string name="section_learned">Wat de app geleerd heeft</string>
+    <string name="section_tablet">Tablet (Tep)</string>
+    <string name="section_backup">Back-up</string>
+    <string name="section_about">Over</string>
+    <string name="set_wake">Opstaan</string>
+    <string name="set_bed">Naar bed</string>
+    <string name="set_lunch">Lunch</string>
+    <string name="set_dinner">Avondeten</string>
+    <string name="set_dinner_none">Geen vaste tijd</string>
+    <string name="set_dinner_fixed">Vaste tijd voor het avondeten</string>
+    <string name="set_work_start">Werk begint</string>
+    <string name="set_work_end">Werk eindigt</string>
+    <string name="set_all_days">Alle dagen</string>
+    <string name="set_per_weekday">Per weekdag</string>
+    <string name="set_bed_next_day">volgende dag</string>
+    <string name="set_week_hint">Op een thuiswerkdag plant de app meer beweging: je reist niet en loopt minder. Vrije dagen zijn weekend.</string>
+    <string name="target_coffee">Koffie (max)</string>
+    <string name="target_water">Water</string>
+    <string name="target_movement">Beweging</string>
+    <string name="target_walks">Wandeling</string>
+    <string name="target_tea">Thee</string>
+    <string name="target_liters">%1$s l</string>
+    <string name="set_limit">Cafeïnegrens</string>
+    <string name="set_limit_value">%1$d uur voor bedtijd</string>
+    <string name="set_limit_hint">Na deze grens plant de app geen koffie en alleen cafeïnevrije thee. Bij bedtijd 22:30 en 8 uur is de laatste koffie om 14:30.</string>
+    <string name="set_first_coffee">Eerste koffie</string>
+    <string name="set_first_coffee_value">%1$d min na het opstaan</string>
+    <string name="set_glass">Standaard glas</string>
+    <string name="set_tea_counts">Thee telt mee voor je vochtdoel</string>
+    <string name="set_lead">Melding vooraf</string>
+    <string name="set_lead_value">%1$d min van tevoren</string>
+    <string name="set_notifications">Meldingen bij elk moment</string>
+    <string name="set_morning">Ochtendmelding rond je wektijd</string>
+    <string name="set_style">Kleuren</string>
+    <string name="set_mode">Licht of donker</string>
+    <string name="style_sunrise">Zonsopkomst</string>
+    <string name="style_citrus">Citrus</string>
+    <string name="style_glow">Gloed</string>
+    <string name="mode_system">Automatisch</string>
+    <string name="mode_light">Licht</string>
+    <string name="mode_dark">Donker</string>
+    <string name="set_exercises_favorites">Favorieten</string>
+    <string name="set_exercises_excluded">Uitgesloten</string>
+    <string name="set_exercises_none">Nog geen.</string>
+    <string name="set_exercises_restore">Terugzetten</string>
+    <string name="discard_title">Wijzigingen weggooien?</string>
+    <string name="discard_text">Je hebt wijzigingen die nog niet zijn opgeslagen.</string>
+    <string name="discard_yes">Weggooien</string>
+    <string name="discard_no">Verder bewerken</string>
+    <string name="update_today_title">Plan van vandaag bijwerken?</string>
+    <string name="update_today_text">Wat je al hebt afgevinkt, blijft staan.</string>
+    <string name="update_today_yes">Bijwerken</string>
+    <string name="update_today_no">Pas vanaf morgen</string>
+    <string name="saved">Opgeslagen</string>
+
+    <string name="onb_welcome_title">Welkom bij Power Booster</string>
+    <string name="onb_welcome_text">Elke ochtend een concreet plan voor koffie, water, thee, beweging en een wandeling, op de beste momenten van jouw dag. De app helpt je die ook echt te doen en leert wat voor jou werkt.</string>
+    <string name="onb_privacy">Alles blijft op deze telefoon. Geen account, geen server, geen tracking.</string>
+    <string name="onb_start">Instellen</string>
+    <string name="onb_day_title">Hoe ziet je dag eruit?</string>
+    <string name="onb_week_title">Wanneer werk je waar?</string>
+    <string name="onb_targets_title">Je doelen</string>
+    <string name="onb_targets_text">Dit zijn goede standaarden. Elke waarde mag ook 0 zijn.</string>
+    <string name="onb_more_title">Nog een paar dingen</string>
+    <string name="onb_notify_title">Meldingen</string>
+    <string name="onb_notify_text">Power Booster laat je een paar minuten van tevoren weten dat er een moment aankomt. Nooit voor je wektijd, na je bedtijd of in een bezette periode, en niet meer dan een paar per uur.</string>
+    <string name="onb_notify_allow">Meldingen toestaan</string>
+    <string name="onb_notify_allowed">Meldingen staan aan.</string>
+    <string name="onb_battery_samsung">Op Samsung-telefoons kan de accubesparing herinneringen vertragen. Zet Power Booster bij Batterij op Onbeperkt.</string>
+    <string name="onb_battery_other">Sommige telefoons leggen apps stil om de accu te sparen. Zet Power Booster bij Batterij op Onbeperkt als meldingen te laat komen.</string>
+    <string name="onb_battery_open">Open batterij-instellingen</string>
+    <string name="onb_finish">Klaar, plan mijn dag</string>
+
+    <!-- Backup, updates, about -->
+    <string name="backup_text">Bewaar al je instellingen, plannen en wat de app geleerd heeft in één bestand, bijvoorbeeld op je computer of in je eigen cloudmap.</string>
+    <string name="backup_export">Exporteren</string>
+    <string name="backup_import">Importeren</string>
+    <string name="backup_exported">Back-up opgeslagen.</string>
+    <string name="backup_imported">Back-up teruggezet.</string>
+    <string name="backup_failed">Dat lukte niet: %1$s</string>
+    <string name="backup_import_confirm">Dit vervangt alles in de app door de inhoud van de back-up.</string>
+    <string name="update_available">Versie %1$s staat klaar</string>
+    <string name="update_download">Downloaden</string>
+    <string name="update_check">Zoek naar nieuwe versies</string>
+    <string name="about_version">Versie %1$s</string>
+    <string name="about_privacy">Alles blijft op deze telefoon. De app maakt alleen verbinding met je eigen tablet in je thuisnetwerk (als je die koppelt) en kijkt op GitHub of er een nieuwe versie is. Geen analytics, geen tracking.</string>
+    <string name="about_evidence">De tijden volgen onderzoek naar cafeïne, slaap, vochtinname en beweging. Waar het bewijs dun is, zoals het precieze moment van de eerste koffie, is het een richtlijn die je zelf kunt instellen.</string>
+
+    <!-- Tablet link -->
+    <string name="tablet_text">Laat je dag ook zien op Tep, je dashboard op de tablet. De koppeling werkt alleen via je wifi thuis, zonder server, en alles gaat versleuteld.</string>
+    <string name="tablet_pair">Koppel met Tep</string>
+    <string name="tablet_show_qr">Toon QR-code</string>
+    <string name="tablet_qr_warning">Laat alleen je eigen tablet deze code scannen. Op de tablet: tandwiel → Koppelen met QR-code.</string>
+    <string name="tablet_qr_hides">De code verdwijnt na 2 minuten.</string>
+    <string name="tablet_paired">Gekoppeld</string>
+    <string name="tablet_last_seen">Laatst bijgewerkt: %1$s</string>
+    <string name="tablet_never">Nog niet gezien in je netwerk</string>
+    <string name="tablet_unpair">Ontkoppelen</string>
+    <string name="tablet_address">Adres van de tablet (alleen als hij niet vanzelf gevonden wordt)</string>
+    <string name="tablet_sync_now">Nu bijwerken</string>
+
+    <!-- Notifications -->
+    <string name="channel_moments">Momenten</string>
+    <string name="channel_moments_desc">Een paar minuten voor elk moment.</string>
+    <string name="channel_morning">Ochtend</string>
+    <string name="channel_morning_desc">Rond je wektijd, om je dag te starten.</string>
+    <string name="notif_title">%1$s · %2$s</string>
+    <string name="notif_bundle_title">%1$s · %2$d momenten</string>
+    <string name="notif_morning_title">Goedemorgen</string>
+    <string name="notif_morning_text">Hoe heb je geslapen? Tik om je dag te starten.</string>
+    <string name="notif_all_done">Alles gedaan</string>
+</resources>

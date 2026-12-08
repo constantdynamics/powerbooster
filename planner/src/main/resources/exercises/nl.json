@@ -1,0 +1,2090 @@
+[
+  {
+    "id": "nek-kantelen",
+    "name": "Nek kantelen",
+    "category": "NECK_SHOULDERS",
+    "bodyPart": "Nek",
+    "durationSec": 120,
+    "reps": 3,
+    "perSide": true,
+    "steps": [
+      "Ga rechtop zitten of staan en laat je schouders zakken.",
+      "Kantel je hoofd langzaam naar rechts, oor richting schouder.",
+      "Houd 15 tellen vast en adem rustig door.",
+      "Kom terug naar het midden en kantel naar links, ook 15 tellen.",
+      "Wissel nog 2 keer per kant af, zonder te trekken."
+    ],
+    "stepSec": [
+      10,
+      10,
+      15,
+      25,
+      60
+    ],
+    "intensity": "CALM",
+    "easier": "Kantel je hoofd maar een klein stukje en houd 5 tellen vast.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Beweeg binnen een pijnvrij bereik en trek niet aan je hoofd.",
+    "energizer": false
+  },
+  {
+    "id": "schouders-rollen",
+    "name": "Schouders rollen",
+    "category": "NECK_SHOULDERS",
+    "bodyPart": "Schouders",
+    "durationSec": 120,
+    "reps": 10,
+    "perSide": false,
+    "steps": [
+      "Zit of sta rechtop met je armen ontspannen langs je lichaam.",
+      "Trek je schouders op, rol ze naar achteren en laat ze zakken.",
+      "Maak zo 10 rustige, grote rondjes naar achteren.",
+      "Maak daarna 10 rondjes naar voren.",
+      "Laat je schouders tot slot zwaar hangen en adem 2 keer diep uit."
+    ],
+    "stepSec": [
+      10,
+      10,
+      40,
+      40,
+      20
+    ],
+    "intensity": "CALM",
+    "easier": "Maak kleinere rondjes of doe één schouder tegelijk.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Houd je nek ontspannen en maak geen schokkende bewegingen.",
+    "energizer": false
+  },
+  {
+    "id": "kin-intrekken",
+    "name": "Kin intrekken",
+    "category": "NECK_SHOULDERS",
+    "bodyPart": "Nek",
+    "durationSec": 90,
+    "reps": 10,
+    "perSide": false,
+    "steps": [
+      "Ga rechtop zitten, met je rug los van de leuning.",
+      "Kijk recht vooruit en houd je kin evenwijdig aan de vloer.",
+      "Schuif je kin recht naar achteren, alsof je een dubbele kin maakt.",
+      "Houd 3 tellen vast en laat rustig los.",
+      "Herhaal dit tot je 10 keer hebt gedaan, in een rustig tempo."
+    ],
+    "stepSec": [
+      10,
+      10,
+      10,
+      10,
+      50
+    ],
+    "intensity": "CALM",
+    "easier": "Maak de beweging kleiner en houd maar 1 tel vast.",
+    "officeSuitable": true,
+    "equipment": "CHAIR",
+    "safety": "Buig je hoofd niet naar beneden; de beweging is klein en recht naar achteren.",
+    "energizer": false
+  },
+  {
+    "id": "schouderbladen-knijpen",
+    "name": "Schouderbladen knijpen",
+    "category": "NECK_SHOULDERS",
+    "bodyPart": "Schouders",
+    "durationSec": 120,
+    "reps": 10,
+    "perSide": false,
+    "steps": [
+      "Ga op het voorste deel van je stoel zitten, met een lange rug.",
+      "Laat je armen hangen of leg je handen op je bovenbenen.",
+      "Trek je schouderbladen naar elkaar toe en een beetje omlaag.",
+      "Houd 5 tellen vast en ontspan weer.",
+      "Herhaal dit tot je 10 keer hebt gedaan en adem rustig door."
+    ],
+    "stepSec": [
+      10,
+      5,
+      10,
+      10,
+      85
+    ],
+    "intensity": "CALM",
+    "easier": "Houd 2 tellen vast in plaats van 5 en doe 6 herhalingen.",
+    "officeSuitable": true,
+    "equipment": "CHAIR",
+    "safety": "Houd je schouders laag en span niet harder aan dan prettig voelt.",
+    "energizer": false
+  },
+  {
+    "id": "over-je-schouder-kijken",
+    "name": "Over je schouder kijken",
+    "category": "NECK_SHOULDERS",
+    "bodyPart": "Nek",
+    "durationSec": 120,
+    "reps": 5,
+    "perSide": true,
+    "steps": [
+      "Zit of sta rechtop met je schouders laag.",
+      "Draai je hoofd langzaam naar rechts, alsof je over je schouder kijkt.",
+      "Houd 5 tellen vast en draai terug naar het midden.",
+      "Doe hetzelfde naar links.",
+      "Wissel af tot je 5 keer per kant hebt gedraaid."
+    ],
+    "stepSec": [
+      10,
+      10,
+      10,
+      15,
+      75
+    ],
+    "intensity": "CALM",
+    "easier": "Draai maar half zo ver en houd je blik op ooghoogte.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Draai alleen zo ver als prettig voelt en houd je schouders stil.",
+    "energizer": false
+  },
+  {
+    "id": "zijkant-nek-rekken",
+    "name": "Zijkant nek rekken",
+    "category": "NECK_SHOULDERS",
+    "bodyPart": "Nek",
+    "durationSec": 120,
+    "reps": null,
+    "perSide": true,
+    "steps": [
+      "Ga zitten en pak met je rechterhand de zijkant van je stoelzitting.",
+      "Kantel je hoofd naar links en kijk een beetje omlaag.",
+      "Leg eventueel je linkerhand licht op je hoofd, zonder te trekken.",
+      "Houd 30 tellen vast en adem rustig naar de rek toe.",
+      "Wissel van kant: andere hand aan de stoel, hoofd naar rechts, 30 tellen."
+    ],
+    "stepSec": [
+      15,
+      15,
+      15,
+      30,
+      45
+    ],
+    "intensity": "CALM",
+    "easier": "Laat je hand weg van je hoofd en kantel alleen zo ver als vanzelf gaat.",
+    "officeSuitable": true,
+    "equipment": "CHAIR",
+    "safety": "Voel je tintelingen of pijn in je arm, stop dan en kantel minder ver.",
+    "energizer": false
+  },
+  {
+    "id": "arm-voor-je-borst-rekken",
+    "name": "Arm voor je borst rekken",
+    "category": "NECK_SHOULDERS",
+    "bodyPart": "Schouders",
+    "durationSec": 100,
+    "reps": null,
+    "perSide": true,
+    "steps": [
+      "Zit of sta rechtop en strek je rechterarm voor je uit.",
+      "Breng de gestrekte arm op schouderhoogte voor je borst langs naar links.",
+      "Druk hem met je linkerhand boven de elleboog zacht naar je toe.",
+      "Houd 30 tellen vast, met je schouder laag.",
+      "Wissel van arm en houd weer 30 tellen vast."
+    ],
+    "stepSec": [
+      10,
+      10,
+      10,
+      30,
+      40
+    ],
+    "intensity": "CALM",
+    "easier": "Leg je hand op je andere schouder en laat de rek vanzelf komen, zonder te duwen.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Duw op je bovenarm en niet op je elleboog zelf.",
+    "energizer": false
+  },
+  {
+    "id": "armen-langs-de-muur",
+    "name": "Armen langs de muur",
+    "category": "NECK_SHOULDERS",
+    "bodyPart": "Schouders",
+    "durationSec": 120,
+    "reps": 10,
+    "perSide": false,
+    "steps": [
+      "Ga met je rug tegen een muur staan, voeten een kleine stap ervan af.",
+      "Zet je achterhoofd, bovenrug en billen tegen de muur.",
+      "Leg je armen in een U-vorm tegen de muur, ellebogen op schouderhoogte.",
+      "Schuif je armen langzaam omhoog, zo ver als lukt zonder hol te trekken.",
+      "Schuif ze terug naar de U-vorm. Herhaal tot je 10 keer hebt gedaan."
+    ],
+    "stepSec": [
+      15,
+      10,
+      15,
+      10,
+      70
+    ],
+    "intensity": "MODERATE",
+    "easier": "Doe dezelfde beweging met je armen een stukje los van de muur.",
+    "officeSuitable": false,
+    "equipment": "WALL",
+    "safety": "Forceer niet: het is normaal dat je handen de muur niet helemaal raken.",
+    "energizer": false
+  },
+  {
+    "id": "grote-armcirkels",
+    "name": "Grote armcirkels",
+    "category": "NECK_SHOULDERS",
+    "bodyPart": "Schouders",
+    "durationSec": 120,
+    "reps": 10,
+    "perSide": false,
+    "steps": [
+      "Ga staan met je voeten op heupbreedte en strek je armen opzij.",
+      "Maak 10 kleine rondjes naar voren.",
+      "Maak de rondjes steeds groter, tot volle cirkels, 10 keer.",
+      "Draai om: 10 kleine en daarna 10 grote rondjes naar achteren.",
+      "Laat je armen zakken en schud ze 15 tellen los."
+    ],
+    "stepSec": [
+      10,
+      20,
+      30,
+      45,
+      15
+    ],
+    "intensity": "MODERATE",
+    "easier": "Draai één arm tegelijk of maak alleen kleine rondjes.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Zorg voor genoeg ruimte om je heen en stop bij pijn in je schouder.",
+    "energizer": true
+  },
+  {
+    "id": "schouders-op-en-loslaten",
+    "name": "Schouders op en loslaten",
+    "category": "NECK_SHOULDERS",
+    "bodyPart": "Schouders",
+    "durationSec": 90,
+    "reps": 8,
+    "perSide": false,
+    "steps": [
+      "Zit of sta rechtop, adem in en trek je schouders op naar je oren.",
+      "Houd 3 tellen vast en span je schouders goed aan.",
+      "Adem uit en laat je schouders in één keer zakken.",
+      "Herhaal dit nog 7 keer in je eigen tempo.",
+      "Voel 10 tellen hoe los en zwaar je schouders nu zijn."
+    ],
+    "stepSec": [
+      5,
+      5,
+      5,
+      65,
+      10
+    ],
+    "intensity": "CALM",
+    "easier": "Trek je schouders maar half op en laat ze rustig zakken.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Houd je adem niet lang vast en span niet aan tot het pijn doet.",
+    "energizer": true
+  },
+  {
+    "id": "polsen-en-onderarmen-rekken",
+    "name": "Polsen en onderarmen rekken",
+    "category": "ARMS_WRISTS",
+    "bodyPart": "Polsen",
+    "durationSec": 110,
+    "reps": null,
+    "perSide": true,
+    "steps": [
+      "Strek je rechterarm voor je uit, handpalm naar beneden.",
+      "Buig je hand omlaag en druk met je andere hand zacht mee. Houd 15 tellen vast.",
+      "Draai je handpalm naar boven en trek je vingers zacht omlaag. Houd 15 tellen vast.",
+      "Wissel van arm en doe beide rekken ook links.",
+      "Schud je handen tot slot 15 tellen los."
+    ],
+    "stepSec": [
+      10,
+      20,
+      20,
+      45,
+      15
+    ],
+    "intensity": "CALM",
+    "easier": "Laat je andere hand weg en buig je pols alleen op eigen kracht.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Rek tot je een lichte trek voelt; stop als je tintelingen in je vingers krijgt.",
+    "energizer": false
+  },
+  {
+    "id": "polsen-draaien",
+    "name": "Polsen draaien",
+    "category": "ARMS_WRISTS",
+    "bodyPart": "Polsen",
+    "durationSec": 100,
+    "reps": 10,
+    "perSide": false,
+    "steps": [
+      "Houd je ellebogen bij je lichaam en je onderarmen voor je uit.",
+      "Maak losse vuisten en draai je polsen 10 keer naar buiten rond.",
+      "Draai daarna 10 keer naar binnen.",
+      "Draai je handpalmen 10 keer om: naar boven, naar beneden.",
+      "Schud je handen los en laat je vingers bungelen."
+    ],
+    "stepSec": [
+      10,
+      25,
+      25,
+      25,
+      15
+    ],
+    "intensity": "CALM",
+    "easier": "Doe één pols tegelijk en maak kleinere rondjes.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Draai rustig en maak de beweging kleiner als het pijn doet.",
+    "energizer": false
+  },
+  {
+    "id": "vuist-en-vingers-spreiden",
+    "name": "Vuist en vingers spreiden",
+    "category": "ARMS_WRISTS",
+    "bodyPart": "Handen",
+    "durationSec": 80,
+    "reps": 30,
+    "perSide": false,
+    "steps": [
+      "Houd je handen voor je, ellebogen ontspannen.",
+      "Knijp je handen stevig dicht tot een vuist.",
+      "Spreid daarna je vingers zo wijd als je kunt.",
+      "Wissel vlot af tussen vuist en spreiden, 30 keer.",
+      "Schud je handen tot slot 15 tellen los."
+    ],
+    "stepSec": [
+      5,
+      5,
+      5,
+      50,
+      15
+    ],
+    "intensity": "CALM",
+    "easier": "Doe het in een rustiger tempo en knijp minder hard.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Knijp stevig maar niet krampachtig, en stop bij pijn in je duim of vingers.",
+    "energizer": true
+  },
+  {
+    "id": "vingertoppen-tikken",
+    "name": "Vingertoppen tikken",
+    "category": "ARMS_WRISTS",
+    "bodyPart": "Handen",
+    "durationSec": 120,
+    "reps": 10,
+    "perSide": false,
+    "steps": [
+      "Leg je handen ontspannen op je bovenbenen, handpalmen omhoog.",
+      "Tik met je duim één voor één je vingertoppen aan, van wijsvinger tot pink.",
+      "Tik daarna terug van pink naar wijsvinger.",
+      "Doe dit met beide handen tegelijk, 10 keer heen en terug.",
+      "Doe tot slot nog een paar rondes zo vlot als je kunt."
+    ],
+    "stepSec": [
+      10,
+      15,
+      10,
+      55,
+      30
+    ],
+    "intensity": "CALM",
+    "easier": "Doe één hand tegelijk en neem rustig de tijd.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Tik licht en houd je schouders ontspannen; hard drukken is niet nodig.",
+    "energizer": false
+  },
+  {
+    "id": "handpalmen-tegen-elkaar",
+    "name": "Handpalmen tegen elkaar",
+    "category": "ARMS_WRISTS",
+    "bodyPart": "Armen",
+    "durationSec": 110,
+    "reps": 6,
+    "perSide": false,
+    "steps": [
+      "Zit rechtop en breng je handen voor je borst samen, ellebogen opzij.",
+      "Druk je handpalmen 10 tellen stevig tegen elkaar.",
+      "Ontspan 5 tellen en schud je handen kort los.",
+      "Herhaal dit nog 5 keer.",
+      "Strek tot slot je armen 10 tellen ontspannen naar voren."
+    ],
+    "stepSec": [
+      10,
+      10,
+      5,
+      75,
+      10
+    ],
+    "intensity": "MODERATE",
+    "easier": "Druk met halve kracht en houd 5 tellen vast.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Blijf rustig doorademen; houd je adem niet in tijdens het drukken.",
+    "energizer": false
+  },
+  {
+    "id": "onder-je-bureau-duwen",
+    "name": "Onder je bureau duwen",
+    "category": "ARMS_WRISTS",
+    "bodyPart": "Armen",
+    "durationSec": 120,
+    "reps": 6,
+    "perSide": false,
+    "steps": [
+      "Ga recht voor je bureau zitten en leg je handpalmen tegen de onderkant van het blad.",
+      "Duw 10 tellen omhoog, alsof je het bureau wilt optillen.",
+      "Ontspan 5 tellen.",
+      "Herhaal dit nog 5 keer en adem rustig door.",
+      "Leg tot slot je handen op het blad en duw 10 tellen omlaag."
+    ],
+    "stepSec": [
+      10,
+      10,
+      5,
+      75,
+      20
+    ],
+    "intensity": "MODERATE",
+    "easier": "Duw zachter en houd maar 5 tellen vast.",
+    "officeSuitable": true,
+    "equipment": "DESK",
+    "safety": "Duw alleen tegen een stevig bureau dat niet kan kantelen of verschuiven.",
+    "energizer": false
+  },
+  {
+    "id": "dippen-op-een-stoel",
+    "name": "Dippen op een stoel",
+    "category": "ARMS_WRISTS",
+    "bodyPart": "Armen",
+    "durationSec": 120,
+    "reps": 8,
+    "perSide": false,
+    "steps": [
+      "Zet een stevige stoel zonder wieltjes met de rugleuning tegen een muur.",
+      "Ga op de rand zitten en zet je handen naast je billen, vingers naar voren.",
+      "Schuif je billen van de stoel; je voeten staan plat, knieën gebogen.",
+      "Buig je ellebogen naar achteren en zak een klein stukje. Duw jezelf weer op.",
+      "Doe 2 rondes van 8 keer, met 20 tellen rust ertussen."
+    ],
+    "stepSec": [
+      10,
+      10,
+      10,
+      10,
+      80
+    ],
+    "intensity": "MODERATE",
+    "easier": "Blijf zitten en duw je billen alleen een paar centimeter omhoog van de stoel.",
+    "officeSuitable": false,
+    "equipment": "CHAIR",
+    "safety": "Zak niet dieper dan tot je bovenarmen horizontaal zijn, om je schouders te sparen.",
+    "energizer": false
+  },
+  {
+    "id": "schaduwboksen",
+    "name": "Schaduwboksen",
+    "category": "ARMS_WRISTS",
+    "bodyPart": "Armen",
+    "durationSec": 150,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Ga in een lichte spreidstand staan, knieën licht gebogen, vuisten bij je kin.",
+      "Stoot afwisselend links en rechts recht voor je uit, 30 tellen.",
+      "Rust 15 tellen en blijf licht verend op je voeten staan.",
+      "Stoot weer 30 tellen, nu met kleine pasjes heen en weer.",
+      "Doe nog een ronde van 30 tellen en wandel daarna 30 tellen rustig uit."
+    ],
+    "stepSec": [
+      15,
+      30,
+      15,
+      30,
+      60
+    ],
+    "intensity": "BRISK",
+    "easier": "Stoot rustiger en blijf met je voeten op de plaats staan.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Strek je ellebogen niet met een klap door; houd ze licht gebogen.",
+    "energizer": true
+  },
+  {
+    "id": "stoten-boven-je-hoofd",
+    "name": "Stoten boven je hoofd",
+    "category": "ARMS_WRISTS",
+    "bodyPart": "Armen",
+    "durationSec": 120,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Ga staan met je voeten op heupbreedte en je vuisten bij je schouders.",
+      "Stoot afwisselend links en rechts naar het plafond, 30 tellen in tempo.",
+      "Rust 15 tellen en laat je armen hangen.",
+      "Stoot nog 30 tellen, nu met een kleine kniebuiging bij elke stoot.",
+      "Rust 15 tellen en stoot tot slot nog 20 tellen zo snel als je kunt."
+    ],
+    "stepSec": [
+      10,
+      30,
+      15,
+      30,
+      35
+    ],
+    "intensity": "BRISK",
+    "easier": "Stoot langzamer, of doe het zittend op een stoel.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Kijk recht vooruit en trek je onderrug niet hol als je armen omhoog gaan.",
+    "energizer": true
+  },
+  {
+    "id": "opdrukken-tegen-de-muur",
+    "name": "Opdrukken tegen de muur",
+    "category": "ARMS_WRISTS",
+    "bodyPart": "Armen",
+    "durationSec": 130,
+    "reps": 10,
+    "perSide": false,
+    "steps": [
+      "Ga op ongeveer een armlengte van de muur staan.",
+      "Zet je handen op schouderhoogte tegen de muur, iets breder dan je schouders.",
+      "Buig je ellebogen en breng je borst naar de muur; je lichaam blijft recht.",
+      "Duw jezelf rustig terug. Doe dit 10 keer.",
+      "Rust 20 tellen en doe nog een ronde van 10."
+    ],
+    "stepSec": [
+      10,
+      10,
+      10,
+      40,
+      60
+    ],
+    "intensity": "MODERATE",
+    "easier": "Ga dichter bij de muur staan, dan wordt het lichter.",
+    "officeSuitable": false,
+    "equipment": "WALL",
+    "safety": "Draag schoenen of sta op blote voeten, zodat je voeten niet kunnen wegglijden.",
+    "energizer": false
+  },
+  {
+    "id": "zittende-rugdraai",
+    "name": "Zittende rugdraai",
+    "category": "BACK_CORE",
+    "bodyPart": "Rug",
+    "durationSec": 120,
+    "reps": null,
+    "perSide": true,
+    "steps": [
+      "Zit rechtop met je voeten plat op de grond.",
+      "Leg je rechterhand op je linkerknie en je linkerhand achter je op de stoel.",
+      "Adem in en maak je lang. Draai bij het uitademen rustig naar links.",
+      "Houd 20 tellen vast en kom dan terug naar het midden.",
+      "Doe hetzelfde naar rechts en herhaal daarna beide kanten nog een keer."
+    ],
+    "stepSec": [
+      10,
+      10,
+      10,
+      20,
+      70
+    ],
+    "intensity": "CALM",
+    "easier": "Draai minder ver en laat je handen gewoon op je bovenbenen liggen.",
+    "officeSuitable": true,
+    "equipment": "CHAIR",
+    "safety": "Draai vanuit je bovenrug en duw niet extra door met je armen.",
+    "energizer": false
+  },
+  {
+    "id": "hol-en-bol-op-je-stoel",
+    "name": "Hol en bol op je stoel",
+    "category": "BACK_CORE",
+    "bodyPart": "Rug",
+    "durationSec": 100,
+    "reps": 8,
+    "perSide": false,
+    "steps": [
+      "Ga op het voorste deel van je stoel zitten, handen op je knieën.",
+      "Adem in, maak je rug hol en breng je borst naar voren.",
+      "Adem uit, maak je rug bol en laat je kin naar je borst zakken.",
+      "Wissel rustig af op het ritme van je adem, tot je 8 keer hebt gedaan.",
+      "Ga tot slot weer rechtop zitten met een lange rug."
+    ],
+    "stepSec": [
+      10,
+      8,
+      8,
+      64,
+      10
+    ],
+    "intensity": "CALM",
+    "easier": "Maak de beweging kleiner en houd je handen op je bovenbenen.",
+    "officeSuitable": true,
+    "equipment": "CHAIR",
+    "safety": "Beweeg langzaam en binnen een prettig bereik, zeker bij een gevoelige onderrug.",
+    "energizer": false
+  },
+  {
+    "id": "knieen-heffen-op-je-stoel",
+    "name": "Knieën heffen op je stoel",
+    "category": "BACK_CORE",
+    "bodyPart": "Core",
+    "durationSec": 120,
+    "reps": 8,
+    "perSide": true,
+    "steps": [
+      "Zit rechtop zonder tegen de leuning te leunen, handen naast je op de zitting.",
+      "Span je buik licht aan en til je rechterknie een paar centimeter op.",
+      "Houd 5 tellen vast en zet je voet rustig neer.",
+      "Doe hetzelfde met je linkerknie.",
+      "Wissel af tot je 8 keer per kant hebt getild."
+    ],
+    "stepSec": [
+      10,
+      10,
+      5,
+      15,
+      80
+    ],
+    "intensity": "MODERATE",
+    "easier": "Til je voet maar net los van de grond en houd 2 tellen vast.",
+    "officeSuitable": true,
+    "equipment": "CHAIR",
+    "safety": "Leun niet achterover en blijf gewoon doorademen.",
+    "energizer": false
+  },
+  {
+    "id": "staand-achterover-buigen",
+    "name": "Staand achterover buigen",
+    "category": "BACK_CORE",
+    "bodyPart": "Onderrug",
+    "durationSec": 90,
+    "reps": 8,
+    "perSide": false,
+    "steps": [
+      "Ga staan met je voeten op heupbreedte en je handen in je onderrug.",
+      "Duw je heupen iets naar voren en buig rustig een klein stukje achterover.",
+      "Kijk schuin omhoog en houd 3 tellen vast.",
+      "Kom terug rechtop. Herhaal tot je 8 keer hebt gedaan.",
+      "Sta tot slot 10 tellen stil en adem rustig door."
+    ],
+    "stepSec": [
+      10,
+      10,
+      5,
+      55,
+      10
+    ],
+    "intensity": "CALM",
+    "easier": "Buig maar een paar centimeter achterover en houd je blik recht vooruit.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Ga niet verder dan prettig voelt; stop als er pijn naar je been uitstraalt.",
+    "energizer": false
+  },
+  {
+    "id": "knie-naar-elleboog",
+    "name": "Knie naar elleboog",
+    "category": "BACK_CORE",
+    "bodyPart": "Core",
+    "durationSec": 165,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Ga staan met je handen achter je hoofd en je ellebogen wijd.",
+      "Breng je rechterknie omhoog en draai je linkerelleboog ernaartoe.",
+      "Zet je voet neer en doe hetzelfde met de andere kant.",
+      "Wissel vlot af: 30 tellen werken en 15 tellen rust.",
+      "Doe nog 2 rondes van 30 tellen werken en 15 tellen rust."
+    ],
+    "stepSec": [
+      10,
+      10,
+      10,
+      45,
+      90
+    ],
+    "intensity": "BRISK",
+    "easier": "Doe het rustiger en tik je knie met je hand aan in plaats van met je elleboog.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Trek niet aan je hoofd; je vingers raken je hoofd alleen licht.",
+    "energizer": true
+  },
+  {
+    "id": "bergbeklimmers",
+    "name": "Bergbeklimmers",
+    "category": "BACK_CORE",
+    "bodyPart": "Core",
+    "durationSec": 170,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Ga in de opdrukhouding staan, handen onder je schouders, lichaam recht.",
+      "Trek je rechterknie naar je borst en zet je voet terug.",
+      "Wissel vlot af alsof je rent, 30 tellen.",
+      "Rust 20 tellen op je knieën.",
+      "Doe nog 2 rondes van 30 tellen werken en 20 tellen rust."
+    ],
+    "stepSec": [
+      15,
+      5,
+      30,
+      20,
+      100
+    ],
+    "intensity": "BRISK",
+    "easier": "Zet je handen op een stevige stoel tegen de muur en stap je knieën rustig naar voren.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Houd je schouders boven je handen en je buik aangespannen, zodat je rug niet doorzakt.",
+    "energizer": false
+  },
+  {
+    "id": "houthakker",
+    "name": "Houthakker",
+    "category": "BACK_CORE",
+    "bodyPart": "Core",
+    "durationSec": 160,
+    "reps": 10,
+    "perSide": true,
+    "steps": [
+      "Ga breed staan en vouw je handen in elkaar boven je rechterschouder.",
+      "Hak in één vloeiende beweging schuin naar beneden, richting je linkerknie.",
+      "Zak daarbij door je knieën en kom krachtig terug omhoog.",
+      "Doe dit 10 keer vlot achter elkaar en daarna 10 keer naar de andere kant.",
+      "Rust 20 tellen en doe beide kanten nog een keer."
+    ],
+    "stepSec": [
+      10,
+      5,
+      5,
+      60,
+      80
+    ],
+    "intensity": "BRISK",
+    "easier": "Maak de beweging kleiner en langzamer, zonder diep door je knieën te zakken.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Draai je voeten en heupen mee, zodat je onderrug niet alle draaiing opvangt.",
+    "energizer": false
+  },
+  {
+    "id": "kruislings-tenen-tikken",
+    "name": "Kruislings tenen tikken",
+    "category": "BACK_CORE",
+    "bodyPart": "Core",
+    "durationSec": 155,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Ga breed staan met je armen zijwaarts gestrekt.",
+      "Buig door je knieën en tik met je rechterhand richting je linkervoet.",
+      "Kom omhoog en tik met je linkerhand richting je rechtervoet.",
+      "Wissel vlot af: 30 tellen werken en 15 tellen rust.",
+      "Doe nog 2 rondes en loop daarna rustig uit."
+    ],
+    "stepSec": [
+      10,
+      5,
+      5,
+      45,
+      90
+    ],
+    "intensity": "BRISK",
+    "easier": "Tik je knie of scheenbeen aan in plaats van je voet, in een rustig tempo.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Buig je knieën goed mee en reik niet verder dan je onderrug prettig vindt.",
+    "energizer": true
+  },
+  {
+    "id": "plank-op-je-onderarmen",
+    "name": "Plank op je onderarmen",
+    "category": "BACK_CORE",
+    "bodyPart": "Core",
+    "durationSec": 170,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Ga op je onderarmen en tenen liggen, ellebogen onder je schouders.",
+      "Maak een rechte lijn van hoofd tot hielen en span je buik en billen aan.",
+      "Houd 20 tot 30 tellen vast en adem rustig door.",
+      "Rust 20 tellen op je knieën.",
+      "Doe dit nog 2 keer."
+    ],
+    "stepSec": [
+      15,
+      5,
+      30,
+      20,
+      100
+    ],
+    "intensity": "MODERATE",
+    "easier": "Doe de plank op je knieën in plaats van op je tenen.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Stop als je onderrug gaat doorzakken of pijn doet.",
+    "energizer": false
+  },
+  {
+    "id": "arm-en-been-strekken",
+    "name": "Arm en been strekken",
+    "category": "BACK_CORE",
+    "bodyPart": "Rug",
+    "durationSec": 120,
+    "reps": 8,
+    "perSide": true,
+    "steps": [
+      "Ga op handen en knieën zitten, handen onder je schouders, knieën onder je heupen.",
+      "Strek je rechterarm naar voren en je linkerbeen naar achteren.",
+      "Houd 3 tellen vast met een rechte rug en zak dan terug.",
+      "Doe hetzelfde met je linkerarm en rechterbeen.",
+      "Wissel rustig af tot je 8 keer per kant hebt gedaan."
+    ],
+    "stepSec": [
+      10,
+      5,
+      5,
+      10,
+      90
+    ],
+    "intensity": "MODERATE",
+    "easier": "Strek alleen je arm of alleen je been.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Leg een kleed of handdoek onder je knieën en til je been niet hoger dan je rug.",
+    "energizer": false
+  },
+  {
+    "id": "opstaan-en-gaan-zitten",
+    "name": "Opstaan en gaan zitten",
+    "category": "LEGS_HIPS",
+    "bodyPart": "Benen",
+    "durationSec": 140,
+    "reps": 10,
+    "perSide": false,
+    "steps": [
+      "Ga op het voorste deel van een stevige stoel zitten, voeten op heupbreedte.",
+      "Leun iets voorover en sta op zonder je handen te gebruiken.",
+      "Ga langzaam weer zitten; neem 3 tellen voor het zakken.",
+      "Herhaal dit tot je 10 keer hebt gedaan, in een rustig tempo.",
+      "Rust 20 tellen en doe nog een ronde van 10."
+    ],
+    "stepSec": [
+      10,
+      5,
+      5,
+      50,
+      70
+    ],
+    "intensity": "MODERATE",
+    "easier": "Gebruik je handen op je bovenbenen om omhoog te komen.",
+    "officeSuitable": true,
+    "equipment": "CHAIR",
+    "safety": "Gebruik een stoel zonder wieltjes, of zet de wieltjes op de rem.",
+    "energizer": false
+  },
+  {
+    "id": "op-je-tenen-staan",
+    "name": "Op je tenen staan",
+    "category": "LEGS_HIPS",
+    "bodyPart": "Kuiten",
+    "durationSec": 170,
+    "reps": 15,
+    "perSide": false,
+    "steps": [
+      "Ga naast je bureau staan en houd het blad licht vast.",
+      "Kom langzaam omhoog op je tenen.",
+      "Houd 2 tellen vast en zak langzaam terug.",
+      "Herhaal dit tot je 15 keer hebt gedaan.",
+      "Rust 15 tellen en doe nog een ronde van 15."
+    ],
+    "stepSec": [
+      10,
+      5,
+      5,
+      70,
+      80
+    ],
+    "intensity": "MODERATE",
+    "easier": "Kom maar een klein stukje omhoog en doe 10 herhalingen.",
+    "officeSuitable": true,
+    "equipment": "DESK",
+    "safety": "Houd je bureau vast voor je evenwicht en zak gecontroleerd terug.",
+    "energizer": false
+  },
+  {
+    "id": "been-strekken-op-je-stoel",
+    "name": "Been strekken op je stoel",
+    "category": "LEGS_HIPS",
+    "bodyPart": "Bovenbenen",
+    "durationSec": 130,
+    "reps": 10,
+    "perSide": true,
+    "steps": [
+      "Zit rechtop met je voeten plat op de grond.",
+      "Strek je rechterbeen tot het recht voor je uit is.",
+      "Span je bovenbeen aan, trek je tenen naar je toe en houd 3 tellen vast.",
+      "Laat je been rustig zakken en herhaal tot je 10 keer hebt gedaan.",
+      "Doe daarna 10 keer met je linkerbeen."
+    ],
+    "stepSec": [
+      10,
+      5,
+      5,
+      50,
+      60
+    ],
+    "intensity": "CALM",
+    "easier": "Strek je been maar half en houd 1 tel vast.",
+    "officeSuitable": true,
+    "equipment": "CHAIR",
+    "safety": "Strek je knie rustig en zet hem niet met een klap op slot.",
+    "energizer": false
+  },
+  {
+    "id": "been-zijwaarts-heffen",
+    "name": "Been zijwaarts heffen",
+    "category": "LEGS_HIPS",
+    "bodyPart": "Heupen",
+    "durationSec": 110,
+    "reps": 10,
+    "perSide": true,
+    "steps": [
+      "Ga naast je bureau staan en houd het blad met één hand vast.",
+      "Til je buitenste been gestrekt een stukje zijwaarts op.",
+      "Laat het langzaam zakken zonder de vloer echt te raken.",
+      "Doe dit 10 keer, draai je om en doe 10 keer met je andere been.",
+      "Zet beide voeten neer en sta 10 tellen ontspannen."
+    ],
+    "stepSec": [
+      10,
+      5,
+      5,
+      80,
+      10
+    ],
+    "intensity": "MODERATE",
+    "easier": "Til je been maar een paar centimeter op.",
+    "officeSuitable": true,
+    "equipment": "DESK",
+    "safety": "Blijf rechtop staan en leun niet naar de andere kant.",
+    "energizer": false
+  },
+  {
+    "id": "stoeltje-tegen-de-muur",
+    "name": "Stoeltje tegen de muur",
+    "category": "LEGS_HIPS",
+    "bodyPart": "Bovenbenen",
+    "durationSec": 170,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Ga met je rug tegen de muur staan, voeten een stap naar voren.",
+      "Schuif omlaag tot je knieën ongeveer een hoek van 90 graden maken.",
+      "Houd 20 tot 30 tellen vast en adem rustig door.",
+      "Kom omhoog en rust 30 tellen.",
+      "Doe dit nog 2 keer, met 30 tellen rust ertussen."
+    ],
+    "stepSec": [
+      10,
+      10,
+      30,
+      30,
+      90
+    ],
+    "intensity": "MODERATE",
+    "easier": "Zak minder diep, zodat je knieën een ruimere hoek maken.",
+    "officeSuitable": false,
+    "equipment": "WALL",
+    "safety": "Houd je knieën recht boven je enkels en stop bij kniepijn.",
+    "energizer": false
+  },
+  {
+    "id": "kniebuiging-en-op-je-tenen",
+    "name": "Kniebuiging en op je tenen",
+    "category": "LEGS_HIPS",
+    "bodyPart": "Benen",
+    "durationSec": 150,
+    "reps": 12,
+    "perSide": false,
+    "steps": [
+      "Ga staan met je voeten op heupbreedte en je armen voor je uit.",
+      "Zak door je knieën alsof je op een stoel gaat zitten.",
+      "Kom krachtig omhoog en ga door tot je op je tenen staat.",
+      "Doe dit 12 keer in een vlot tempo en rust dan 20 tellen.",
+      "Doe nog 2 rondes van 12 keer."
+    ],
+    "stepSec": [
+      10,
+      5,
+      5,
+      50,
+      80
+    ],
+    "intensity": "BRISK",
+    "easier": "Zak minder diep en sla het op je tenen komen over.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Houd je knieën in de richting van je tenen en je hielen plat bij het zakken.",
+    "energizer": true
+  },
+  {
+    "id": "uitvalspas-afwisselend",
+    "name": "Uitvalspas afwisselend",
+    "category": "LEGS_HIPS",
+    "bodyPart": "Benen",
+    "durationSec": 160,
+    "reps": 10,
+    "perSide": true,
+    "steps": [
+      "Ga rechtop staan met je handen in je zij.",
+      "Zet een grote stap naar voren en zak tot beide knieën gebogen zijn.",
+      "Duw je af met je voorste voet en kom terug naar de beginhouding.",
+      "Wissel van been en ga vlot door, tot je 10 keer per kant hebt gedaan.",
+      "Rust 20 tellen en doe nog een ronde."
+    ],
+    "stepSec": [
+      10,
+      5,
+      5,
+      60,
+      80
+    ],
+    "intensity": "BRISK",
+    "easier": "Maak kleinere stappen en zak minder diep, of houd een stoel vast.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Houd je voorste knie boven je enkel en laat je achterste knie niet op de vloer bonken.",
+    "energizer": false
+  },
+  {
+    "id": "opstappen-op-de-trap",
+    "name": "Opstappen op de trap",
+    "category": "LEGS_HIPS",
+    "bodyPart": "Benen",
+    "durationSec": 180,
+    "reps": 10,
+    "perSide": true,
+    "steps": [
+      "Ga voor de onderste traptrede staan en houd de leuning vast.",
+      "Stap met je rechtervoet op de trede en zet je linkervoet ernaast.",
+      "Stap weer af, eerst rechts, dan links.",
+      "Doe dit 10 keer en wissel dan van beginbeen, in een vlot tempo.",
+      "Rust 20 tellen en doe nog een ronde."
+    ],
+    "stepSec": [
+      10,
+      5,
+      5,
+      70,
+      90
+    ],
+    "intensity": "BRISK",
+    "easier": "Stap in een rustig tempo en neem tussendoor even pauze.",
+    "officeSuitable": false,
+    "equipment": "STAIRS",
+    "safety": "Zet je hele voet op de trede en houd de leuning vast.",
+    "energizer": false
+  },
+  {
+    "id": "uitvalspas-met-knieheffing",
+    "name": "Uitvalspas met knieheffing",
+    "category": "LEGS_HIPS",
+    "bodyPart": "Benen",
+    "durationSec": 160,
+    "reps": 8,
+    "perSide": true,
+    "steps": [
+      "Ga rechtop staan, voeten op heupbreedte.",
+      "Zet een grote stap naar achteren met je rechterbeen en zak door je knieën.",
+      "Kom omhoog en breng je rechterknie krachtig naar voren omhoog.",
+      "Doe dit 8 keer achter elkaar en wissel dan van been.",
+      "Rust 20 tellen en doe beide kanten nog een keer."
+    ],
+    "stepSec": [
+      10,
+      5,
+      5,
+      60,
+      80
+    ],
+    "intensity": "BRISK",
+    "easier": "Laat de knieheffing weg en zak minder diep.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Houd bij de knieheffing eventueel een stoel of muur vast voor je evenwicht.",
+    "energizer": false
+  },
+  {
+    "id": "bruggetje",
+    "name": "Bruggetje",
+    "category": "LEGS_HIPS",
+    "bodyPart": "Billen",
+    "durationSec": 170,
+    "reps": 12,
+    "perSide": false,
+    "steps": [
+      "Ga op je rug liggen met gebogen knieën en je voeten plat op de vloer.",
+      "Span je billen aan en duw je heupen omhoog tot je een rechte lijn maakt.",
+      "Houd 3 tellen vast en zak rustig terug.",
+      "Herhaal dit tot je 12 keer hebt gedaan.",
+      "Rust 20 tellen en doe nog een ronde van 12."
+    ],
+    "stepSec": [
+      15,
+      5,
+      5,
+      65,
+      80
+    ],
+    "intensity": "MODERATE",
+    "easier": "Til je heupen maar een klein stukje op en houd 1 tel vast.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Duw vanuit je billen en niet vanuit je onderrug; maak je rug niet hol.",
+    "energizer": false
+  },
+  {
+    "id": "uitrekken-boven-je-hoofd",
+    "name": "Uitrekken boven je hoofd",
+    "category": "MOBILITY",
+    "bodyPart": "Hele lichaam",
+    "durationSec": 90,
+    "reps": null,
+    "perSide": true,
+    "steps": [
+      "Zit of sta rechtop met je voeten stevig op de grond.",
+      "Vlecht je vingers in elkaar en strek je armen boven je hoofd.",
+      "Duw je handpalmen naar het plafond en maak jezelf lang, 10 tellen.",
+      "Buig rustig naar rechts en daarna naar links, 10 tellen per kant.",
+      "Laat je armen zakken en doe het geheel nog 2 keer."
+    ],
+    "stepSec": [
+      5,
+      5,
+      10,
+      25,
+      45
+    ],
+    "intensity": "CALM",
+    "easier": "Strek één arm tegelijk omhoog en buig minder ver opzij.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Houd je schouders weg van je oren en buig niet verder dan prettig voelt.",
+    "energizer": true
+  },
+  {
+    "id": "voorkant-heup-rekken",
+    "name": "Voorkant heup rekken",
+    "category": "MOBILITY",
+    "bodyPart": "Heupen",
+    "durationSec": 110,
+    "reps": null,
+    "perSide": true,
+    "steps": [
+      "Ga naast je bureau staan en houd het blad met één hand vast.",
+      "Zet een grote stap naar voren met je linkerbeen; je achterste hiel komt los.",
+      "Buig je voorste knie licht, span je billen aan en duw je heup naar voren.",
+      "Houd 30 tellen vast; je voelt de rek aan de voorkant van je rechterheup.",
+      "Wissel van been en houd weer 30 tellen vast."
+    ],
+    "stepSec": [
+      10,
+      10,
+      10,
+      30,
+      50
+    ],
+    "intensity": "CALM",
+    "easier": "Maak een kleinere stap en duw je heup maar een klein stukje naar voren.",
+    "officeSuitable": true,
+    "equipment": "DESK",
+    "safety": "Houd je romp rechtop en trek je onderrug niet hol.",
+    "energizer": false
+  },
+  {
+    "id": "bil-rekken-op-je-stoel",
+    "name": "Bil rekken op je stoel",
+    "category": "MOBILITY",
+    "bodyPart": "Heupen",
+    "durationSec": 110,
+    "reps": null,
+    "perSide": true,
+    "steps": [
+      "Zit rechtop en leg je rechterenkel op je linkerknie.",
+      "Laat je rechterknie ontspannen naar beneden zakken.",
+      "Buig vanuit je heupen met een rechte rug iets naar voren.",
+      "Houd 30 tellen vast en adem rustig door.",
+      "Wissel van been en houd weer 30 tellen vast."
+    ],
+    "stepSec": [
+      10,
+      10,
+      10,
+      30,
+      50
+    ],
+    "intensity": "CALM",
+    "easier": "Leg je enkel lager, op je scheenbeen, en blijf rechtop zitten.",
+    "officeSuitable": true,
+    "equipment": "CHAIR",
+    "safety": "Voel je pijn in je knie, leg je enkel dan lager of sla deze oefening over.",
+    "energizer": false
+  },
+  {
+    "id": "achterkant-been-rekken",
+    "name": "Achterkant been rekken",
+    "category": "MOBILITY",
+    "bodyPart": "Bovenbenen",
+    "durationSec": 100,
+    "reps": null,
+    "perSide": true,
+    "steps": [
+      "Ga op het voorste deel van je stoel zitten.",
+      "Strek je rechterbeen naar voren met je hiel op de grond, tenen omhoog.",
+      "Buig vanuit je heupen met een rechte rug naar voren tot je rek voelt.",
+      "Houd 30 tellen vast en adem rustig door.",
+      "Wissel van been en houd weer 30 tellen vast."
+    ],
+    "stepSec": [
+      5,
+      10,
+      10,
+      30,
+      45
+    ],
+    "intensity": "CALM",
+    "easier": "Buig je gestrekte knie een beetje en leun minder ver voorover.",
+    "officeSuitable": true,
+    "equipment": "CHAIR",
+    "safety": "Houd je rug lang en veer niet op en neer.",
+    "energizer": false
+  },
+  {
+    "id": "enkels-draaien",
+    "name": "Enkels draaien",
+    "category": "MOBILITY",
+    "bodyPart": "Enkels",
+    "durationSec": 110,
+    "reps": 10,
+    "perSide": true,
+    "steps": [
+      "Zit rechtop en til je rechtervoet een stukje van de grond.",
+      "Draai je voet 10 keer rustig rond naar buiten.",
+      "Draai daarna 10 keer naar binnen.",
+      "Wijs 10 keer afwisselend met je tenen naar voren en naar je toe.",
+      "Zet je voet neer en doe alles nog eens met je linkervoet."
+    ],
+    "stepSec": [
+      5,
+      15,
+      15,
+      20,
+      55
+    ],
+    "intensity": "CALM",
+    "easier": "Laat je hiel op de grond staan en beweeg alleen je voorvoet.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Draai rustig en forceer niet als je enkel stijf of pijnlijk voelt.",
+    "energizer": false
+  },
+  {
+    "id": "kuit-rekken-aan-de-muur",
+    "name": "Kuit rekken aan de muur",
+    "category": "MOBILITY",
+    "bodyPart": "Kuiten",
+    "durationSec": 105,
+    "reps": null,
+    "perSide": true,
+    "steps": [
+      "Ga voor een muur staan en zet je handen er op schouderhoogte tegen.",
+      "Zet je rechterbeen een grote stap naar achteren, hiel op de grond.",
+      "Buig je voorste knie en duw je heupen naar de muur tot je rek voelt.",
+      "Houd 30 tellen vast, met je achterste been gestrekt.",
+      "Wissel van been en houd weer 30 tellen vast."
+    ],
+    "stepSec": [
+      10,
+      10,
+      10,
+      30,
+      45
+    ],
+    "intensity": "CALM",
+    "easier": "Zet je achterste voet minder ver naar achteren.",
+    "officeSuitable": true,
+    "equipment": "WALL",
+    "safety": "Houd je achterste hiel op de grond en veer niet op en neer.",
+    "energizer": false
+  },
+  {
+    "id": "borst-openen",
+    "name": "Borst openen",
+    "category": "MOBILITY",
+    "bodyPart": "Borst",
+    "durationSec": 100,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Zit op het voorste deel van je stoel of sta rechtop.",
+      "Breng je armen achter je en vouw je handen in elkaar.",
+      "Trek je schouders naar achteren en til je handen een klein stukje op.",
+      "Houd 20 tellen vast, kijk recht vooruit en adem rustig.",
+      "Laat los, schud je armen uit en doe dit nog 2 keer."
+    ],
+    "stepSec": [
+      5,
+      10,
+      10,
+      20,
+      55
+    ],
+    "intensity": "CALM",
+    "easier": "Leg je handen op je onderrug en breng je ellebogen zacht naar elkaar toe.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Til je armen alleen zo ver op als je schouders prettig vinden.",
+    "energizer": false
+  },
+  {
+    "id": "heupen-draaien",
+    "name": "Heupen draaien",
+    "category": "MOBILITY",
+    "bodyPart": "Heupen",
+    "durationSec": 120,
+    "reps": 10,
+    "perSide": false,
+    "steps": [
+      "Ga staan met je voeten iets breder dan je heupen en je handen in je zij.",
+      "Maak met je heupen 10 grote, rustige rondjes naar rechts.",
+      "Draai daarna 10 rondjes naar links.",
+      "Maak tot slot 10 keer een liggende acht met je heupen.",
+      "Sta stil, schud je benen los en adem rustig uit."
+    ],
+    "stepSec": [
+      10,
+      30,
+      30,
+      30,
+      20
+    ],
+    "intensity": "MODERATE",
+    "easier": "Maak kleinere rondjes en houd je knieën licht gebogen.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Beweeg vloeiend en maak de rondjes kleiner als je onderrug gaat zeuren.",
+    "energizer": false
+  },
+  {
+    "id": "rups",
+    "name": "Rups",
+    "category": "MOBILITY",
+    "bodyPart": "Hele lichaam",
+    "durationSec": 120,
+    "reps": 6,
+    "perSide": false,
+    "steps": [
+      "Ga staan met je voeten op heupbreedte.",
+      "Buig voorover en zet je handen op de vloer; buig je knieën zoveel als nodig.",
+      "Loop met je handen naar voren tot je in de opdrukhouding staat.",
+      "Loop met je handen terug naar je voeten en kom rustig overeind.",
+      "Herhaal dit nog 5 keer in een rustig tempo."
+    ],
+    "stepSec": [
+      5,
+      10,
+      10,
+      10,
+      85
+    ],
+    "intensity": "MODERATE",
+    "easier": "Loop met je handen maar half naar voren en ga dan terug.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Buig gerust je knieën en houd je buik aangespannen, zodat je rug niet doorzakt.",
+    "energizer": false
+  },
+  {
+    "id": "uitvalspas-met-draai",
+    "name": "Uitvalspas met draai",
+    "category": "MOBILITY",
+    "bodyPart": "Heupen",
+    "durationSec": 120,
+    "reps": 5,
+    "perSide": true,
+    "steps": [
+      "Zet een grote stap naar voren met je rechterbeen en zak door je knieën.",
+      "Zet je linkerhand op de vloer of op je voorste knie.",
+      "Draai je bovenlichaam naar rechts en strek je rechterarm naar het plafond.",
+      "Houd 3 tellen vast, draai terug en stap weer naar de beginhouding.",
+      "Wissel van kant en ga door tot je 5 keer per kant hebt gedaan."
+    ],
+    "stepSec": [
+      10,
+      5,
+      10,
+      10,
+      85
+    ],
+    "intensity": "MODERATE",
+    "easier": "Draai met je handen tegen elkaar voor je borst en zak minder diep.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Houd je voorste knie boven je enkel en draai rustig, zonder te forceren.",
+    "energizer": false
+  },
+  {
+    "id": "spreidsprongen",
+    "name": "Spreidsprongen",
+    "category": "FULL_BODY",
+    "bodyPart": "Hele lichaam",
+    "durationSec": 155,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Ga staan met je voeten bij elkaar en je armen langs je lichaam.",
+      "Spring met je voeten uit elkaar en zwaai je armen boven je hoofd.",
+      "Spring terug naar de beginhouding.",
+      "Doe dit 30 tellen in een vlot tempo en rust dan 15 tellen.",
+      "Doe nog 2 rondes van 30 tellen werken en 15 tellen rust."
+    ],
+    "stepSec": [
+      10,
+      5,
+      5,
+      45,
+      90
+    ],
+    "intensity": "BRISK",
+    "easier": "Stap om de beurt één voet opzij in plaats van te springen.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Land zacht op je voorvoeten met licht gebogen knieën.",
+    "energizer": true
+  },
+  {
+    "id": "hoge-knieen",
+    "name": "Hoge knieën",
+    "category": "FULL_BODY",
+    "bodyPart": "Hele lichaam",
+    "durationSec": 135,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Ga staan met je voeten op heupbreedte en je armen gebogen.",
+      "Ren op de plaats en trek je knieën om de beurt hoog op.",
+      "Houd 20 tellen een vlot tempo vast en pomp mee met je armen.",
+      "Wandel 20 tellen rustig op de plaats.",
+      "Doe nog 2 rondes van 20 tellen snel en 20 tellen rustig."
+    ],
+    "stepSec": [
+      10,
+      5,
+      20,
+      20,
+      80
+    ],
+    "intensity": "BRISK",
+    "easier": "Marcheer stevig op de plaats in plaats van te rennen.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Land zacht op je voorvoeten en kies een vloer waarop je niet uitglijdt.",
+    "energizer": true
+  },
+  {
+    "id": "burpee-zonder-sprong",
+    "name": "Burpee zonder sprong",
+    "category": "FULL_BODY",
+    "bodyPart": "Hele lichaam",
+    "durationSec": 160,
+    "reps": 6,
+    "perSide": false,
+    "steps": [
+      "Ga staan, zak door je knieën en zet je handen op de vloer.",
+      "Stap je voeten één voor één naar achteren tot je in de opdrukhouding staat.",
+      "Stap je voeten weer naar voren, tot vlak achter je handen.",
+      "Kom overeind en strek je armen boven je hoofd.",
+      "Doe 3 rondes van 6 keer, met 20 tellen rust ertussen."
+    ],
+    "stepSec": [
+      5,
+      5,
+      5,
+      5,
+      140
+    ],
+    "intensity": "BRISK",
+    "easier": "Zet je handen op een stevige stoel tegen de muur in plaats van op de vloer.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Houd je buik aangespannen in de opdrukhouding, zodat je rug niet doorzakt.",
+    "energizer": false
+  },
+  {
+    "id": "trap-op-en-af",
+    "name": "Trap op en af",
+    "category": "FULL_BODY",
+    "bodyPart": "Hele lichaam",
+    "durationSec": 180,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Ga onderaan de trap staan en houd de leuning vast.",
+      "Loop in een stevig tempo de trap op.",
+      "Loop rustig weer naar beneden, met je hand aan de leuning.",
+      "Ga zo door: 2 minuten lang op en neer.",
+      "Wandel tot slot 20 tellen rustig uit."
+    ],
+    "stepSec": [
+      10,
+      15,
+      15,
+      120,
+      20
+    ],
+    "intensity": "BRISK",
+    "easier": "Loop in je eigen tempo en neem na elke keer even rust.",
+    "officeSuitable": false,
+    "equipment": "STAIRS",
+    "safety": "Ga altijd rustig naar beneden en houd de leuning vast.",
+    "energizer": true
+  },
+  {
+    "id": "trap-met-twee-treden",
+    "name": "Trap met twee treden",
+    "category": "FULL_BODY",
+    "bodyPart": "Benen",
+    "durationSec": 170,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Ga onderaan de trap staan en houd de leuning vast.",
+      "Neem bij het oplopen steeds twee treden tegelijk, in een stevig tempo.",
+      "Loop rustig weer naar beneden, één trede per keer.",
+      "Herhaal dit nog 3 keer.",
+      "Wandel tot slot 20 tellen rustig uit."
+    ],
+    "stepSec": [
+      10,
+      15,
+      20,
+      105,
+      20
+    ],
+    "intensity": "BRISK",
+    "easier": "Neem één trede per keer en loop in een rustiger tempo.",
+    "officeSuitable": false,
+    "equipment": "STAIRS",
+    "safety": "Doe dit alleen op een droge, goed verlichte trap en houd altijd de leuning vast.",
+    "energizer": false
+  },
+  {
+    "id": "schaatssprongen",
+    "name": "Schaatssprongen",
+    "category": "FULL_BODY",
+    "bodyPart": "Benen",
+    "durationSec": 170,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Ga staan met je knieën licht gebogen en zorg voor ruimte opzij.",
+      "Spring zijwaarts naar rechts en land zacht op je rechterbeen.",
+      "Zwaai je linkerbeen achter je langs en spring terug naar links.",
+      "Ga vlot heen en weer: 30 tellen werken en 20 tellen rust.",
+      "Doe nog 2 rondes van 30 tellen werken en 20 tellen rust."
+    ],
+    "stepSec": [
+      10,
+      5,
+      5,
+      50,
+      100
+    ],
+    "intensity": "BRISK",
+    "easier": "Stap opzij in plaats van te springen en tik met je achterste voet de grond aan.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Land zacht met een gebogen knie en maak de sprong kleiner als je wiebelt.",
+    "energizer": false
+  },
+  {
+    "id": "stevig-marcheren",
+    "name": "Stevig marcheren",
+    "category": "FULL_BODY",
+    "bodyPart": "Hele lichaam",
+    "durationSec": 150,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Ga staan en begin rustig te marcheren op de plaats.",
+      "Til je knieën hoger en zwaai je armen actief mee.",
+      "Voer het tempo op tot je sneller gaat ademen en houd dat 1 minuut vol.",
+      "Steek 30 tellen om de beurt je armen omhoog terwijl je doorloopt.",
+      "Bouw in 30 tellen af naar een rustig tempo."
+    ],
+    "stepSec": [
+      15,
+      15,
+      60,
+      30,
+      30
+    ],
+    "intensity": "BRISK",
+    "easier": "Marcheer in een rustiger tempo, eventueel met één hand op een stoel.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Zet je voeten zacht neer en ga langzamer als je duizelig wordt.",
+    "energizer": true
+  },
+  {
+    "id": "dansen-op-een-nummer",
+    "name": "Dansen op één nummer",
+    "category": "FULL_BODY",
+    "bodyPart": "Hele lichaam",
+    "durationSec": 180,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Zet een vrolijk nummer op en maak wat ruimte om je heen.",
+      "Begin rustig: wieg met je heupen en beweeg je schouders mee.",
+      "Maak je bewegingen groter en ga mee op het ritme.",
+      "Geef bij het refrein alles: stap, spring en zwaai met je armen.",
+      "Laat de laatste tellen rustig uitlopen en adem diep uit."
+    ],
+    "stepSec": [
+      15,
+      30,
+      60,
+      45,
+      30
+    ],
+    "intensity": "BRISK",
+    "easier": "Dans zonder springen en houd je voeten dicht bij de grond.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Zorg voor een vrije vloer zonder losse kleden of snoeren.",
+    "energizer": true
+  },
+  {
+    "id": "snelle-voetjes",
+    "name": "Snelle voetjes",
+    "category": "FULL_BODY",
+    "bodyPart": "Benen",
+    "durationSec": 180,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Sta licht door je knieën, voeten op heupbreedte, gewicht op je voorvoeten.",
+      "Trippel 20 tellen zo snel als je kunt met kleine pasjes op de plaats.",
+      "Wandel 20 tellen rustig op de plaats.",
+      "Doe nog 3 rondes van 20 tellen trippelen en 20 tellen wandelen.",
+      "Schud tot slot je benen los."
+    ],
+    "stepSec": [
+      10,
+      20,
+      20,
+      120,
+      10
+    ],
+    "intensity": "BRISK",
+    "easier": "Trippel in een rustiger tempo of wissel af met marcheren.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Blijf op je voorvoeten en houd je pasjes klein voor een goede balans.",
+    "energizer": true
+  },
+  {
+    "id": "rondje-lopen",
+    "name": "Rondje lopen",
+    "category": "FULL_BODY",
+    "bodyPart": "Hele lichaam",
+    "durationSec": 180,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Sta op en laat je scherm even voor wat het is.",
+      "Loop in een stevig tempo een rondje door de gang, het gebouw of naar buiten.",
+      "Rol onderweg een paar keer je schouders naar achteren.",
+      "Loop in een rustiger tempo terug en adem een paar keer diep in en uit.",
+      "Pak eventueel een glas water en ga dan weer zitten."
+    ],
+    "stepSec": [
+      10,
+      70,
+      20,
+      60,
+      20
+    ],
+    "intensity": "MODERATE",
+    "easier": "Loop een korter rondje, bijvoorbeeld naar de koffieautomaat en terug.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Let op drempels en trappen en kijk onderweg niet op je telefoon.",
+    "energizer": true
+  },
+  {
+    "id": "opstaan-en-reiken",
+    "name": "Opstaan en reiken",
+    "category": "FULL_BODY",
+    "bodyPart": "Hele lichaam",
+    "durationSec": 90,
+    "reps": 8,
+    "perSide": false,
+    "steps": [
+      "Sta op van je stoel met je voeten op heupbreedte.",
+      "Reik met beide armen naar het plafond en kom op je tenen.",
+      "Zak terug op je hielen en laat je handen langs je benen naar je knieën glijden.",
+      "Kom weer omhoog en herhaal tot je 8 keer hebt gedaan, in een rustig tempo.",
+      "Ga zitten en adem 2 keer rustig diep in en uit."
+    ],
+    "stepSec": [
+      5,
+      5,
+      10,
+      60,
+      10
+    ],
+    "intensity": "CALM",
+    "easier": "Blijf zitten en reik alleen met je armen omhoog.",
+    "officeSuitable": true,
+    "equipment": "CHAIR",
+    "safety": "Kom rustig omhoog uit de voorovergebogen houding als je snel duizelig wordt.",
+    "energizer": true
+  },
+  {
+    "id": "marcheren-op-je-stoel",
+    "name": "Marcheren op je stoel",
+    "category": "FULL_BODY",
+    "bodyPart": "Benen",
+    "durationSec": 155,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Ga op het voorste deel van je stoel zitten, met een rechte rug.",
+      "Til om de beurt je knieën op, alsof je zittend marcheert.",
+      "Zwaai je armen mee en voer het tempo op, 30 tellen.",
+      "Ga 15 tellen rustiger en adem diep door.",
+      "Doe nog 2 rondes van 30 tellen vlot en 15 tellen rustig."
+    ],
+    "stepSec": [
+      10,
+      10,
+      30,
+      15,
+      90
+    ],
+    "intensity": "MODERATE",
+    "easier": "Til je voeten maar een klein stukje op en houd je armen stil.",
+    "officeSuitable": true,
+    "equipment": "CHAIR",
+    "safety": "Gebruik een stoel die niet wegrolt en houd je rug recht.",
+    "energizer": true
+  },
+  {
+    "id": "vierkantademhaling",
+    "name": "Vierkantademhaling",
+    "category": "BREATH_EYES",
+    "bodyPart": "Ademhaling",
+    "durationSec": 120,
+    "reps": 6,
+    "perSide": false,
+    "steps": [
+      "Zit rechtop, zet je voeten plat neer en laat je schouders zakken.",
+      "Adem 4 tellen in door je neus en houd je adem 4 tellen vast.",
+      "Adem 4 tellen uit door je mond en wacht weer 4 tellen.",
+      "Herhaal dit vierkant nog 5 keer in een rustig, gelijk tempo.",
+      "Adem daarna gewoon verder en merk op hoe je je voelt."
+    ],
+    "stepSec": [
+      10,
+      8,
+      8,
+      80,
+      14
+    ],
+    "intensity": "CALM",
+    "easier": "Tel tot 3 in plaats van 4 en sla het vasthouden over als dat prettiger is.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Word je licht in je hoofd, adem dan gewoon verder en tel korter.",
+    "energizer": false
+  },
+  {
+    "id": "ademen-4-7-8",
+    "name": "4-7-8 ademhaling",
+    "category": "BREATH_EYES",
+    "bodyPart": "Ademhaling",
+    "durationSec": 90,
+    "reps": 4,
+    "perSide": false,
+    "steps": [
+      "Zit gemakkelijk en blaas eerst al je lucht rustig uit door je mond.",
+      "Adem stil in door je neus terwijl je tot 4 telt.",
+      "Houd je adem vast en tel tot 7.",
+      "Blaas langzaam uit door je mond terwijl je tot 8 telt.",
+      "Herhaal dit nog 3 keer en adem daarna gewoon verder."
+    ],
+    "stepSec": [
+      10,
+      4,
+      7,
+      8,
+      61
+    ],
+    "intensity": "CALM",
+    "easier": "Gebruik kortere tellen, bijvoorbeeld 2 in, 3 vast en 4 uit.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Stop en adem gewoon verder als je duizelig wordt.",
+    "energizer": false
+  },
+  {
+    "id": "dubbele-zucht",
+    "name": "Dubbele zucht",
+    "category": "BREATH_EYES",
+    "bodyPart": "Ademhaling",
+    "durationSec": 70,
+    "reps": 5,
+    "perSide": false,
+    "steps": [
+      "Zit of sta ontspannen en laat je schouders zakken.",
+      "Adem rustig in door je neus.",
+      "Neem er bovenop nog een kort extra teugje lucht bij, ook door je neus.",
+      "Adem heel langzaam en lang uit door je mond, als een lange zucht.",
+      "Herhaal dit nog 4 keer en adem daarna rustig verder."
+    ],
+    "stepSec": [
+      10,
+      3,
+      2,
+      8,
+      47
+    ],
+    "intensity": "CALM",
+    "easier": "Laat het extra teugje weg en maak alleen je uitademing lang.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Adem rustig en niet geforceerd; stop als je duizelig wordt.",
+    "energizer": false
+  },
+  {
+    "id": "buikademhaling",
+    "name": "Buikademhaling",
+    "category": "BREATH_EYES",
+    "bodyPart": "Ademhaling",
+    "durationSec": 120,
+    "reps": 10,
+    "perSide": false,
+    "steps": [
+      "Zit rechtop en leg één hand op je buik en één hand op je borst.",
+      "Adem in door je neus en laat je buik bol worden; je borst blijft stil.",
+      "Adem langzaam uit door je mond en voel je buik weer zakken.",
+      "Ga zo door tot je 10 keer hebt geademd: 4 tellen in, 6 tellen uit.",
+      "Haal je handen weg en zit nog 10 tellen stil."
+    ],
+    "stepSec": [
+      10,
+      4,
+      6,
+      90,
+      10
+    ],
+    "intensity": "CALM",
+    "easier": "Adem in je eigen tempo, zonder te tellen.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Forceer je adem niet en adem gewoon verder als je duizelig wordt.",
+    "energizer": false
+  },
+  {
+    "id": "ademen-met-je-armen",
+    "name": "Ademen met je armen",
+    "category": "BREATH_EYES",
+    "bodyPart": "Ademhaling",
+    "durationSec": 90,
+    "reps": 8,
+    "perSide": false,
+    "steps": [
+      "Zit of sta rechtop met je armen langs je lichaam.",
+      "Adem in door je neus en breng je armen zijwaarts omhoog boven je hoofd.",
+      "Adem uit door je mond en laat je armen rustig zakken.",
+      "Herhaal dit nog 7 keer, op het ritme van je eigen adem.",
+      "Laat je armen hangen en voel 10 tellen hoe je adem vanzelf gaat."
+    ],
+    "stepSec": [
+      5,
+      5,
+      5,
+      65,
+      10
+    ],
+    "intensity": "CALM",
+    "easier": "Breng je armen maar tot schouderhoogte.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Adem niet te snel achter elkaar; neem tussendoor gerust een gewone ademhaling.",
+    "energizer": true
+  },
+  {
+    "id": "ogen-20-20-20",
+    "name": "20-20-20-regel",
+    "category": "BREATH_EYES",
+    "bodyPart": "Ogen",
+    "durationSec": 95,
+    "reps": 3,
+    "perSide": false,
+    "steps": [
+      "Kijk weg van je scherm naar een punt dat minstens 6 meter verderop ligt.",
+      "Houd je blik daar 20 tellen ontspannen, zonder te staren.",
+      "Knipper een paar keer rustig en kijk weer even naar je scherm.",
+      "Herhaal dit nog 2 keer, met steeds een ander punt in de verte.",
+      "Sluit tot slot je ogen 10 tellen en ontspan je gezicht."
+    ],
+    "stepSec": [
+      5,
+      20,
+      5,
+      55,
+      10
+    ],
+    "intensity": "CALM",
+    "easier": "Kijk gewoon even uit het raam of naar het einde van de gang, zonder te tellen.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Kijk ontspannen en knipper gewoon door; je ogen hoeven niets te forceren.",
+    "energizer": true
+  },
+  {
+    "id": "dichtbij-en-veraf-kijken",
+    "name": "Dichtbij en veraf kijken",
+    "category": "BREATH_EYES",
+    "bodyPart": "Ogen",
+    "durationSec": 115,
+    "reps": 10,
+    "perSide": false,
+    "steps": [
+      "Houd je duim op ongeveer 25 centimeter voor je gezicht.",
+      "Kijk naar je duimnagel tot je hem scherp ziet, 5 tellen.",
+      "Kijk dan naar een punt ver weg achter je duim, 5 tellen.",
+      "Wissel zo af tot je 10 keer dichtbij en veraf hebt gekeken.",
+      "Sluit je ogen 10 tellen en laat ze rusten."
+    ],
+    "stepSec": [
+      5,
+      5,
+      5,
+      90,
+      10
+    ],
+    "intensity": "CALM",
+    "easier": "Wissel minder vaak en kijk tussendoor gewoon even rond.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Stop als je hoofdpijn krijgt of als je ogen gaan branden.",
+    "energizer": false
+  },
+  {
+    "id": "ogen-bedekken",
+    "name": "Ogen bedekken met je handen",
+    "category": "BREATH_EYES",
+    "bodyPart": "Ogen",
+    "durationSec": 75,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Wrijf je handpalmen 10 tellen stevig tegen elkaar tot ze warm zijn.",
+      "Sluit je ogen en leg je holle handen eroverheen, zonder te drukken.",
+      "Laat het donker worden en adem rustig, 40 tellen.",
+      "Haal je handen langzaam weg en houd je ogen nog even dicht.",
+      "Open je ogen langzaam en kijk eerst naar iets in de verte."
+    ],
+    "stepSec": [
+      10,
+      5,
+      40,
+      10,
+      10
+    ],
+    "intensity": "CALM",
+    "easier": "Sluit alleen je ogen en laat je handen in je schoot liggen.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Druk niet op je ogen en doe dit met schone handen.",
+    "energizer": false
+  },
+  {
+    "id": "oogrondjes",
+    "name": "Oogrondjes",
+    "category": "BREATH_EYES",
+    "bodyPart": "Ogen",
+    "durationSec": 90,
+    "reps": 5,
+    "perSide": false,
+    "steps": [
+      "Zit rechtop en houd je hoofd stil.",
+      "Kijk naar boven, rechts, beneden en links, en maak zo een rondje met je ogen.",
+      "Maak nog 4 langzame rondjes met de klok mee.",
+      "Maak daarna 5 rondjes tegen de klok in.",
+      "Sluit je ogen 15 tellen en knipper ze daarna een paar keer."
+    ],
+    "stepSec": [
+      5,
+      10,
+      30,
+      30,
+      15
+    ],
+    "intensity": "CALM",
+    "easier": "Kijk alleen omhoog en omlaag en daarna naar links en rechts, zonder rondje.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Beweeg je ogen langzaam en stop als je misselijk of duizelig wordt.",
+    "energizer": false
+  },
+  {
+    "id": "bewust-knipperen",
+    "name": "Bewust knipperen",
+    "category": "BREATH_EYES",
+    "bodyPart": "Ogen",
+    "durationSec": 100,
+    "reps": 10,
+    "perSide": false,
+    "steps": [
+      "Kijk even weg van je scherm en ontspan je gezicht.",
+      "Knipper 10 keer rustig en helemaal: ogen echt dicht en weer open.",
+      "Knipper daarna 10 tellen snel en licht achter elkaar.",
+      "Sluit je ogen 20 tellen en laat ze rusten.",
+      "Open ze en doe het geheel nog 1 keer."
+    ],
+    "stepSec": [
+      5,
+      15,
+      10,
+      20,
+      50
+    ],
+    "intensity": "CALM",
+    "easier": "Sla het snelle knipperen over en houd je ogen alleen een tijdje dicht.",
+    "officeSuitable": true,
+    "equipment": "NONE",
+    "safety": "Knijp je ogen niet hard dicht; houd het licht en ontspannen.",
+    "energizer": true
+  }
+]

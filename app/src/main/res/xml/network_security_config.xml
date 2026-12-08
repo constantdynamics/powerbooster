@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Only the tablet link uses plain HTTP, inside the home network; its contents are end-to-end encrypted with the key
+  from the QR code. Everything else (the update check on GitHub) uses HTTPS.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

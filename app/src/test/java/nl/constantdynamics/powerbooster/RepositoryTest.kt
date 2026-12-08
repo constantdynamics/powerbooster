@@ -1,0 +1,143 @@
+package nl.constantdynamics.powerbooster
+
+import android.content.Context
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import kotlinx.coroutines.runBlocking
+import nl.constantdynamics.powerbooster.data.AppDb
+import nl.constantdynamics.powerbooster.data.AppPrefs
+import nl.constantdynamics.powerbooster.data.Repository
+import nl.constantdynamics.powerbooster.data.Store
+import nl.constantdynamics.powerbooster.planner.ExerciseLibrary
+import nl.constantdynamics.powerbooster.planner.Planner
+import nl.constantdynamics.powerbooster.planner.Settings
+import nl.constantdynamics.powerbooster.planner.Status
+import nl.constantdynamics.powerbooster.ui.common.Texts
+import nl.constantdynamics.powerbooster.ui.common.hm
+import nl.constantdynamics.powerbooster.ui.common.liters
+import org.junit.After
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import java.time.LocalDateTime
+import java.time.LocalTime
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
+
+val LIB: ExerciseLibrary by lazy { ExerciseLibrary.bundled() }
+
+/** Tuesday 8 December 2026: a home-working day in the default week. */
+fun at(h: Int, m: Int = 0, day: Int = 8): LocalDateTime = LocalDateTime.of(2026, 12, day, h, m)
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class RepositoryTest {
+    private val ctx = ApplicationProvider.getApplicationContext<Context>()
+    private lateinit var db: AppDb
+    private lateinit var store: Store
+    private lateinit var repo: Repository
+    private var now = at(7, 30)
+
+    @Before
+    fun setUp() {
+        db = Room.inMemoryDatabaseBuilder(ctx, AppDb::class.java).build()
+        store = Store(ctx)
+        runBlocking {
+            store.saveSettings(Settings())
+            store.updatePrefs { AppPrefs(onboardingDone = true) }
+        }
+        repo = Repository(store, db, LIB, clock = { now })
+    }
+
+    @After
+    fun tearDown() = db.close()
+
+    @Test
+    fun aDayIsPlannedOnceAndThenOnlyChanged() = runBlocking {
+        val a = repo.ensureToday()
+        val b = repo.ensureToday()
+        assertEquals(a.moments, b.moments, "opening the app again must not make a new plan")
+        assertEquals(at(0).toLocalDate(), a.date)
+        // A fresh repository (app restarted) reads the stored plan, it does not generate again.
+        val again = Repository(store, db, LIB, clock = { now }).ensureToday()
+        assertEquals(a.moments.map { it.id to it.time }, again.moments.map { it.id to it.time })
+    }
+
+    @Test
+    fun undoAndRedo() = runBlocking {
+        repo.ensureToday()
+        repo.update { p, t -> Planner.markDone(p, "water-wake", t) }
+        assertEquals(Status.DONE, repo.today.value!!.plan.moment("water-wake")!!.status)
+        assertTrue(repo.today.value!!.canUndo)
+        repo.undo()
+        assertEquals(Status.PLANNED, repo.today.value!!.plan.moment("water-wake")!!.status)
+        assertTrue(repo.today.value!!.canRedo)
+        repo.redo()
+        assertEquals(Status.DONE, repo.today.value!!.plan.moment("water-wake")!!.status)
+    }
+
+    @Test
+    fun aNewProposalKeepsWhatIsDone() = runBlocking {
+        repo.ensureToday()
+        repo.update { p, t -> Planner.markDone(p, "water-wake", t) }
+        val p = repo.regenerate(wake = LocalTime.of(8, 0), checkIn = true)
+        assertEquals(Status.DONE, p.moment("water-wake")!!.status)
+        assertEquals(at(9, 30), p.moment("coffee-1")!!.time, "90 minutes after the confirmed wake time")
+        assertTrue(p.checkedIn)
+    }
+
+    @Test
+    fun backupRoundTrip() = runBlocking {
+        repo.ensureToday()
+        repo.update { p, t -> Planner.markDone(p, "water-wake", t) }
+        repo.setFavorite(LIB.all.first().id, true)
+        val json = repo.exportBackup()
+        store.saveSettings(Settings(glassMl = 300))
+        db.plans().deleteAll()
+        repo.importBackup(json)
+        assertEquals(250, store.settingsNow().glassMl)
+        assertEquals(Status.DONE, repo.ensureToday().moment("water-wake")!!.status)
+        assertTrue(LIB.all.first().id in repo.exercisePrefsNow().favorites)
+    }
+
+    @Test
+    fun finishedDaysFeedTheLearning() = runBlocking {
+        now = at(9, 0, day = 1)
+        repo.ensureToday()
+        repo.update { p, t -> Planner.markDone(p, "water-wake", t) }
+        now = at(7, 30, day = 8)
+        val today = repo.ensureToday()
+        assertEquals(8, today.date.dayOfMonth)
+        val log = repo.log()
+        assertTrue(log.any { it.date.dayOfMonth == 1 && it.slot == "WATER_WAKE" && it.outcome == Status.DONE })
+        assertEquals("2026-12-07", store.prefsNow().closedThrough)
+    }
+
+    @Test
+    fun missedMomentsMoveOnWithTheClock() = runBlocking {
+        val p = repo.ensureToday()
+        val coffee = p.moment("coffee-1")!!.time!!
+        now = coffee.plusMinutes(40)
+        val later = repo.ensureToday()
+        val c = later.moment("coffee-1")!!
+        assertTrue(c.time!! >= now, "a missed coffee moves on rather than staying in the past")
+        assertEquals(coffee, c.originalTime)
+    }
+
+    @Test
+    fun timesAreNeverMadeFromText() {
+        assertEquals("08:05", hm(at(8, 5)))
+        assertEquals("00:30", hm(LocalTime.of(0, 30)))
+        assertEquals("1,5", liters(1500))
+        assertEquals("0,3", liters(250))
+        val t = Texts(ctx.resources, LIB)
+        val p = runBlocking { repo.ensureToday() }
+        assertEquals("Koffie 1", t.title(p.moment("coffee-1")!!, p))
+        assertFalse(t.why(p.moment("coffee-1")!!, p).contains("%"))
+        assertNotNull(t.subtitle(p.moment("water-wake")!!))
+    }
+}
