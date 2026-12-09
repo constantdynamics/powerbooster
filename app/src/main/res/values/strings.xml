@@ -502,4 +502,23 @@
     <string name="notif_morning_title">Goedemorgen</string>
     <string name="notif_morning_text">Hoe heb je geslapen? Tik om je dag te starten.</string>
     <string name="notif_all_done">Alles gedaan</string>
+    <!-- Changing times afterwards -->
+    <string name="plan_wake">Wakker %1$s</string>
+    <string name="plan_wake_a11y">Wakker om %1$s. Houd vast en sleep om de tijd aan te passen, of tik voor meer.</string>
+    <string name="wake_title">Je dag begon om %1$s</string>
+    <string name="wake_hint">Eerder of later wakker geworden? Pas de tijd aan. Wat je al deed blijft staan, en ook wat je zelf hebt verplaatst. De rest van de dag schuift mee.</string>
+    <string name="wake_change">Wektijd aanpassen</string>
+    <string name="wake_checkin_again">Ochtendcheck opnieuw doen</string>
+    <string name="wake_checkin_again_sub">Slaap, soort dag en wektijd opnieuw invullen</string>
+    <string name="wake_changed">Wektijd aangepast naar %1$s</string>
+    <string name="wake_sleep">Je sliep ongeveer %1$s.</string>
+    <string name="wake_a11y">Wektijd %1$s, tik om aan te passen</string>
+    <string name="done_at_pick">Gedaan om…</string>
+    <string name="done_at_pick_sub">Al gedaan maar vergeten af te vinken? Kies de echte tijd.</string>
+    <string name="done_time_change">Tijd aanpassen</string>
+    <string name="done_time_change_sub">Deed je het eigenlijk op een ander moment? Kies de echte tijd.</string>
+    <string name="checkin_bed">Hoe laat ging je slapen?</string>
+    <string name="checkin_bed_add">Bedtijd invullen (mag ook niet)</string>
+    <string name="checkin_bed_field">Naar bed om</string>
+    <string name="hours_minutes">%1$d u %2$02d min</string>
 </resources>

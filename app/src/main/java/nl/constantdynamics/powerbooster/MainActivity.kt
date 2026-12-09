@@ -158,7 +158,7 @@ fun AppRoot(vm: MainViewModel, prefs: AppPrefs) {
                 Tab.TODAY -> HomeScreen(vm, onExercise = { exercise = it }, onCheckIn = { checkIn = true }, onSettings = { settings = true })
                 Tab.PLAN -> {
                     BackHandler { tab = Tab.TODAY }
-                    PlanScreen(vm, onExercise = { exercise = it })
+                    PlanScreen(vm, onExercise = { exercise = it }, onCheckIn = { checkIn = true })
                 }
             }
         }

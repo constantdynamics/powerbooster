@@ -105,6 +105,30 @@ fun LaterSheet(m: Moment, plan: DayPlan, texts: Texts, onLater: (Int) -> Unit, o
     }
 }
 
+/** When the day started: change it afterwards, or do the morning check-in again. */
+@Composable
+fun WakeSheet(plan: DayPlan, now: LocalDateTime, texts: Texts, onWake: (LocalTime) -> Unit, onCheckIn: () -> Unit, onDismiss: () -> Unit) {
+    val c = Pb.colors
+    var pick by remember { mutableStateOf(false) }
+    Sheet(onDismiss) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Icon(Ph.alarm, null, tint = c.acc2, modifier = Modifier.size(28.dp))
+            Text(texts.s(R.string.wake_title, hm(plan.anchors.wake)), style = MaterialTheme.typography.titleLarge, color = c.ink)
+        }
+        Text(stringResource(R.string.wake_hint), style = MaterialTheme.typography.bodyMedium, color = c.ink)
+        plan.sleepMinutes?.let { Text(texts.s(R.string.wake_sleep, texts.hoursMinutes(it)), style = MaterialTheme.typography.bodyMedium, color = c.muted) }
+        Spacer(Modifier.height(4.dp))
+        SheetOption(Ph.alarm, c.acc2, stringResource(R.string.wake_change), null) { pick = true }
+        SheetOption(Ph.sunHorizon, null, stringResource(R.string.wake_checkin_again), stringResource(R.string.wake_checkin_again_sub), onCheckIn)
+    }
+    if (pick) TimeDialog(plan.anchors.wake.toLocalTime(), stringResource(R.string.wake_change), onDismiss = { pick = false }) { t ->
+        pick = false
+        // Waking up lies in the past: a time after now means now.
+        val at = plan.date.atTime(t).let { if (it > now) now.withSecond(0).withNano(0).withMinute(now.minute / 5 * 5) else it }
+        onWake(at.toLocalTime())
+    }
+}
+
 /** A wall-clock time within this plan day; times after midnight belong to the night after it. */
 fun DayPlan.dateTimeFor(t: LocalTime): LocalDateTime {
     val sameDay = date.atTime(t)
@@ -168,9 +192,15 @@ fun MomentSheet(
     m: Moment, plan: DayPlan, texts: Texts,
     onTime: (LocalDateTime) -> Unit, onUnpin: () -> Unit, onSkip: () -> Unit, onFix: (Fix) -> Unit,
     onUndoDone: () -> Unit, onDone: () -> Unit, onSwap: (() -> Unit)?, onDismiss: () -> Unit,
+    now: LocalDateTime? = null,
+    /** Ticked off afterwards with its real time; null where that does not apply (the check-in). */
+    onDoneAt: ((LocalDateTime) -> Unit)? = null,
+    /** The real time of something already done. */
+    onDoneTime: ((LocalDateTime) -> Unit)? = null,
 ) {
     val c = Pb.colors
     var pick by remember { mutableStateOf(false) }
+    var pickDone by remember { mutableStateOf(false) }
     Sheet(onDismiss) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             KindBadge(m, 44.dp)
@@ -184,9 +214,14 @@ fun MomentSheet(
         Spacer(Modifier.height(4.dp))
         if (m.status == Status.DONE) {
             m.doneAt?.let { Text(texts.s(R.string.done_at, hm(it)), style = MaterialTheme.typography.bodyMedium, color = c.muted) }
+            if (onDoneTime != null) SheetOption(Ph.clock, null, stringResource(R.string.done_time_change), stringResource(R.string.done_time_change_sub)) { pickDone = true }
             SheetOption(Ph.arrowCounterClockwise, null, stringResource(R.string.home_undo), null, onUndoDone)
         } else {
             SheetOption(Ph.check, c.good, stringResource(R.string.btn_done), null, onDone)
+            // Already done earlier, only not ticked off: with the real time.
+            if (onDoneAt != null && now != null && plan.anchors.wake < now) {
+                SheetOption(Ph.checkCircle, c.good, stringResource(R.string.done_at_pick), stringResource(R.string.done_at_pick_sub)) { pickDone = true }
+            }
             SheetOption(Ph.clock, null, stringResource(R.string.plan_pick_time), null) { pick = true }
             if (m.pinned) SheetOption(Ph.target, null, stringResource(R.string.plan_unpin), stringResource(R.string.pinned_by_you), onUnpin)
             if (onSwap != null) SheetOption(Ph.arrowsClockwise, null, stringResource(R.string.ex_swap), null, onSwap)
@@ -198,4 +233,15 @@ fun MomentSheet(
         pick = false
         onTime(plan.dateTimeFor(t))
     }
+    if (pickDone) {
+        val initial = (if (m.status == Status.DONE) m.doneAt else m.time?.takeIf { now == null || it <= now }) ?: now ?: m.time ?: plan.anchors.wake
+        TimeDialog(initial.toLocalTime(), stringResource(if (m.status == Status.DONE) R.string.done_time_change else R.string.done_at_pick),
+            onDismiss = { pickDone = false }) { t ->
+            pickDone = false
+            // Never in the future, never before waking up.
+            val at = plan.dateTimeFor(t).let { if (now != null && it > now) now else it }.let { maxOf(it, plan.anchors.wake) }
+            if (m.status == Status.DONE) onDoneTime?.invoke(at) else onDoneAt?.invoke(at)
+        }
+    }
 }
+

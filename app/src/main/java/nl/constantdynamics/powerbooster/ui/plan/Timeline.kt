@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -69,6 +70,7 @@ import nl.constantdynamics.powerbooster.ui.common.hm
 import nl.constantdynamics.powerbooster.ui.common.momentIcon
 import nl.constantdynamics.powerbooster.ui.theme.Pb
 import java.time.LocalDateTime
+import java.time.LocalTime
 import java.time.temporal.ChronoUnit
 
 private const val DP_PER_MIN = 2.8f
@@ -92,11 +94,15 @@ fun Timeline(
     onBusyTap: (BusyPeriod) -> Unit,
     scroll: ScrollState,
     modifier: Modifier = Modifier,
+    /** The plan as if the day had started at another time; with [onWake], the wake-up time can be dragged. */
+    wakePreview: ((LocalTime) -> DayPlan)? = null,
+    onWake: ((LocalTime) -> Unit)? = null,
+    onWakeTap: () -> Unit = {},
 ) {
     val c = Pb.colors
     val density = LocalDensity.current
     val haptics = LocalHapticFeedback.current
-    val start = plan.anchors.wake.truncatedTo(ChronoUnit.HOURS)
+    val start = timelineStart(plan, onWake != null)
     val end = plan.anchors.bed.plusMinutes(59).truncatedTo(ChronoUnit.HOURS)
     val totalMin = minutesBetween(start, end).toInt()
     val pxPerMin = with(density) { DP_PER_MIN.dp.toPx() }
@@ -107,7 +113,19 @@ fun Timeline(
     var scrollAtStart by remember { mutableIntStateOf(0) }
     var viewport by remember { mutableIntStateOf(0) }
     var committed by remember { mutableStateOf<Pair<String, LocalDateTime>?>(null) }
-    LaunchedEffect(plan) { committed = null }
+    var wakeDrag by remember { mutableStateOf(false) }
+    var committedWake by remember { mutableStateOf<LocalDateTime?>(null) }
+    LaunchedEffect(plan) { committed = null; committedWake = null }
+
+    /** Where the dragged wake-up time is: in steps of 5 minutes, not before the axis, not after now. */
+    fun wakeTarget(): LocalDateTime {
+        val minutes = ((dragDy + (scroll.value - scrollAtStart)) / pxPerMin).toLong()
+        val t = plan.anchors.wake.plusMinutes(minutes).roundTo(5)
+        val latest = plan.anchors.bed.minusHours(4).let { b -> now?.let { n -> minOf(b, n.withSecond(0).withNano(0).withMinute(n.minute / 5 * 5)) } ?: b }
+        return maxOf(minOf(t, latest), start)
+    }
+    val wakeAt = if (wakeDrag) wakeTarget() else committedWake ?: plan.anchors.wake
+    LaunchedEffect(wakeAt) { if (wakeDrag) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove) }
 
     fun targetFor(m: Moment): LocalDateTime {
         val minutes = ((dragDy + (scroll.value - scrollAtStart)) / pxPerMin).toLong()
@@ -125,6 +143,8 @@ fun Timeline(
         lastTarget = target
     }
     val shown = when {
+        wakePreview != null && (wakeDrag || committedWake != null) && wakeAt != plan.anchors.wake ->
+            remember(wakeAt, plan) { wakePreview(wakeAt.toLocalTime()) }
         dragged != null && target != null -> remember(dragged.id, target, plan) { preview(dragged.id, target) }
         committed != null -> remember(committed, plan) { preview(committed!!.first, committed!!.second) }
         else -> plan
@@ -196,6 +216,51 @@ fun Timeline(
                         Box(Modifier.weight(1f).height(2.dp).background(c.acc))
                     }
                 }
+                // The wake-up time: hold and drag to say the day started earlier or later; tap for more.
+                if (onWake != null) {
+                    val wy = yOf(wakeAt)
+                    Box(Modifier.offset(y = wy - 1.dp).padding(start = LABEL_W).fillMaxWidth().height(2.dp).background(c.acc2).zIndex(1.5f))
+                    val label = texts.s(R.string.plan_wake, hm(wakeAt))
+                    Row(
+                        Modifier.offset(y = wy - 36.dp).padding(start = LABEL_W).zIndex(4f)
+                            .then(if (wakeDrag) Modifier.shadow(8.dp, CircleShape) else Modifier)
+                            .clip(CircleShape).background(if (wakeDrag) c.surf2 else c.surf)
+                            .border(if (wakeDrag) 2.dp else 1.dp, c.acc2, CircleShape)
+                            .pointerInput("wake") {
+                                detectDragGesturesAfterLongPress(
+                                    onDragStart = {
+                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        dragDy = 0f; scrollAtStart = scroll.value; wakeDrag = true
+                                    },
+                                    onDragEnd = {
+                                        val t = wakeTarget()
+                                        wakeDrag = false; dragDy = 0f
+                                        if (t != plan.anchors.wake) { committedWake = t; onWake(t.toLocalTime()) }
+                                    },
+                                    onDragCancel = { wakeDrag = false; dragDy = 0f },
+                                    onDrag = { change, amount -> change.consume(); dragDy += amount.y },
+                                )
+                            }
+                            .clickable(role = Role.Button, onClick = onWakeTap)
+                            .semantics(mergeDescendants = true) {
+                                contentDescription = texts.s(R.string.plan_wake_a11y, hm(plan.anchors.wake))
+                                customActions = listOf(
+                                    CustomAccessibilityAction("15 minuten eerder") { onWake(plan.anchors.wake.minusMinutes(15).toLocalTime()); true },
+                                    CustomAccessibilityAction("15 minuten later") {
+                                        val later = plan.anchors.wake.plusMinutes(15)
+                                        if (now == null || later <= now) onWake(later.toLocalTime())
+                                        true
+                                    },
+                                )
+                            }
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Icon(Ph.alarm, null, tint = c.acc2, modifier = Modifier.size(16.dp))
+                        Text(label, style = MaterialTheme.typography.labelLarge, color = c.ink)
+                    }
+                }
                 // Blocks
                 visible.forEach { m ->
                     key(m.id) {
@@ -247,6 +312,10 @@ fun Timeline(
         }
     }
 }
+
+/** The top of the time axis: the hour of waking up, one hour earlier when the wake-up time can be dragged. */
+fun timelineStart(plan: DayPlan, wakeDraggable: Boolean): LocalDateTime =
+    plan.anchors.wake.minusHours(if (wakeDraggable) 1 else 0).truncatedTo(ChronoUnit.HOURS)
 
 @Composable
 private fun Block(

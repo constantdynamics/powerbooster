@@ -104,6 +104,7 @@ fun HomeScreen(
     var optionsFor by remember { mutableStateOf<String?>(null) }
     var detailsFor by remember { mutableStateOf<String?>(null) }
     var energizer by remember { mutableStateOf(false) }
+    var wakeSheet by remember { mutableStateOf(false) }
 
     val progress = Progress.of(plan)
     val overdue = CatchUp.overdue(plan, now)
@@ -133,7 +134,7 @@ fun HomeScreen(
             item {
                 Header(plan, progress, now, t, prefs?.updateVersion, onUpdate = {
                     prefs?.updateUrl?.let { url -> runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } }
-                }, onSettings = onSettings)
+                }, onSettings = onSettings, onWake = { wakeSheet = true })
             }
             item { Tiles(plan, progress, week, t) }
             if (!plan.checkedIn) item {
@@ -194,7 +195,7 @@ fun HomeScreen(
             if (endOfDay && progress.momentsDone > 0) item { EndOfDay(plan, progress, t) }
             if (done.isNotEmpty()) {
                 item { SectionTitle(stringResource(R.string.home_completed)) }
-                items(done, key = { "d-" + it.id }) { m -> DoneRow(m, plan, t, onUndo = { vm.undoDone(m.id) }) }
+                items(done, key = { "d-" + it.id }) { m -> DoneRow(m, plan, t, onUndo = { vm.undoDone(m.id) }, onTap = { detailsFor = m.id }) }
             }
         }
         ExtendedFloatingActionButton(
@@ -219,8 +220,11 @@ fun HomeScreen(
             onSkip = { detailsFor = null; vm.skip(id) }, onFix = { detailsFor = null; vm.applyFix(id, it) },
             onUndoDone = { detailsFor = null; vm.undoDone(id) }, onDone = { detailsFor = null; start(m) },
             onSwap = if (m.exerciseId != null) ({ detailsFor = null; vm.swapExercise(id) }) else null,
-            onDismiss = { detailsFor = null })
+            onDismiss = { detailsFor = null }, now = now,
+            onDoneAt = { detailsFor = null; vm.doneAt(id, it) }, onDoneTime = { detailsFor = null; vm.setDoneTime(id, it) })
     } }
+    if (wakeSheet) WakeSheet(plan, now, t, onWake = { wakeSheet = false; vm.changeWake(it) },
+        onCheckIn = { wakeSheet = false; onCheckIn() }, onDismiss = { wakeSheet = false })
     if (energizer) EnergizerSheet(t, options = { vm.energizer(it) }, onPick = { ch ->
         energizer = false
         if (ch.exerciseId != null) onExercise(ExerciseRequest(ch.exerciseId!!, choice = ch, energizer = true)) else vm.applyEnergizer(ch)
@@ -228,12 +232,18 @@ fun HomeScreen(
 }
 
 @Composable
-private fun Header(plan: DayPlan, p: Progress, now: LocalDateTime, t: Texts, update: String?, onUpdate: () -> Unit, onSettings: () -> Unit) {
+private fun Header(plan: DayPlan, p: Progress, now: LocalDateTime, t: Texts, update: String?, onUpdate: () -> Unit, onSettings: () -> Unit, onWake: () -> Unit) {
     val c = Pb.colors
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.Top) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Pill(t.dayType(plan.dayType), when (plan.dayType) { DayType.OFFICE -> Ph.briefcase; DayType.HOME -> Ph.house; DayType.WEEKEND -> Ph.sun; DayType.PAPA -> Ph.baby })
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Pill(t.dayType(plan.dayType), when (plan.dayType) { DayType.OFFICE -> Ph.briefcase; DayType.HOME -> Ph.house; DayType.WEEKEND -> Ph.sun; DayType.PAPA -> Ph.baby })
+                    // The wake-up time: tap to change it afterwards.
+                    val wake = hm(plan.anchors.wake)
+                    Pill(wake, Ph.alarm, modifier = Modifier.clip(CircleShape).clickable(role = Role.Button, onClick = onWake)
+                        .semantics(mergeDescendants = true) { contentDescription = t.s(R.string.wake_a11y, wake) })
+                }
                 Text(t.dateTitle(plan.date), style = MaterialTheme.typography.headlineSmall, color = c.ink, modifier = Modifier.semantics { heading() })
                 Text(t.s(R.string.home_moments_done, hm(now), p.momentsDone, p.momentsTotal), style = MaterialTheme.typography.bodyMedium, color = c.muted)
             }
@@ -384,9 +394,9 @@ private fun RestRow(m: Moment, plan: DayPlan, t: Texts, onCheck: () -> Unit, onT
 }
 
 @Composable
-private fun DoneRow(m: Moment, plan: DayPlan, t: Texts, onUndo: () -> Unit) {
+private fun DoneRow(m: Moment, plan: DayPlan, t: Texts, onUndo: () -> Unit, onTap: () -> Unit) {
     val c = Pb.colors
-    Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClick = onTap).padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(hm(m.doneAt ?: m.time!!), style = MaterialTheme.typography.bodySmall, color = c.muted, modifier = Modifier.width(48.dp))
         Icon(Ph.checkCircle, null, tint = c.good, modifier = Modifier.size(20.dp))
         Text(t.title(m, plan), style = MaterialTheme.typography.bodyMedium, color = c.muted, modifier = Modifier.weight(1f))

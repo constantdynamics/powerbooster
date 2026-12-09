@@ -106,9 +106,17 @@ class ScreenshotTest {
     }
 
     @Test
+    fun planMorning() {
+        val vm = prepare(7, 40, done = listOf("water-wake"))
+        frame { PlanScreen(vm, onExercise = {}) }
+        waitFor { rule.onAllNodesWithText("Wakker 07:00").fetchSemanticsNodes().isNotEmpty() }
+        save("plan-morning")
+    }
+
+    @Test
     fun plan() {
         val vm = prepare(10, 12, done = listOf("water-wake", "coffee-1"))
-        frame { PlanScreen(vm) {} }
+        frame { PlanScreen(vm, onExercise = {}) }
         waitFor { rule.onAllNodesWithText("Dagplan").fetchSemanticsNodes().isNotEmpty() }
         save("plan")
     }

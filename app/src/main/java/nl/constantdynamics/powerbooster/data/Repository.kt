@@ -187,6 +187,22 @@ class Repository(
         }
     }
 
+    /**
+     * Today started at [wake] instead of the planned time (afterwards, from the home screen, the plan or the tablet).
+     * Done and pinned moments stay; the rest moves along.
+     */
+    suspend fun changeWake(wake: LocalTime): DayPlan {
+        val settings = store.settingsNow()
+        return update { old, now -> wakeDraft(old, wake, now, settings) }
+    }
+
+    /** [old] as if the day had started at [wake]. Pure, for previews while dragging. */
+    fun wakeDraft(old: DayPlan, wake: LocalTime, now: LocalDateTime, settings: Settings): DayPlan {
+        if (wake == old.anchors.wake.toLocalTime()) return old
+        val anchors = DayResolver.anchors(settings, old.date, old.dayType, zone(), wake)
+        return Planner.changeWake(old, anchors, now)
+    }
+
     /** Saves a plan the user arranged during the check-in, as the start of the day. */
     suspend fun startDay(arranged: DayPlan, sleep: SleepQuality?): DayPlan = update { old, now ->
         if (arranged.date != old.date) old
@@ -195,18 +211,23 @@ class Repository(
 
     /** A proposal for [old]'s date with these starting points, with what is done carried over. Pure, for previews. */
     fun draft(old: DayPlan, dayType: DayType, wake: LocalTime, sleep: SleepQuality?, now: LocalDateTime, inputs: DraftInputs): DayPlan {
+        // The first check-in plans from now on. A check-in done again later in the day plans the whole day, so what
+        // has passed in the meantime counts as missed and can still be ticked off with its real time.
+        val again = old.checkedIn
         val req = PlanRequest(
             date = old.date, settings = inputs.settings, zone = zone(), library = library, dayType = dayType,
             actualWake = wake, sleep = sleep, exercisePrefs = inputs.ex, history = inputs.history,
-            offsets = Learner.offsetsFor(old.date, dayType, inputs.prefs.learned), now = now,
+            offsets = Learner.offsetsFor(old.date, dayType, inputs.prefs.learned), now = if (again) null else now,
         )
         val fresh = Planner.generate(req)
         val done = old.moments.filter { it.status == Status.DONE }
+        // What the user moved stays where they put it.
+        val pinned = old.moments.filter { it.pinned && it.status == Status.PLANNED && it.role != Role.EXTRA }.associateBy { it.id }
         val doneIds = done.map { it.id }.toSet()
         return Planner.rebalance(
             fresh.copy(
-                moments = fresh.moments.filter { it.id !in doneIds } + done,
-                busy = old.busy, sleep = sleep, checkedIn = old.checkedIn, revision = old.revision,
+                moments = fresh.moments.filter { it.id !in doneIds }.map { pinned[it.id] ?: it } + done,
+                busy = old.busy, sleep = sleep, lastBed = old.lastBed, checkedIn = old.checkedIn, revision = old.revision,
             ),
             now,
         )

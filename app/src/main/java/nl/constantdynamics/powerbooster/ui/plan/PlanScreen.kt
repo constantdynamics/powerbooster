@@ -40,13 +40,14 @@ import nl.constantdynamics.powerbooster.ui.Ph
 import nl.constantdynamics.powerbooster.ui.common.TimeField
 import nl.constantdynamics.powerbooster.ui.common.hm
 import nl.constantdynamics.powerbooster.ui.home.MomentSheet
+import nl.constantdynamics.powerbooster.ui.home.WakeSheet
 import nl.constantdynamics.powerbooster.ui.home.dateTimeFor
 import nl.constantdynamics.powerbooster.ui.theme.Pb
 import java.time.LocalTime
 import java.time.temporal.ChronoUnit
 
 @Composable
-fun PlanScreen(vm: MainViewModel, onExercise: (ExerciseRequest) -> Unit) {
+fun PlanScreen(vm: MainViewModel, onExercise: (ExerciseRequest) -> Unit, onCheckIn: () -> Unit = {}) {
     val today by vm.today.collectAsState()
     val now by vm.now.collectAsState()
     val state = today ?: return
@@ -59,11 +60,15 @@ fun PlanScreen(vm: MainViewModel, onExercise: (ExerciseRequest) -> Unit) {
     var busy by remember { mutableStateOf<BusyPeriod?>(null) }
     var addBusy by remember { mutableStateOf(false) }
     var confirmReset by remember { mutableStateOf(false) }
+    var wakeSheet by remember { mutableStateOf(false) }
 
     LaunchedEffect(plan.date) {
-        val start = plan.anchors.wake.truncatedTo(ChronoUnit.HOURS)
+        val start = timelineStart(plan, wakeDraggable = true)
         val minutes = minutesBetween(start, now).coerceAtLeast(0)
-        scroll.scrollTo(with(density) { ((minutes * 2.8f).dp - 120.dp).toPx() }.toInt().coerceAtLeast(0))
+        // Early in the day the wake-up marker stays in view; later on, now does.
+        val wake = minutesBetween(start, plan.anchors.wake)
+        val top = if (minutes - wake < 150) (wake * 2.8f).dp - 60.dp else (minutes * 2.8f).dp - 120.dp
+        scroll.scrollTo(with(density) { top.toPx() }.toInt().coerceAtLeast(0))
     }
 
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
@@ -94,6 +99,9 @@ fun PlanScreen(vm: MainViewModel, onExercise: (ExerciseRequest) -> Unit) {
             onBusyTap = { busy = it },
             scroll = scroll,
             modifier = Modifier.weight(1f),
+            wakePreview = { vm.wakePreview(plan, it) },
+            onWake = { vm.changeWake(it) },
+            onWakeTap = { wakeSheet = true },
         )
     }
 
@@ -108,8 +116,11 @@ fun PlanScreen(vm: MainViewModel, onExercise: (ExerciseRequest) -> Unit) {
                 if (ex != null) onExercise(ExerciseRequest(ex, momentId = id)) else vm.done(id)
             },
             onSwap = if (m.exerciseId != null) ({ detailsFor = null; vm.swapExercise(id) }) else null,
-            onDismiss = { detailsFor = null })
+            onDismiss = { detailsFor = null }, now = now,
+            onDoneAt = { detailsFor = null; vm.doneAt(id, it) }, onDoneTime = { detailsFor = null; vm.setDoneTime(id, it) })
     } }
+    if (wakeSheet) WakeSheet(plan, now, t, onWake = { wakeSheet = false; vm.changeWake(it) },
+        onCheckIn = { wakeSheet = false; onCheckIn() }, onDismiss = { wakeSheet = false })
     busy?.let { b ->
         AlertDialog(
             onDismissRequest = { busy = null },

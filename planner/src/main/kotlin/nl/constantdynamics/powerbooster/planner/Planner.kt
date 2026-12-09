@@ -158,9 +158,14 @@ object Planner {
         now,
     )
 
+    /**
+     * Marks a moment done at [at]. [now] is the current time when [at] lies in the past ("gedaan om 9:10", ticked off
+     * later); the rest of the day is then placed from [now] on.
+     */
     fun markDone(
         plan: DayPlan, id: String, at: LocalDateTime, choice: String? = null,
         extraWaterMl: Int = 0, extraMovement: Int = 0, amountMl: Int? = null, asKind: Kind? = null,
+        now: LocalDateTime? = null,
     ): DayPlan {
         val m = plan.moment(id) ?: return plan
         val done = m.copy(
@@ -169,7 +174,39 @@ object Planner {
             extraMovement = extraMovement, amountMl = amountMl ?: m.amountMl, unplaced = null,
             time = m.time ?: at,
         )
-        return rebalance(plan.replace(done), at)
+        return rebalance(plan.replace(done), maxOf(at, now ?: at))
+    }
+
+    /** Corrects when a done moment really happened (the coffee was at 9:10, not when it was ticked off). */
+    fun setDoneTime(plan: DayPlan, id: String, at: LocalDateTime, now: LocalDateTime?): DayPlan {
+        val m = plan.moment(id) ?: return plan
+        if (m.status != Status.DONE) return plan
+        return rebalance(plan.replace(m.copy(doneAt = at.withSecond(0).withNano(0))), now)
+    }
+
+    /**
+     * The day started at another time than planned: woke up earlier or later. [anchors] are the day's fixed points for
+     * the new wake-up time. What is done and what the user moved stays where it is; every other moment moves along with
+     * the wake-up time and is then placed again from [now] on, so a moment that has now passed counts as missed.
+     */
+    fun changeWake(plan: DayPlan, anchors: Anchors, now: LocalDateTime?): DayPlan {
+        val delta = minutesBetween(plan.anchors.wake, anchors.wake)
+        val moments = plan.moments.map { m ->
+            val open = m.status == Status.PLANNED || m.status == Status.MISSED
+            if (!open || m.pinned || m.role == Role.EXTRA) m
+            else {
+                val t = (m.originalTime ?: m.time)?.plusMinutes(delta)
+                m.copy(status = Status.PLANNED, time = t, originalTime = t, shiftCount = 0, unplaced = null)
+            }
+        }
+        return rebalance(plan.copy(anchors = anchors, moments = moments), now)
+    }
+
+    /** How the night probably was, from the hours of sleep: under 6 bad, under 7 okay, otherwise good. */
+    fun sleepFromMinutes(minutes: Long): SleepQuality = when {
+        minutes < 6 * 60 -> SleepQuality.BAD
+        minutes < 7 * 60 -> SleepQuality.OKAY
+        else -> SleepQuality.GOOD
     }
 
     fun undoDone(plan: DayPlan, id: String, now: LocalDateTime?): DayPlan {

@@ -81,6 +81,45 @@ class RepositoryTest {
     }
 
     @Test
+    fun wakeTimeChangedAfterwards() = runBlocking {
+        repo.ensureToday()
+        now = at(8, 20)
+        repo.update { p, t -> Planner.markDone(p, "water-wake", at(8, 15)) }
+        val before = repo.today.value!!.plan
+        val coffee = before.moment("coffee-1")!!.at!!
+        val changed = repo.changeWake(LocalTime.of(8, 0))
+        assertEquals(at(8, 0), changed.anchors.wake)
+        assertEquals(Status.DONE, changed.moment("water-wake")!!.status)
+        assertEquals(coffee.plusHours(1), changed.moment("coffee-1")!!.at)
+        // Undo brings the old day back.
+        repo.undo()
+        assertEquals(at(7, 0), repo.today.value!!.plan.anchors.wake)
+        // The live preview gives the same as the real change.
+        val preview = repo.wakeDraft(repo.today.value!!.plan, LocalTime.of(8, 0), now, store.settingsNow())
+        assertEquals(changed.moments.map { it.id to it.at }, preview.moments.map { it.id to it.at })
+    }
+
+    @Test
+    fun checkInAgainKeepsWhatWasDoneAndMoved() = runBlocking {
+        repo.ensureToday()
+        val inputs = repo.draftInputs()
+        val first = repo.draft(repo.today.value!!.plan, nl.constantdynamics.powerbooster.planner.DayType.HOME, LocalTime.of(7, 0), null, now, inputs)
+        repo.startDay(first.copy(lastBed = at(23, 15, day = 7)), nl.constantdynamics.powerbooster.planner.SleepQuality.GOOD)
+        now = at(10, 30)
+        repo.update { p, t -> Planner.markDone(p, "coffee-1", at(9, 0), now = t) }
+        repo.update { p, t -> Planner.move(p, "tea-2", at(16, 0), t) }
+        val plan = repo.today.value!!.plan
+        assertEquals(465L, plan.sleepMinutes)
+        val again = repo.draft(plan, plan.dayType, LocalTime.of(6, 30), plan.sleep, now, inputs)
+        assertEquals(Status.DONE, again.moment("coffee-1")!!.status)
+        assertEquals(at(16, 0), again.moment("tea-2")!!.at)
+        assertEquals(plan.lastBed, again.lastBed)
+        // What passed between 6:30 and now counts as missed or moved on, not as gone.
+        assertTrue(again.moments.none { it.isOpen && it.time != null && it.time!! < at(10, 10) && !it.pinned })
+        assertTrue(again.moment("water-wake")!!.let { it.status == Status.MISSED || it.status == Status.DONE }, "${again.moment("water-wake")}")
+    }
+
+    @Test
     fun undoAndRedo() = runBlocking {
         repo.ensureToday()
         repo.update { p, t -> Planner.markDone(p, "water-wake", t) }

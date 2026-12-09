@@ -100,6 +100,21 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun done(id: String) = change(reward(), id) { p, now -> Planner.markDone(p, id, now) }
     fun undoDone(id: String) = change { p, now -> Planner.undoDone(p, id, now) }
+    /** Ticked off afterwards, with the time it really happened. */
+    fun doneAt(id: String, at: LocalDateTime) = change(reward(), id) { p, now -> Planner.markDone(p, id, minOf(at, now), now = now) }
+    /** Corrects the time of something already done. */
+    fun setDoneTime(id: String, at: LocalDateTime) = change { p, now -> Planner.setDoneTime(p, id, minOf(at, now), now) }
+
+    /** Today started at another time (woke up earlier or later than planned). */
+    fun changeWake(wake: LocalTime) = viewModelScope.launch {
+        repo.changeWake(wake)
+        tick()
+        _messages.emit(Message(texts.s(R.string.wake_changed, nl.constantdynamics.powerbooster.ui.common.hm(wake))))
+    }
+
+    /** The plan as if the day had started at [wake]; for the live preview while dragging the wake-up block. */
+    fun wakePreview(plan: DayPlan, wake: LocalTime): DayPlan =
+        settings.value?.let { repo.wakeDraft(plan, wake, AppClock.now(), it) } ?: plan
     fun later(id: String, minutes: Int) = change { p, now -> Planner.snooze(p, id, minutes, now) }
     fun skip(id: String) = change { p, now -> Planner.skip(p, id, now) }
     fun move(id: String, time: LocalDateTime) = change { p, now -> Planner.move(p, id, time, now) }

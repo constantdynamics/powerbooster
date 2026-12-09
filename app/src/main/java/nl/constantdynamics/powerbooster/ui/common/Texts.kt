@@ -111,6 +111,8 @@ class Texts(private val res: Resources, private val library: ExerciseLibrary) {
     }
 
     fun minutes(n: Int): String = if (n == 1) s(R.string.minute_1) else s(R.string.minutes_n, n)
+    /** "7 u 30 min" */
+    fun hoursMinutes(minutes: Long): String = s(R.string.hours_minutes, (minutes / 60).toInt(), (minutes % 60).toInt())
 
     fun subtitle(m: Moment): String {
         val parts = ArrayList<String>()
