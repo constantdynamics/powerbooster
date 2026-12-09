@@ -233,7 +233,7 @@ private fun Header(plan: DayPlan, p: Progress, now: LocalDateTime, t: Texts, upd
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.Top) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Pill(t.dayType(plan.dayType), when (plan.dayType) { DayType.OFFICE -> Ph.briefcase; DayType.HOME -> Ph.house; DayType.WEEKEND -> Ph.sun })
+                Pill(t.dayType(plan.dayType), when (plan.dayType) { DayType.OFFICE -> Ph.briefcase; DayType.HOME -> Ph.house; DayType.WEEKEND -> Ph.sun; DayType.PAPA -> Ph.baby })
                 Text(t.dateTitle(plan.date), style = MaterialTheme.typography.headlineSmall, color = c.ink, modifier = Modifier.semantics { heading() })
                 Text(t.s(R.string.home_moments_done, hm(now), p.momentsDone, p.momentsTotal), style = MaterialTheme.typography.bodyMedium, color = c.muted)
             }

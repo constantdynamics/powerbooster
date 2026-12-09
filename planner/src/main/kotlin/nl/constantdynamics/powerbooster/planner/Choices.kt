@@ -18,6 +18,7 @@ enum class ChoiceType {
     OUTSIDE,           // two minutes outside in daylight
     BREATHING,         // a breathing exercise
     EYES,              // an eye exercise
+    KIDS,              // an activity together with the children (papadag)
 }
 
 /**
@@ -54,9 +55,13 @@ object Choices {
         val m = plan.moment(id) ?: return emptyList()
         val progress = Progress.of(plan)
         val office = plan.dayType == DayType.OFFICE
+        val papa = plan.dayType == DayType.PAPA
+        val outsideOk = canGoOutside(plan, now)
         val caffeineOk = now <= plan.anchors.caffeineLimit
         val picker = ExercisePicker(library, prefs)
         val seed = plan.seed * 13 + id.hashCode()
+        val kids = if (papa) picker.withKids(seed, 1, setOfNotNull(m.exerciseId)).firstOrNull()
+            ?.let { Choice("kids:${it.id}", ChoiceType.KIDS, Kind.MOVEMENT, minutes = it.durationMin, exerciseId = it.id) } else null
         val planned = Choice("planned", ChoiceType.PLANNED, m.kind, minutes = m.durationMin, exerciseId = m.exerciseId,
             waterMl = 0, tea = m.tea)
         val glass = plan.rules.glassMl
@@ -67,16 +72,21 @@ object Choices {
                 val other = picker.quick(seed + 1, 1, setOfNotNull(m.exerciseId, shoulder?.id), office,
                     ExerciseCategory.entries.filter { it != ExerciseCategory.BREATH_EYES && it != library[m.exerciseId]?.category }.toSet()).firstOrNull()
                 listOfNotNull(
-                    Choice("walk5", ChoiceType.WALK_SHORT, Kind.MOVEMENT, minutes = 5),
+                    kids,
+                    if (outsideOk) Choice("walk5", ChoiceType.WALK_SHORT, Kind.MOVEMENT, minutes = 5) else null,
                     shoulder?.let { Choice("water-shoulders", ChoiceType.WATER_SHOULDERS, Kind.MOVEMENT, minutes = it.durationMin, exerciseId = it.id, waterMl = glass) },
                     other?.let { Choice("exercise:${it.id}", ChoiceType.EXERCISE, Kind.MOVEMENT, minutes = it.durationMin, exerciseId = it.id) },
                     if (!office) Choice("stairs", ChoiceType.STAIRS, Kind.MOVEMENT, minutes = 3) else null,
                 )
             }
-            Kind.WALK -> listOf(
+            Kind.WALK -> if (outsideOk) listOf(
                 Choice("walk5", ChoiceType.WALK_SHORT, Kind.WALK, minutes = 5),
                 Choice("stairs", ChoiceType.STAIRS, Kind.WALK, minutes = 5),
                 Choice("outside", ChoiceType.OUTSIDE, Kind.WALK, minutes = 5),
+            ) else listOfNotNull(
+                // Not outside yet: something to do indoors instead.
+                kids?.copy(countsAs = Kind.WALK),
+                Choice("stairs", ChoiceType.STAIRS, Kind.WALK, minutes = 5),
             )
             Kind.WATER -> listOfNotNull(
                 Choice("water-lemon", ChoiceType.WATER_LEMON, Kind.WATER, waterMl = 0),
@@ -95,7 +105,8 @@ object Choices {
             Kind.COFFEE -> listOfNotNull(
                 if (caffeineOk) Choice("green", ChoiceType.GREEN_TEA, Kind.TEA, tea = TeaType.GREEN) else null,
                 Choice("rooibos", ChoiceType.ROOIBOS, Kind.TEA, tea = TeaType.ROOIBOS),
-                Choice("water-outside", ChoiceType.OUTSIDE, Kind.WATER, minutes = 2),
+                if (outsideOk) Choice("water-outside", ChoiceType.OUTSIDE, Kind.WATER, minutes = 2)
+                else Choice("water", ChoiceType.WATER, Kind.WATER),
             )
         }
 
@@ -111,6 +122,9 @@ object Choices {
         val ranked = alternatives.sortedByDescending { benefit(it) }.toMutableList()
         val top = ranked.firstOrNull()
         if (top != null && (picked[top.id] ?: 0) >= 3 && ranked.size > 1) { ranked.removeAt(0); ranked.add(1, top) }
+        // On a papadag something with the children is always one of the options.
+        val kidsOption = ranked.firstOrNull { it.type == ChoiceType.KIDS }
+        if (kidsOption != null && ranked.indexOf(kidsOption) > 1) { ranked.remove(kidsOption); ranked.add(1, kidsOption) }
         return listOf(planned) + ranked.take(2)
     }
 
@@ -130,7 +144,7 @@ object Choices {
         val picker = ExercisePicker(library, prefs)
         val seed = now.toLocalDate().toEpochDay() * 101 + now.hour * 7 + now.minute / 15
         val doneToday = plan.moments.filter { it.status == Status.DONE }.mapNotNull { it.exerciseId }.toSet()
-        val daylight = now.hour in 7..19
+        val daylight = now.hour in 7..19 && canGoOutside(plan, now)
         return when (need) {
             EnergyNeed.MENTAL -> {
                 val breath = library.all.filter { it.category == ExerciseCategory.BREATH_EYES && it.id !in prefs.excluded }
@@ -150,7 +164,11 @@ object Choices {
                 val quick = picker.quick(seed, 3, doneToday, office,
                     ExerciseCategory.entries.filter { it != ExerciseCategory.BREATH_EYES }.toSet())
                 val list = quick.map { Choice("exercise:${it.id}", ChoiceType.EXERCISE, Kind.MOVEMENT, minutes = it.durationMin, exerciseId = it.id) }
-                if (!office && list.size >= 3) list.take(2) + Choice("stairs", ChoiceType.STAIRS, Kind.MOVEMENT, minutes = 2) else list
+                val withStairs = if (!office && list.size >= 3) list.take(2) + Choice("stairs", ChoiceType.STAIRS, Kind.MOVEMENT, minutes = 2) else list
+                // A papadag: something to do with the children comes first.
+                val kids = if (plan.dayType == DayType.PAPA) picker.withKids(seed, 1, doneToday).firstOrNull() else null
+                if (kids != null) (listOf(Choice("kids:${kids.id}", ChoiceType.KIDS, Kind.MOVEMENT, minutes = kids.durationMin, exerciseId = kids.id)) + withStairs).take(3)
+                else withStairs
             }
             EnergyNeed.HYDRATION -> {
                 val caffeineOk = now <= plan.anchors.caffeineLimit
@@ -169,6 +187,9 @@ object Choices {
             }
         }
     }
+
+    /** False before the day's outdoor time (on a papadag: before the afternoon). */
+    fun canGoOutside(plan: DayPlan, now: LocalDateTime): Boolean = plan.anchors.outdoorFrom?.let { now >= it } ?: true
 
     /**
      * Applies a picked option (or quick win) for a planned moment: the moment is done, counted as the option says.

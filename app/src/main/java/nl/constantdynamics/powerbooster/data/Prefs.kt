@@ -43,4 +43,6 @@ data class AppPrefs(
     val updateUrl: String? = null,
     val tablet: TabletLink? = null,
     val counter: Int = 0,
+    /** Which one-time changes to the stored settings were made (see Store.migrate). */
+    val settingsVersion: Int = 0,
 )

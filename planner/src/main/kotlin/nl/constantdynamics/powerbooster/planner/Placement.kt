@@ -184,9 +184,9 @@ internal object Placement {
         if (m.smaller && m.role != Role.EXTRA) {
             // A smaller version to catch up: any good time from now on.
             val ideal = m.time ?: w
-            return Window(ideal, w, if (m.isActive) activeEnd else drinkEnd, ideal, ideal)
+            return outdoors(m, plan, Window(ideal, w, if (m.isActive) activeEnd else drinkEnd, ideal, ideal), activeEnd)
         }
-        return when (m.role) {
+        val base = when (m.role) {
             Role.WATER_WAKE -> win(w.plusMinutes(5), w, w.plusMinutes(90), 5, 15)
             Role.COFFEE -> {
                 if (m.kind == Kind.TEA) {
@@ -246,6 +246,25 @@ internal object Placement {
                 Window(t, t, t, t, t)
             }
         }
+        return outdoors(m, plan, base, activeEnd)
+    }
+
+    /**
+     * Walks wait until going outside is possible (on a papadag only from the afternoon). A walk whose usual window
+     * ends before that moves to after it; the daylight walk, which only makes sense in the morning, is dropped.
+     */
+    private fun outdoors(m: Moment, plan: DayPlan, win: Window, activeEnd: LocalDateTime): Window? {
+        val o = plan.anchors.outdoorFrom ?: return win
+        if (m.kind != Kind.WALK || m.role == Role.EXTRA || win.lo >= o) return win
+        val hi = when {
+            win.hi >= o -> win.hi
+            m.role == Role.WALK_DAYLIGHT -> return null
+            else -> activeEnd
+        }
+        if (hi < o) return null
+        val ideal = if (win.ideal < o) o else win.ideal
+        val shift = minutesBetween(win.ideal, ideal)
+        return Window(ideal, o, hi, maxOf(o, win.softLo.plusMinutes(shift)), win.softHi.plusMinutes(shift))
     }
 
     private fun coffeeIdealFirst(plan: DayPlan): LocalDateTime =

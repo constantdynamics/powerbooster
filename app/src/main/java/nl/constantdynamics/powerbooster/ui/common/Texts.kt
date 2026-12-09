@@ -57,10 +57,12 @@ class Texts(private val res: Resources, private val library: ExerciseLibrary) {
 
     fun dayType(t: DayType): String = s(when (t) {
         DayType.OFFICE -> R.string.daytype_office; DayType.HOME -> R.string.daytype_home; DayType.WEEKEND -> R.string.daytype_weekend
+        DayType.PAPA -> R.string.daytype_papa
     })
 
     fun dayTypeShort(t: DayType): String = s(when (t) {
         DayType.OFFICE -> R.string.daytype_office_short; DayType.HOME -> R.string.daytype_home_short; DayType.WEEKEND -> R.string.daytype_weekend_short
+        DayType.PAPA -> R.string.daytype_papa_short
     })
 
     fun weekdayShort(iso: Int): String = res.getStringArray(R.array.weekday_short)[iso - 1]
@@ -147,7 +149,7 @@ class Texts(private val res: Resources, private val library: ExerciseLibrary) {
                 parts += s(if (m.caffeinated) R.string.why_tea_caffeine else R.string.why_tea_decaf, limit)
                 if (r.teaCountsAsFluid) parts += s(R.string.why_tea_counts)
             }
-            Role.MOVE_MORNING -> parts += s(R.string.why_move_morning)
+            Role.MOVE_MORNING -> parts += s(if (library[m.exerciseId]?.kids == true) R.string.why_move_kids else R.string.why_move_morning)
             Role.MOVE_DIP -> parts += s(R.string.why_move_dip)
             Role.MOVE_EXTRA -> parts += s(if (plan.dayType == DayType.HOME) R.string.why_move_extra else R.string.why_move_extra_other)
             Role.MICRO_STANDUP -> parts += s(R.string.why_micro)
@@ -157,6 +159,7 @@ class Texts(private val res: Resources, private val library: ExerciseLibrary) {
             Role.WALK_EXTRA -> parts += s(R.string.why_walk_extra)
             Role.EXTRA -> parts += s(R.string.from_energizer)
         }
+        plan.anchors.outdoorFrom?.let { if (m.kind == Kind.WALK && m.role != Role.EXTRA) parts += s(R.string.why_walk_outdoor_from, hm(it)) }
         if (m.kind == Kind.WATER) {
             val t = m.time
             if (t != null && t >= plan.anchors.bed.minusMinutes(r.lateWaterWindowMin.toLong())) parts += s(R.string.why_water_late)
@@ -199,13 +202,14 @@ class Texts(private val res: Resources, private val library: ExerciseLibrary) {
 
     fun choice(c: Choice): String = when (c.type) {
         ChoiceType.PLANNED -> s(R.string.choice_planned)
-        ChoiceType.EXERCISE, ChoiceType.BREATHING, ChoiceType.EYES -> library[c.exerciseId]?.name ?: s(R.string.title_movement)
+        ChoiceType.EXERCISE, ChoiceType.BREATHING, ChoiceType.EYES, ChoiceType.KIDS -> library[c.exerciseId]?.name ?: s(R.string.title_movement)
         ChoiceType.WATER_SHOULDERS -> s(R.string.choice_water_shoulders, (library[c.exerciseId]?.name ?: s(R.string.category_neck_shoulders)).lowerFirst())
         else -> choiceById(c.id)
     }
 
     fun choiceById(id: String): String = when {
         id.startsWith("exercise:") -> library[id.removePrefix("exercise:")]?.name ?: s(R.string.title_movement)
+        id.startsWith("kids:") -> library[id.removePrefix("kids:")]?.name ?: s(R.string.title_movement)
         else -> s(when (id) {
             "walk5" -> R.string.choice_walk5
             "water-shoulders" -> R.string.title_water_cold

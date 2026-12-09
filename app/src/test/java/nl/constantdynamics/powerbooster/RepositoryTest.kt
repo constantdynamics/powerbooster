@@ -68,6 +68,19 @@ class RepositoryTest {
     }
 
     @Test
+    fun wednesdayBecomesAPapadagOnce() = runBlocking {
+        // An install from before 1.2.0: Wednesday was a home-working day.
+        store.saveSettings(Settings().let { it.copy(schedule = it.schedule + (3 to nl.constantdynamics.powerbooster.planner.DayType.HOME)) })
+        repo.ensureToday()
+        assertEquals(nl.constantdynamics.powerbooster.planner.DayType.PAPA, store.settingsNow().schedule[3])
+        assertEquals(1, store.prefsNow().settingsVersion)
+        // Changed back by the user afterwards: stays that way.
+        store.saveSettings(store.settingsNow().let { it.copy(schedule = it.schedule + (3 to nl.constantdynamics.powerbooster.planner.DayType.HOME)) })
+        Repository(store, db, LIB, clock = { now }).ensureToday()
+        assertEquals(nl.constantdynamics.powerbooster.planner.DayType.HOME, store.settingsNow().schedule[3])
+    }
+
+    @Test
     fun undoAndRedo() = runBlocking {
         repo.ensureToday()
         repo.update { p, t -> Planner.markDone(p, "water-wake", t) }

@@ -26,6 +26,8 @@
     <string name="daytype_office_short">Kantoor</string>
     <string name="daytype_home_short">Thuis</string>
     <string name="daytype_weekend_short">Vrij</string>
+    <string name="daytype_papa">Papadag</string>
+    <string name="daytype_papa_short">Papa</string>
 
     <!-- Categories -->
     <string name="cat_coffee">Koffie</string>
@@ -117,6 +119,8 @@
     <string name="why_move_dip">Tussen half drie en vier zakt de energie bij veel mensen in. Even bewegen werkt dan vaak beter dan nog een koffie.</string>
     <string name="why_move_extra">Op een thuiswerkdag loop je veel minder dan op kantoor. Dit extra moment haalt dat een beetje in.</string>
     <string name="why_move_extra_other">Een extra moment om in beweging te komen, mooi verspreid over je dag.</string>
+    <string name="why_move_kids">Samen bewegen met de kinderen telt ook: jullie krijgen er allemaal energie van, en het is een leuk moment samen.</string>
+    <string name="why_walk_outdoor_from">Vandaag kun je pas vanaf %1$s naar buiten, dus de wandeling staat daarna.</string>
     <string name="why_walk_lunch">Een korte wandeling na het eten helpt je lichaam de maaltijd te verwerken en houdt de middagdip kleiner. Buiten krijg je er daglicht bij.</string>
     <string name="why_walk_morning">Daglicht in de ochtend zet je biologische klok goed: je wordt wakkerder en valt \'s avonds makkelijker in slaap.</string>
     <string name="why_walk_daylight">Na een korte nacht helpt daglicht in de ochtend je om wakker te worden. Tien minuten buiten is genoeg. Koffie blijft gewoon op de normale tijden.</string>
@@ -277,6 +281,7 @@
     <string name="checkin_daytype_office">Klopt het dat je vandaag op kantoor werkt?</string>
     <string name="checkin_daytype_home">Klopt het dat je vandaag thuis werkt?</string>
     <string name="checkin_daytype_weekend">Klopt het dat je vandaag vrij bent?</string>
+    <string name="checkin_daytype_papa">Klopt het dat het vandaag papadag is?</string>
     <string name="checkin_daytype_other">Nee, anders</string>
     <string name="checkin_daytype_pick">Wat voor dag is het?</string>
     <string name="checkin_wake">Hoe laat ben je opgestaan?</string>
@@ -388,7 +393,10 @@
     <string name="set_all_days">Alle dagen</string>
     <string name="set_per_weekday">Per weekdag</string>
     <string name="set_bed_next_day">volgende dag</string>
-    <string name="set_week_hint">Op een thuiswerkdag plant de app meer beweging: je reist niet en loopt minder. Vrije dagen zijn weekend.</string>
+    <string name="set_outdoor_late">Pas later naar buiten</string>
+    <string name="set_outdoor_from">Naar buiten vanaf</string>
+    <string name="set_outdoor_hint">Wandelingen komen pas na deze tijd. Daarvoor stelt de app iets voor om binnen te doen.</string>
+    <string name="set_week_hint">Op een thuiswerkdag plant de app meer beweging: je reist niet en loopt minder. Op een papadag ga je pas later naar buiten en doe je daarvoor iets samen met de kinderen. Vrije dagen zijn weekend.</string>
     <string name="target_coffee">Koffie (max)</string>
     <string name="target_water">Water</string>
     <string name="target_movement">Beweging</string>

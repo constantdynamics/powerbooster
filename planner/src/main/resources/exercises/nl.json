@@ -2086,5 +2086,229 @@
     "equipment": "NONE",
     "safety": "Knijp je ogen niet hard dicht; houd het licht en ontspannen.",
     "energizer": true
+  },
+  {
+    "id": "dansfeestje",
+    "name": "Dansfeestje met de kinderen",
+    "category": "FULL_BODY",
+    "bodyPart": "Hele lichaam",
+    "durationSec": 180,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Zet een vrolijk nummer op dat de kinderen leuk vinden.",
+      "Dans mee en doe grote bewegingen: armen hoog, knieën op.",
+      "Laat om de beurt iemand een danspas voordoen die iedereen nadoet.",
+      "Eindig met een rustig nummer en zwaai langzaam mee."
+    ],
+    "stepSec": [
+      15,
+      75,
+      60,
+      30
+    ],
+    "intensity": "BRISK",
+    "easier": "Dans zittend mee en beweeg vooral je armen en schouders.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Zorg voor ruimte zonder speelgoed op de vloer.",
+    "energizer": false,
+    "kids": true
+  },
+  {
+    "id": "stopdans",
+    "name": "Stopdans",
+    "category": "FULL_BODY",
+    "bodyPart": "Hele lichaam",
+    "durationSec": 180,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Zet muziek op en spreek af: als de muziek stopt, sta je stil als een standbeeld.",
+      "Dans met z'n allen; jij bedient de muziek.",
+      "Zet de muziek af en toe stil en bevries in een gekke houding.",
+      "Wissel: laat een kind de muziek bedienen."
+    ],
+    "stepSec": [
+      15,
+      60,
+      60,
+      45
+    ],
+    "intensity": "MODERATE",
+    "easier": "Blijf op je plek staan en beweeg alleen je armen op de muziek.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Houd je evenwicht in de standbeeldhouding; zoek zo nodig steun.",
+    "energizer": false,
+    "kids": true
+  },
+  {
+    "id": "dierenloopjes",
+    "name": "Dierenloopjes",
+    "category": "FULL_BODY",
+    "bodyPart": "Hele lichaam",
+    "durationSec": 180,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Loop als een beer: op handen en voeten, billen omhoog, door de kamer.",
+      "Spring als een kikker: diep zitten en omhoog springen.",
+      "Loop als een krab: zittend op handen en voeten, buik omhoog.",
+      "Sluip als een kat, langzaam en stil, terug naar het begin."
+    ],
+    "stepSec": [
+      45,
+      45,
+      45,
+      45
+    ],
+    "intensity": "BRISK",
+    "easier": "Loop als een flamingo (op één been staan) of een pinguïn (kleine pasjes).",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Kikkersprongen alleen op een zachte vloer; sla ze over bij knieklachten.",
+    "energizer": false,
+    "kids": true
+  },
+  {
+    "id": "de-vloer-is-lava",
+    "name": "De vloer is lava",
+    "category": "LEGS_HIPS",
+    "bodyPart": "Benen",
+    "durationSec": 180,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Leg kussens en kleden als eilandjes door de kamer.",
+      "De vloer is lava: stap en spring van eiland naar eiland.",
+      "Leg de eilandjes steeds verder uit elkaar.",
+      "Eindig met een rondje over alle eilandjes, op je tenen."
+    ],
+    "stepSec": [
+      20,
+      70,
+      60,
+      30
+    ],
+    "intensity": "BRISK",
+    "easier": "Stap in plaats van springen en leg de eilandjes dicht bij elkaar.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Gebruik alleen kussens die niet wegglijden; niet op een gladde vloer.",
+    "energizer": false,
+    "kids": true
+  },
+  {
+    "id": "brug-en-tunnel",
+    "name": "Brug en tunnel",
+    "category": "BACK_CORE",
+    "bodyPart": "Romp en rug",
+    "durationSec": 120,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Maak een brug: steun op je onderarmen en tenen, lichaam recht.",
+      "De kinderen kruipen onder de brug door.",
+      "Maak een hoge tunnel: handen en voeten op de grond, billen hoog.",
+      "Wissel af en laat de kinderen ook een brug maken waar jij langs kruipt."
+    ],
+    "stepSec": [
+      30,
+      30,
+      30,
+      30
+    ],
+    "intensity": "MODERATE",
+    "easier": "Maak de brug op je knieën in plaats van op je tenen.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Houd je rug recht en adem door; stop bij rugpijn.",
+    "energizer": false,
+    "kids": true
+  },
+  {
+    "id": "ballon-hooghouden",
+    "name": "Ballon hooghouden",
+    "category": "MOBILITY",
+    "bodyPart": "Armen en evenwicht",
+    "durationSec": 180,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Blaas een ballon op.",
+      "Houd hem samen in de lucht: hij mag de grond niet raken.",
+      "Gebruik daarna alleen je hoofd, ellebogen of knieën.",
+      "Tel hoe vaak het lukt en probeer het record te verbreken."
+    ],
+    "stepSec": [
+      20,
+      60,
+      60,
+      40
+    ],
+    "intensity": "MODERATE",
+    "easier": "Speel zittend en tik de ballon met je handen.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Kleine kinderen nooit alleen met een ballon laten spelen.",
+    "energizer": false,
+    "kids": true
+  },
+  {
+    "id": "commandeurtje",
+    "name": "Commandeurtje",
+    "category": "FULL_BODY",
+    "bodyPart": "Hele lichaam",
+    "durationSec": 180,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Spreek af: alleen als je eerst 'commandeurtje zegt' zegt, doet iedereen het na.",
+      "Geef opdrachten: tien keer springen, op één been, armen draaien.",
+      "Zeg af en toe een opdracht zonder 'commandeurtje zegt' en kijk wie erin trapt.",
+      "Laat daarna een kind de commandeur zijn."
+    ],
+    "stepSec": [
+      15,
+      75,
+      45,
+      45
+    ],
+    "intensity": "MODERATE",
+    "easier": "Kies rustige opdrachten zoals reiken, draaien en op je tenen staan.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Kies opdrachten die iedereen veilig kan doen.",
+    "energizer": false,
+    "kids": true
+  },
+  {
+    "id": "dierenyoga",
+    "name": "Dierenyoga",
+    "category": "MOBILITY",
+    "bodyPart": "Rug en heupen",
+    "durationSec": 180,
+    "reps": null,
+    "perSide": false,
+    "steps": [
+      "Kat en koe: op handen en knieën je rug bol en dan hol maken.",
+      "Hond: handen en voeten op de grond, billen omhoog.",
+      "Cobra: op je buik, duw je borst omhoog en sis als een slang.",
+      "Boom: sta op één been en strek je armen als takken."
+    ],
+    "stepSec": [
+      45,
+      45,
+      45,
+      45
+    ],
+    "intensity": "CALM",
+    "easier": "Doe de houdingen kleiner en houd ze korter vast.",
+    "officeSuitable": false,
+    "equipment": "NONE",
+    "safety": "Beweeg binnen een pijnvrij bereik; bij de boom mag je steun zoeken.",
+    "energizer": false,
+    "kids": true
   }
 ]

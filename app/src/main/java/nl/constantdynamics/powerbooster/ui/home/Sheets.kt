@@ -131,6 +131,7 @@ fun choiceIcon(ch: Choice, kind: Kind): ImageVector = when (ch.type) {
     ChoiceType.BREATHING -> Ph.flowerLotus
     ChoiceType.EYES -> Ph.eye
     ChoiceType.STAIRS -> Ph.sneakerMove
+    ChoiceType.KIDS -> Ph.baby
     ChoiceType.WATER_SHOULDERS -> Ph.drop
     else -> kindIcon(kind)
 }

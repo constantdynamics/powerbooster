@@ -91,6 +91,7 @@ fun CheckInScreen(vm: MainViewModel, onDone: () -> Unit) {
             Text(
                 t.s(when (plan.dayType) {
                     DayType.OFFICE -> R.string.checkin_daytype_office; DayType.HOME -> R.string.checkin_daytype_home; DayType.WEEKEND -> R.string.checkin_daytype_weekend
+                    DayType.PAPA -> R.string.checkin_daytype_papa
                 }),
                 style = MaterialTheme.typography.titleMedium, color = c.ink,
             )

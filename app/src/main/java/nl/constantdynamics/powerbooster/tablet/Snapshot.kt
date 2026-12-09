@@ -83,6 +83,7 @@ object Snapshot {
         ChoiceType.BREATHING -> "flower-lotus"
         ChoiceType.EYES -> "eye"
         ChoiceType.STAIRS -> "sneaker-move"
+        ChoiceType.KIDS -> "baby"
         ChoiceType.WATER_SHOULDERS -> "drop"
         else -> kindIcon(c.countsAs ?: kind)
     }

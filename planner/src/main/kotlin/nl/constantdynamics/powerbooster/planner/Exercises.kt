@@ -27,6 +27,8 @@ data class Exercise(
     val equipment: Equipment,
     val safety: String,
     val energizer: Boolean = false,
+    /** Something to do together with (young) children; only offered on a papadag. */
+    val kids: Boolean = false,
 ) {
     val durationMin: Int get() = (durationSec + 59) / 60
     /** Breathing and eye exercises rest the body; they do not count as breaking a long stretch of sitting. */
@@ -80,13 +82,16 @@ class ExercisePicker(private val library: ExerciseLibrary, private val prefs: Ex
         alreadyToday: List<String>,
         avoid: Set<String> = emptySet(),
         smaller: Boolean = false,
+        /** Something with the children (a papadag before going outside); falls back to the usual pick. */
+        kids: Boolean = false,
     ): Exercise? {
         val today = alreadyToday.mapNotNull { library[it] }
-        val pool = library.all.filter {
+        val usual = library.all.filter {
             it.id !in prefs.excluded && it.id !in avoid && it.id !in alreadyToday && it.isPhysical &&
                 (dayType != DayType.OFFICE || it.officeSuitable) &&
                 (!smaller || (it.durationSec <= 150 && it.intensity != Intensity.BRISK))
         }
+        val pool = if (kids) usual.filter { it.kids }.ifEmpty { usual.filter { !it.kids } } else usual.filter { !it.kids }
         if (pool.isEmpty()) return null
         val yesterday = history.categoriesByDate[date.minusDays(1)].orEmpty()
         val weekCategoryUse = history.categoriesByDate.values.flatten().groupingBy { it }.eachCount()
@@ -100,7 +105,7 @@ class ExercisePicker(private val library: ExerciseLibrary, private val prefs: Ex
             c += (weekCategoryUse[e.category] ?: 0) * 15
             c += when (dayType) {
                 DayType.OFFICE -> if (e.intensity == Intensity.BRISK) 50 else 0
-                DayType.HOME -> when (e.intensity) { Intensity.BRISK -> 0; Intensity.MODERATE -> 10; Intensity.CALM -> 40 }
+                DayType.HOME, DayType.PAPA -> when (e.intensity) { Intensity.BRISK -> 0; Intensity.MODERATE -> 10; Intensity.CALM -> 40 }
                 DayType.WEEKEND -> when (e.intensity) { Intensity.CALM -> 20; else -> 0 }
             }
             if (e.id in prefs.favorites) c -= 30
@@ -117,11 +122,16 @@ class ExercisePicker(private val library: ExerciseLibrary, private val prefs: Ex
     /** Short calm exercises for a quick win or a smaller version of a moment. */
     fun quick(seed: Long, count: Int, avoid: Set<String>, office: Boolean, categories: Set<ExerciseCategory>? = null): List<Exercise> {
         val pool = library.all.filter {
-            it.id !in prefs.excluded && it.id !in avoid && it.durationSec <= 180 &&
+            it.id !in prefs.excluded && it.id !in avoid && it.durationSec <= 180 && !it.kids &&
                 (!office || it.officeSuitable) && (categories == null || it.category in categories)
         }
         val preferred = pool.filter { it.energizer }.ifEmpty { pool }
         val random = Random(seed)
         return preferred.sortedBy { it.id }.shuffled(random).sortedByDescending { it.id in prefs.favorites }.take(count)
     }
+
+    /** Activities with the children for a papadag, varied by [seed]. */
+    fun withKids(seed: Long, count: Int, avoid: Set<String>): List<Exercise> =
+        library.all.filter { it.kids && it.id !in prefs.excluded && it.id !in avoid }
+            .sortedBy { it.id }.shuffled(Random(seed)).sortedByDescending { it.id in prefs.favorites }.take(count)
 }

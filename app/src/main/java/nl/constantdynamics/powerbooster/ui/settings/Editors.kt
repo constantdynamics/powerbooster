@@ -39,6 +39,7 @@ import nl.constantdynamics.powerbooster.ui.theme.Pb
 import nl.constantdynamics.powerbooster.planner.Kind
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.LocalTime
 
 /** Edits for all days, or for one weekday when values differ per weekday. */
 fun <T> PerDay<T>.edit(day: DayOfWeek?, v: T): PerDay<T> = if (day == null || !perWeekday) copy(all = v) else with(day, v)
@@ -122,6 +123,13 @@ fun TargetsEditor(s: Settings, t: Texts, onChange: (Settings) -> Unit) {
                 Stepper(t.s(R.string.target_movement), tg.movement, { set(tg.copy(movement = it)) }, 0..6, icon = kindIcon(Kind.MOVEMENT), iconTint = c.move)
                 Stepper(t.s(R.string.target_walks), tg.walks, { set(tg.copy(walks = it)) }, 0..4, icon = kindIcon(Kind.WALK), iconTint = c.walk)
                 Stepper(t.s(R.string.target_tea), tg.tea, { set(tg.copy(tea = it)) }, 0..6, icon = kindIcon(Kind.TEA), iconTint = c.tea)
+                // Going outside only later in the day (a papadag): walks wait until then.
+                val outdoor = s.outdoorFrom[type]
+                SwitchRow(t.s(R.string.set_outdoor_late), outdoor != null) { on ->
+                    onChange(s.copy(outdoorFrom = if (on) s.outdoorFrom + (type to LocalTime.of(14, 0)) else s.outdoorFrom - type))
+                }
+                if (outdoor != null) TimeField(t.s(R.string.set_outdoor_from), outdoor, { onChange(s.copy(outdoorFrom = s.outdoorFrom + (type to it))) },
+                    note = t.s(R.string.set_outdoor_hint))
             }
         }
     }

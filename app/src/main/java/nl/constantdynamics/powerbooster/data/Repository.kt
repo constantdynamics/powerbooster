@@ -93,7 +93,10 @@ class Repository(
      */
     suspend fun ensureToday(): DayPlan = mutex.withLock { ensureLocked() }
 
+    @Volatile private var migrated = false
+
     private suspend fun ensureLocked(): DayPlan {
+        if (!migrated) { store.migrate(); migrated = true }
         val now = clock()
         val settings = store.settingsNow()
         val date = DayResolver.planDateFor(now, settings)

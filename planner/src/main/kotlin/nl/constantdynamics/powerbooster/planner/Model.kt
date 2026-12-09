@@ -9,7 +9,8 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 
-enum class DayType { OFFICE, HOME, WEEKEND }
+/** PAPA: a day at home with the children; going outside only later in the day (see [Settings.outdoorFrom]). */
+enum class DayType { OFFICE, HOME, WEEKEND, PAPA }
 
 /** What a moment is about, and what it counts towards. */
 enum class Kind { COFFEE, WATER, TEA, MOVEMENT, WALK }
@@ -70,10 +71,12 @@ data class Settings(
     val workEnd: PerDay<LocalTime> = PerDay(LocalTime.of(17, 30)),
     /** ISO weekday → day type. */
     val schedule: Map<Int, DayType> = mapOf(
-        1 to DayType.OFFICE, 2 to DayType.HOME, 3 to DayType.OFFICE, 4 to DayType.HOME, 5 to DayType.OFFICE,
+        1 to DayType.OFFICE, 2 to DayType.HOME, 3 to DayType.PAPA, 4 to DayType.HOME, 5 to DayType.OFFICE,
         6 to DayType.WEEKEND, 7 to DayType.WEEKEND,
     ),
     val targets: Map<DayType, Targets> = DEFAULT_TARGETS,
+    /** Day type → the earliest time to go outside; walks are not planned before it. Missing: no limit. */
+    val outdoorFrom: Map<DayType, LocalTime> = mapOf(DayType.PAPA to LocalTime.of(14, 0)),
     /** Hours before bedtime after which no caffeine is planned (6–10). */
     val caffeineLimitHours: PerDay<Int> = PerDay(8),
     /** Minutes after waking for the first coffee (60–90). */
@@ -90,6 +93,7 @@ data class Settings(
             DayType.OFFICE to Targets(coffee = 3, waterMl = 2000, movement = 2, walks = 1, tea = 1),
             DayType.HOME to Targets(coffee = 2, waterMl = 2000, movement = 3, walks = 1, tea = 2),
             DayType.WEEKEND to Targets(coffee = 2, waterMl = 1500, movement = 2, walks = 2, tea = 2),
+            DayType.PAPA to Targets(coffee = 2, waterMl = 2000, movement = 3, walks = 1, tea = 2),
         )
     }
 }
@@ -105,6 +109,8 @@ data class Anchors(
     val workEnd: LocalDateTime? = null,
     /** Latest moment for caffeine: bedtime minus the caffeine limit in real hours. */
     val caffeineLimit: LocalDateTime,
+    /** No walks before this time (a papadag); null when there is no limit. */
+    val outdoorFrom: LocalDateTime? = null,
 )
 
 /** The rule values a plan was made with. Kept with the plan so a saved day stays explainable. */
@@ -205,6 +211,8 @@ data class DayPlan(
     val moments: List<Moment>,
     val busy: List<BusyPeriod> = emptyList(),
     val sleep: SleepQuality? = null,
+    /** When you went to bed the night before, if you told; with the wake time it gives the hours of sleep. */
+    val lastBed: LocalDateTime? = null,
     val checkedIn: Boolean = false,
     val generatedAt: LocalDateTime,
     val seed: Long,
@@ -215,5 +223,7 @@ data class DayPlan(
 ) {
     fun moment(id: String): Moment? = moments.firstOrNull { it.id == id }
     fun replace(m: Moment): DayPlan = copy(moments = moments.map { if (it.id == m.id) m else it })
+    /** Minutes of sleep last night, when the bedtime is known. */
+    val sleepMinutes: Long? get() = lastBed?.let { minutesBetween(it, anchors.wake) }?.takeIf { it in 60..(18 * 60) }
     val timed: List<Moment> get() = moments.filter { it.at != null }.sortedBy { it.at }
 }

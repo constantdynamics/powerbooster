@@ -45,12 +45,14 @@ object Planner {
             if (n >= 2) add(Role.WALK_MORNING)
             repeat((n - 2).coerceAtLeast(0)) { add(Role.WALK_EXTRA) }
         }
-        val walkMinutes = when (type) { DayType.OFFICE -> 15; DayType.HOME -> 20; DayType.WEEKEND -> 20 }
+        val walkMinutes = when (type) { DayType.OFFICE -> 15; DayType.HOME, DayType.WEEKEND, DayType.PAPA -> 20 }
         walkRoles.forEachIndexed { i, role ->
             val minutes = if (role == Role.WALK_LUNCH) walkMinutes else 15
             moments += Moment(id = "walk-${i + 1}", kind = Kind.WALK, role = role, ordinal = i + 1, durationMin = minutes)
         }
-        if (req.sleep == SleepQuality.BAD && Role.WALK_MORNING !in walkRoles) {
+        // The daylight walk is for the morning; it is not planned when going outside is only possible later on.
+        val outsideLate = anchors.outdoorFrom != null && anchors.outdoorFrom > anchors.wake.plusMinutes(180)
+        if (req.sleep == SleepQuality.BAD && Role.WALK_MORNING !in walkRoles && !outsideLate) {
             moments += Moment(id = "walk-daylight", kind = Kind.WALK, role = Role.WALK_DAYLIGHT, durationMin = 10, bonus = true)
         }
 
@@ -64,7 +66,9 @@ object Planner {
         val picker = ExercisePicker(req.library, req.exercisePrefs)
         val chosen = ArrayList<String>()
         moveRoles.forEachIndexed { i, role ->
-            val ex = picker.pick(req.date, type, i, req.history, chosen)
+            // On a papadag the morning movement is something to do together with the children.
+            val kids = type == DayType.PAPA && role == Role.MOVE_MORNING
+            val ex = picker.pick(req.date, type, i, req.history, chosen, kids = kids)
             if (ex != null) chosen += ex.id
             moments += Moment(
                 id = "move-${i + 1}", kind = Kind.MOVEMENT, role = role, ordinal = i + 1,

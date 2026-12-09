@@ -30,7 +30,7 @@ object DayResolver {
             val d = date.atTime(settings.dinner.on(day))
             if (d > lunch.plusHours(2) && d < bed.minusMinutes(60)) d else null
         } else null
-        val work = dayType != DayType.WEEKEND
+        val work = dayType == DayType.OFFICE || dayType == DayType.HOME
         val workStart = if (work) maxOf(date.atTime(settings.workStart.on(day)), wake.plusMinutes(30)) else null
         val workEnd = if (work) {
             val e = date.atTime(settings.workEnd.on(day))
@@ -45,6 +45,7 @@ object DayResolver {
             workStart = if (workEnd != null) workStart else null,
             workEnd = workEnd,
             caffeineLimit = minusRealHours(bed, limitHours, zone),
+            outdoorFrom = settings.outdoorFrom[dayType]?.let { date.atTime(it) }?.takeIf { it > wake && it < bed },
         )
     }
 

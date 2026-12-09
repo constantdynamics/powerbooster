@@ -127,7 +127,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val picker = ExercisePicker(library, exercisePrefs.value)
         val used = plan.moments.mapNotNull { it.exerciseId }
         val history = repo.weekHistory(plan.date)
-        val other = picker.pick(plan.date, plan.dayType, (plan.revision + 1) * 7, history, used, avoid = setOfNotNull(m.exerciseId), smaller = m.smaller)
+        // Something with the children stays something with the children.
+        val kids = library[m.exerciseId]?.kids == true
+        val other = picker.pick(plan.date, plan.dayType, (plan.revision + 1) * 7, history, used, avoid = setOfNotNull(m.exerciseId), smaller = m.smaller, kids = kids)
             ?: return@launch
         repo.update { p, now -> Planner.swapExercise(p, id, other.id, other.durationMin.coerceAtLeast(1), now) }
         tick()
