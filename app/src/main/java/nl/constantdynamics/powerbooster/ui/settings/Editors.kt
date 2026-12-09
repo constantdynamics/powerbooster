@@ -170,6 +170,26 @@ fun NotifyEditor(s: Settings, notificationsOn: Boolean, morningOn: Boolean, t: T
         SwitchRow(t.s(R.string.set_morning), morningOn, onMorning)
         Text(t.s(R.string.set_lead), style = MaterialTheme.typography.bodyLarge, color = c.ink)
         ChoiceChips(listOf(0, 2, 5, 10, 15), s.notifyLeadMin, { t.s(R.string.set_lead_value, it) }, { onChange(s.copy(notifyLeadMin = it)) })
+        PopupHint(t)
+    }
+}
+
+/** How to get the buttons right in the pop-up; Samsung phones need the detailed pop-up style for that. */
+@Composable
+fun PopupHint(t: Texts) {
+    val c = Pb.colors
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val samsung = android.os.Build.MANUFACTURER.equals("samsung", ignoreCase = true)
+    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(t.s(R.string.set_popup_title), style = MaterialTheme.typography.titleSmall, color = c.ink)
+        Text(t.s(R.string.set_popup_hint), style = MaterialTheme.typography.bodySmall, color = c.muted)
+        Text(t.s(if (samsung) R.string.set_popup_samsung else R.string.set_popup_other), style = MaterialTheme.typography.bodySmall, color = c.ink)
+        androidx.compose.material3.OutlinedButton(onClick = {
+            // Samsung keeps the pop-up style on the general notifications page; elsewhere the app's own page is what matters.
+            val general = android.content.Intent("android.settings.NOTIFICATION_SETTINGS").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            val app = nl.constantdynamics.powerbooster.notify.Notifier.settingsIntent(context)
+            runCatching { context.startActivity(if (samsung) general else app) }.onFailure { runCatching { context.startActivity(app) } }
+        }) { Text(t.s(R.string.set_popup_open), color = c.ink) }
     }
 }
 

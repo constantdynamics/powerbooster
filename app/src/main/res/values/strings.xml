@@ -188,6 +188,7 @@
     <string name="home_why">Waarom nu?</string>
     <string name="btn_done">Gedaan</string>
     <string name="btn_later">Later</string>
+    <string name="btn_later_15">15 min later</string>
     <string name="btn_other">Andere optie</string>
     <string name="btn_skip">Overslaan</string>
     <string name="btn_start_exercise">Start oefening</string>
@@ -413,6 +414,11 @@
     <string name="set_lead">Melding vooraf</string>
     <string name="set_lead_value">%1$d min van tevoren</string>
     <string name="set_notifications">Meldingen bij elk moment</string>
+    <string name="set_popup_title">Knoppen meteen in beeld</string>
+    <string name="set_popup_hint">Een melding verschijnt bovenin als pop-up, zonder geluid of trillen, met Gedaan, 15 min later en Overslaan eronder.</string>
+    <string name="set_popup_samsung">Op een Samsung staan de knoppen pas in de pop-up als je dat aanzet: Instellingen → Meldingen → Pop-upmeldingsstijl → Gedetailleerd.</string>
+    <string name="set_popup_other">Zie je geen pop-up? Zet in de meldingsinstellingen van Power Booster \'Weergeven als pop-up\' aan.</string>
+    <string name="set_popup_open">Meldingsinstellingen openen</string>
     <string name="set_morning">Ochtendmelding rond je wektijd</string>
     <string name="set_style">Kleuren</string>
     <string name="set_mode">Licht of donker</string>

@@ -38,11 +38,12 @@ class AlarmReceiver : BroadcastReceiver() {
     }
 }
 
-/** "Gedaan" and "Later" straight from the notification, without opening the app. */
+/** "Gedaan", "15 min later" and "Overslaan" straight from the notification, without opening the app. */
 class ActionReceiver : BroadcastReceiver() {
     companion object {
         const val DONE = "nl.constantdynamics.powerbooster.DONE"
         const val LATER = "nl.constantdynamics.powerbooster.LATER"
+        const val SKIP = "nl.constantdynamics.powerbooster.SKIP"
     }
 
     override fun onReceive(context: Context, intent: Intent) = async(context) {
@@ -54,6 +55,7 @@ class ActionReceiver : BroadcastReceiver() {
             else when (intent.action) {
                 DONE -> ids.fold(plan) { p, id -> if (p.moment(id)?.isOpen == true) Planner.markDone(p, id, now) else p }
                 LATER -> ids.fold(plan) { p, id -> if (p.moment(id)?.isOpen == true) Planner.snooze(p, id, 15, now) else p }
+                SKIP -> ids.fold(plan) { p, id -> if (p.moment(id)?.isOpen == true) Planner.skip(p, id, now) else p }
                 else -> plan
             }
         }
