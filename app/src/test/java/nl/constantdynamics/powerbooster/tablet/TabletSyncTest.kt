@@ -123,6 +123,25 @@ class TabletSyncTest {
     }
 
     @Test
+    fun theWakeUpTimeCanBeChangedOnTheTablet() = runBlocking {
+        val link = sync.newLink()
+        tep.master = link.key
+        sync.sync()
+        val coffee = repo.ensureToday().moment("coffee-1")!!.at!!
+        now = at(8, 40)
+        tep.outbox["w1"] = TabletAction("w1", "wake", "wake", "2026-12-08", time = "08:00", at = 1)
+        // A time in the future is ignored.
+        tep.outbox["w2"] = TabletAction("w2", "wake", "wake", "2026-12-08", time = "09:30", at = 2)
+        assertEquals(TabletResult.OK, sync.sync())
+        val plan = repo.ensureToday()
+        assertEquals(at(8, 0), plan.anchors.wake)
+        assertEquals(coffee.plusHours(1), plan.moment("coffee-1")!!.at)
+        // The next exchange shows the new wake-up time on the tablet.
+        sync.sync()
+        assertEquals("2026-12-08T08:00", tep.day!!.wake)
+    }
+
+    @Test
     fun staleTapsAndAnotherDayChangeNothing() = runBlocking {
         val link = sync.newLink()
         tep.master = link.key

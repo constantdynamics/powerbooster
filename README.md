@@ -17,9 +17,17 @@ telefoon: geen account, geen cloud, geen tracking.
 
 ## Wat kan de app
 
-- **Ochtend-check-in**: hoe sliep je, wat voor dag is het (kantoor, thuis, weekend), hoe laat ben je opgestaan.
+- **Ochtend-check-in**: hoe sliep je, wat voor dag is het (kantoor, thuis, papadag, weekend), hoe laat ben je
+  opgestaan en (als je wilt) hoe laat je ging slapen; uit je uren slaap stelt de app alvast voor hoe je nacht was.
   Je ziet meteen het voorstel voor de dag als tijdlijn en kunt blokken verslepen voordat je op **Start mijn dag**
-  tikt. Een slechte nacht geeft nooit extra koffie, wel een wandeling in het daglicht.
+  tikt. Een slechte nacht geeft nooit extra koffie, wel een wandeling in het daglicht. Later op de dag kun je de
+  check-in opnieuw doen; wat je al deed en zelf verplaatste blijft staan.
+- **Papadag** (standaard woensdag): thuis met de kinderen. Naar buiten pas vanaf 14:00 (instelbaar per dagtype),
+  dus de wandeling staat daarna. 's Ochtends stelt de app iets voor om samen met de kinderen te doen, zoals een
+  dansfeestje, dierenloopjes of de vloer is lava. Voor die tijd stellen de keuzes niets buiten voor.
+- **Tijden achteraf aanpassen**: tik bovenaan Vandaag op je wektijd, of sleep in Plan het blok **Wakker**, als je
+  eerder of later opstond; de rest van de dag schuift live mee. Vergeten af te vinken? **Gedaan om…** met de
+  echte tijd. Een afgevinkt moment krijgt met **Tijd aanpassen** het juiste tijdstip.
 - **Vandaag**: het volgende moment met aftellen en *waarom nu*, met **Gedaan**, **Later** en **Andere optie**.
   Gemiste momenten kun je inhalen; afgevinkte momenten kun je terugdraaien. Onderaan staan de rest van de dag en
   een afsluiting van je dag.
@@ -28,20 +36,22 @@ telefoon: geen account, geen cloud, geen tracking.
 - **Waarschuwingen met compromis**: een koffie na je cafeïnegrens of te dicht op de vorige mag, maar de app legt
   uit waarom het niet ideaal is en biedt met één tik een alternatief (eerder, of cafeïnevrije thee).
 - **Energizer**: de knop rechtsonder geeft drie snelle opkikkers voor een mentale, fysieke of dorstige dip.
-- **Ruim 60 oefeningen** met stappen, timer, een makkelijkere variant en veiligheidstips. Favorieten komen vaker
+- **Ruim 70 oefeningen** en 8 activiteiten met de kinderen, met stappen, timer, een makkelijkere variant en veiligheidstips. Favorieten komen vaker
   terug, uitgesloten oefeningen nooit. Op kantoordagen alleen oefeningen die je onopvallend aan je bureau doet.
 - **Leren van je gewoontes**: sla je iets vaak over of doe je het steeds later, dan stelt de app voor om het te
   verschuiven. Pas als jij ja zegt verandert er iets.
 - **Widget** voor je startscherm (klein, middel, groot) met afvinken.
-- **Meldingen** een paar minuten van tevoren, met Gedaan en Later in de melding zelf. Nooit voor je wektijd, na je
-  bedtijd of in een drukke periode, en nooit een stortvloed.
+- **Meldingen** een paar minuten van tevoren, als stille pop-up (geen geluid, geen trillen) met **Gedaan**,
+  **15 min later** en **Overslaan** er meteen onder. Nooit voor je wektijd, na je bedtijd of in een drukke
+  periode, en nooit een stortvloed. Op een Samsung zie je de knoppen in de pop-up als je bij Instellingen →
+  Meldingen de pop-upstijl op *Gedetailleerd* zet; de app legt dat uit bij Instellingen → Meldingen.
 - **Instellingen** voor alle dagen tegelijk of per weekdag. Elke waarde mag 0 zijn. Je bewaart of annuleert
   bewust, en na bewaren kies je of vandaag ook wordt aangepast (wat je al hebt gedaan blijft staan).
 - **Drie stijlen**: Zonsopkomst (standaard), Citrus en Gloed, elk licht of donker of volgens je telefoon.
 - **Back-up**: exporteer en importeer al je instellingen en geschiedenis als één bestand.
 - **Op je tablet** met [Tep](https://github.com/constantdynamics/tep): je dag op het dashboard, met het
-  volgende moment groot in beeld. Op de tablet tik je **Gedaan**, **Later** of **Andere optie**, en dat komt
-  terug op je telefoon. Alleen via je eigen wifi, zonder server.
+  volgende moment groot in beeld. Op de tablet tik je **Gedaan**, **Later** of **Andere optie**, en vanaf Tep
+  1.8.0 ook je wektijd, en dat komt terug op je telefoon. Alleen via je eigen wifi, zonder server.
 
 ## Installeren op je telefoon
 
@@ -115,7 +125,7 @@ een gemist moment. Wat je hebt gedaan of zelf hebt verplaatst blijft staan; de r
 | Tijd tussen koffies | minstens 2,5 uur |
 | Cafeïnegrens | 8 uur voor bedtijd (instelbaar 6–10); daarna wordt koffie cafeïnevrije thee |
 | Derde koffie | alleen als hij nog voor de cafeïnegrens past |
-| Wandeling | 15–45 minuten na de lunch, direct gevolgd door een glas water |
+| Wandeling | 15–45 minuten na de lunch, direct gevolgd door een glas water; op een papadag pas vanaf 14:00 |
 | Beweegmomenten | minstens 90 minuten uit elkaar; een in de middagdip |
 | Lang zitten | op werkdagen nooit meer dan 2 uur achter elkaar zonder sta- of drinkmoment |
 | Ruimte tussen momenten | minstens 15 minuten |
@@ -130,6 +140,7 @@ Standaard doelen per dagtype (allemaal aan te passen, ook naar 0):
 | Kantoor | 3 | 2,0 l | 2 | 1 | 1 |
 | Thuis | 2 | 2,0 l | 3 | 1 | 2 |
 | Weekend | 2 | 1,5 l | 2 | 2 | 2 |
+| Papadag | 2 | 2,0 l | 3 | 1 | 2 |
 
 Thee telt standaard mee voor je water; dat kun je uitzetten. Ligt je bedtijd na middernacht, dan hoort die nacht
 nog bij dezelfde dag. Zomer- en wintertijd worden in echte uren gerekend.

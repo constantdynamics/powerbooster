@@ -104,6 +104,7 @@ Antwoord (`res`), wat er op de tablet is aangetikt en wat de telefoon nog niet h
 | `undo` | | afvinken terugdraaien (als het moment gedaan is) |
 | `later` | `minutes` (1–240) | het moment zoveel minuten opschuiven |
 | `choose` | `choiceId` | het alternatief doen en afvinken; onbekende keuze = gewoon afvinken |
+| `wake` | `time` (`"HH:mm"`), `momentId` = `"wake"` | de dag begon om die tijd (sinds Tep 1.8.0); wat gedaan of zelf verplaatst is blijft staan, de rest schuift mee. Een tijd in de toekomst negeert de telefoon |
 
 Een actie voor een andere `date` of een onbekend moment negeert de telefoon (maar bevestigt hem wel). De
 telefoon onthoudt de laatste 100 toegepaste `id`'s en stuurt ze steeds mee in `acked`; Tep gooit die uit

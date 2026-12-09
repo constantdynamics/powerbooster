@@ -77,7 +77,10 @@ data class TabletChoice(val id: String, val title: String, val sub: String = "",
 @Serializable
 data class TabletCount(val kind: String, val label: String, val done: Int, val target: Int, val unit: String = "")
 
-/** Tapped on the tablet. [type]: done, undo, later ([minutes]) or choose ([choiceId]). */
+/**
+ * Tapped on the tablet. [type]: done, undo, later ([minutes]), choose ([choiceId]) or wake: today started at [time]
+ * ("HH:mm", not in the future; [momentId] is "wake").
+ */
 @Serializable
 data class TabletAction(
     val id: String,
@@ -87,6 +90,7 @@ data class TabletAction(
     val minutes: Int = 0,
     val choiceId: String? = null,
     val at: Long = 0,
+    val time: String? = null,
 )
 
 val WireJson = Json { ignoreUnknownKeys = true; encodeDefaults = false; explicitNulls = false }

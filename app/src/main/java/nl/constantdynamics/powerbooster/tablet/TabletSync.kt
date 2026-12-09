@@ -172,7 +172,8 @@ class TabletSync(
         if (fresh.isNotEmpty()) {
             val lib = library()
             val ex = r.exercisePrefsNow()
-            r.update { plan, now -> fresh.fold(plan) { p, a -> TabletActions.apply(p, a, now, lib, ex) } }
+            val settings = r.settingsNow()
+            r.update { plan, now -> fresh.fold(plan) { p, a -> TabletActions.apply(p, a, now, lib, ex) { pl, t -> r.wakeDraft(pl, t, now, settings) } } }
         }
         r.updatePrefs { p ->
             val t = p.tablet?.takeIf { it.key == link.key } ?: return@updatePrefs p
