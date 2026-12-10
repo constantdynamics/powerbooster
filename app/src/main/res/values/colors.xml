@@ -2,4 +2,6 @@
 <resources>
     <color name="pb_icon_bg">#FFC4410C</color>
     <color name="pb_window_bg">#FFFBF5EC</color>
+    <!-- The sleep faces in the morning notification; follows the light or dark notification shade. -->
+    <color name="notif_ink">#FF1F1B18</color>
 </resources>

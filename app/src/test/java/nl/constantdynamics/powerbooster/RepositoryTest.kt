@@ -120,6 +120,37 @@ class RepositoryTest {
     }
 
     @Test
+    fun oneTapIsTheTimeYouGotUpAndHowYouSlept() = runBlocking {
+        now = at(6, 42)
+        repo.ensureToday()
+        val p = repo.quickCheckIn(4)
+        assertTrue(p.checkedIn)
+        assertEquals(at(6, 40), p.anchors.wake)
+        assertEquals(4, p.sleepScore)
+        assertEquals(nl.constantdynamics.powerbooster.planner.SleepQuality.GOOD, p.sleep)
+        assertEquals(at(6, 45), p.moment("water-wake")!!.time, "the plan follows the time you got up")
+        // Already started: a late tap changes nothing.
+        now = at(7, 30)
+        val late = repo.quickCheckIn(1)
+        assertEquals(4, late.sleepScore)
+        assertEquals(at(6, 40), late.anchors.wake)
+    }
+
+    @Test
+    fun withoutAnAnswerTheDayStartsByItselfAtThePlannedTime() = runBlocking {
+        now = at(9, 59)
+        assertFalse(repo.ensureToday().checkedIn)
+        now = at(10, 0)
+        val p = repo.ensureToday()
+        assertTrue(p.checkedIn)
+        assertEquals(at(7, 0), p.anchors.wake)
+        assertEquals(null, p.sleepScore)
+        // Also when the app is first opened late in the day.
+        now = at(14, 0, day = 9)
+        assertTrue(repo.ensureToday().checkedIn)
+    }
+
+    @Test
     fun undoAndRedo() = runBlocking {
         repo.ensureToday()
         repo.update { p, t -> Planner.markDone(p, "water-wake", t) }

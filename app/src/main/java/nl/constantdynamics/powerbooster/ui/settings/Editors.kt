@@ -168,6 +168,7 @@ fun NotifyEditor(s: Settings, notificationsOn: Boolean, morningOn: Boolean, t: T
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         SwitchRow(t.s(R.string.set_notifications), notificationsOn, onNotify)
         SwitchRow(t.s(R.string.set_morning), morningOn, onMorning)
+        if (morningOn) Text(t.s(R.string.set_morning_hint), style = MaterialTheme.typography.bodySmall, color = c.muted)
         Text(t.s(R.string.set_lead), style = MaterialTheme.typography.bodyLarge, color = c.ink)
         ChoiceChips(listOf(0, 2, 5, 10, 15), s.notifyLeadMin, { t.s(R.string.set_lead_value, it) }, { onChange(s.copy(notifyLeadMin = it)) })
         PopupHint(t)

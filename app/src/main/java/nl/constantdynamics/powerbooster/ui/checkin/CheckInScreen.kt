@@ -35,9 +35,9 @@ import nl.constantdynamics.powerbooster.MainViewModel
 import nl.constantdynamics.powerbooster.R
 import nl.constantdynamics.powerbooster.data.Repository
 import nl.constantdynamics.powerbooster.planner.DayType
+import nl.constantdynamics.powerbooster.planner.Morning
 import nl.constantdynamics.powerbooster.planner.Planner
 import nl.constantdynamics.powerbooster.planner.SleepQuality
-import nl.constantdynamics.powerbooster.planner.roundTo
 import nl.constantdynamics.powerbooster.ui.Ph
 import nl.constantdynamics.powerbooster.ui.common.Card
 import nl.constantdynamics.powerbooster.ui.common.ChoiceChips
@@ -49,8 +49,9 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 
 /**
- * The morning check-in: how did you sleep, what kind of day is it, when did you get up; then the day as a timeline
- * to arrange before starting. Nothing is stored until "Start mijn dag".
+ * The full morning check-in, when asked for ("Meer invullen", or doing it again later): how did you sleep, what kind
+ * of day is it, when did you get up; then the day as a timeline to arrange before starting. Nothing is stored until
+ * "Start mijn dag". The everyday way is one tap on a face, in the notification or on Vandaag.
  */
 @Composable
 fun CheckInScreen(vm: MainViewModel, onDone: () -> Unit) {
@@ -63,7 +64,9 @@ fun CheckInScreen(vm: MainViewModel, onDone: () -> Unit) {
 
     var step by remember { mutableStateOf(0) }
     // A check-in done again later in the day starts from the earlier answers.
-    var sleep by remember { mutableStateOf(if (plan.checkedIn) plan.sleep else null) }
+    var score by remember { mutableStateOf(if (plan.checkedIn) plan.sleepScore else null) }
+    // From before the 5-point scale only the quality is known; it stays until a face is picked.
+    val sleep = score?.let { Morning.quality(it) } ?: if (plan.checkedIn) plan.sleep else null
     var sleepAuto by remember { mutableStateOf(false) }
     var bed by remember { mutableStateOf(plan.lastBed?.toLocalTime()) }
     var bedOpen by remember { mutableStateOf(false) }
@@ -72,7 +75,8 @@ fun CheckInScreen(vm: MainViewModel, onDone: () -> Unit) {
     val now = remember { AppClock.now() }
     var wake by remember {
         val planned = plan.anchors.wake
-        mutableStateOf(if (!plan.checkedIn && now < planned && now > planned.minusHours(3)) now.roundTo(5).toLocalTime() else planned.toLocalTime())
+        // As in the notification: in the morning, now is the time you got up.
+        mutableStateOf(if (!plan.checkedIn && now > planned.minusHours(3) && Morning.asking(plan, now)) Morning.wakeAt(plan, now) else planned.toLocalTime())
     }
     /** Last night's bedtime as a date and time: before the wake-up time it was after midnight, otherwise the evening before. */
     fun lastBed(b: LocalTime?, w: LocalTime): LocalDateTime? = b?.let { if (it < w) plan.date.atTime(it) else plan.date.minusDays(1).atTime(it) }
@@ -80,7 +84,7 @@ fun CheckInScreen(vm: MainViewModel, onDone: () -> Unit) {
         lastBed(b, w)?.let { nl.constantdynamics.powerbooster.planner.minutesBetween(it, plan.date.atTime(w)) }?.takeIf { it in 60..(18 * 60) }
     fun suggest(b: LocalTime?, w: LocalTime) {
         val minutes = sleepMinutes(b, w) ?: return
-        if (sleep == null || sleepAuto) { sleep = Planner.sleepFromMinutes(minutes); sleepAuto = true }
+        if (score == null || sleepAuto) { score = Morning.scoreFromMinutes(minutes); sleepAuto = true }
     }
     val moves = remember { mutableStateListOf<Pair<String, LocalDateTime>>() }
 
@@ -92,9 +96,7 @@ fun CheckInScreen(vm: MainViewModel, onDone: () -> Unit) {
         ) {
             Text(t.dateTitle(plan.date), style = MaterialTheme.typography.bodyMedium, color = c.muted)
             Text(stringResource(R.string.checkin_hi), style = MaterialTheme.typography.headlineSmall, color = c.ink, modifier = Modifier.semantics { heading() })
-            ChoiceChips(SleepQuality.entries, sleep, { t.s(when (it) {
-                SleepQuality.GOOD -> R.string.sleep_good; SleepQuality.OKAY -> R.string.sleep_okay; SleepQuality.BAD -> R.string.sleep_bad
-            }) }, { sleep = it; sleepAuto = false })
+            SleepScale(score, { score = it; sleepAuto = false })
             if (sleep == SleepQuality.BAD) Card(bg = c.surf2) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Icon(Ph.sun, null, tint = c.acc2, modifier = Modifier.size(20.dp))
@@ -163,7 +165,7 @@ fun CheckInScreen(vm: MainViewModel, onDone: () -> Unit) {
             TextButton(onClick = { step = 0 }) { Text(stringResource(R.string.back), color = c.ink) }
             if (moves.isNotEmpty()) TextButton(onClick = { moves.removeAt(moves.lastIndex) }) { Text(stringResource(R.string.plan_undo), color = c.ink) }
             Button(
-                onClick = { vm.startDay(arranged.copy(lastBed = lastBed(bed, wake)), sleep); onDone() }, modifier = Modifier.weight(1f).height(52.dp),
+                onClick = { vm.startDay(arranged.copy(lastBed = lastBed(bed, wake)), sleep, score); onDone() }, modifier = Modifier.weight(1f).height(52.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = c.acc, contentColor = c.onAcc),
             ) {
                 Icon(Ph.sunHorizon, null, modifier = Modifier.size(18.dp))

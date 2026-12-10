@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="pb_window_bg">#FF16110E</color>
+    <!-- The sleep faces in the morning notification; follows the light or dark notification shade. -->
+    <color name="notif_ink">#FFECE6E0</color>
 </resources>

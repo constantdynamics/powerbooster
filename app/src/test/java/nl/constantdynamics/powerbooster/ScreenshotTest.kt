@@ -5,6 +5,9 @@ import android.graphics.Bitmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,6 +20,7 @@ import android.graphics.Canvas
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.runBlocking
@@ -126,11 +130,43 @@ class ScreenshotTest {
         val vm = prepare(7, 20, checkedIn = false)
         frame { CheckInScreen(vm) {} }
         waitFor { rule.onAllNodesWithText("Hoi, lekker geslapen?").fetchSemanticsNodes().isNotEmpty() }
-        rule.onNodeWithText("Slecht").performClick()
+        rule.onNodeWithContentDescription("Slecht geslapen").performClick()
         save("checkin-1")
         rule.onNodeWithText("Volgende").performClick()
         waitFor { rule.onAllNodesWithText("Start mijn dag", substring = true).fetchSemanticsNodes().isNotEmpty() }
         save("checkin-2")
+    }
+
+    @Test
+    fun morning() {
+        val vm = prepare(6, 50, checkedIn = false)
+        frame { val p by vm.prefs.collectAsState(); if (p != null) HomeScreen(vm, {}, {}, {}) }
+        waitFor { rule.onAllNodesWithText("Hoe heb je geslapen?").fetchSemanticsNodes().isNotEmpty() }
+        save("home-morning")
+    }
+
+    /** The morning notification's own layouts, drawn on a plain card: an impression, not the real notification shade. */
+    @Test
+    fun morningNotification() {
+        prepare(6, 50, checkedIn = false)
+        frame {
+            androidx.compose.foundation.layout.Column(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color(0xFFE9E4DE)).padding(12.dp)) {
+                for (layout in listOf(R.layout.notif_sleep_small, R.layout.notif_sleep_pop, R.layout.notif_sleep_big)) {
+                    androidx.compose.ui.viewinterop.AndroidView(
+                        factory = { ctx ->
+                            android.widget.FrameLayout(ctx).apply {
+                                setBackgroundColor(android.graphics.Color.WHITE)
+                                setPadding(48, 32, 48, 32)
+                                addView(android.widget.RemoteViews(ctx.packageName, layout).apply(ctx, this))
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+                    )
+                }
+            }
+        }
+        rule.waitForIdle()
+        save("notification-morning")
     }
 
     @Test

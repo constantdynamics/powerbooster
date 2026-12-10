@@ -99,16 +99,10 @@ fun AppRoot(vm: MainViewModel, prefs: AppPrefs) {
     var tab by rememberSaveable { mutableStateOf(Tab.TODAY) }
     var settings by rememberSaveable { mutableStateOf(false) }
     var exercise by remember { mutableStateOf<ExerciseRequest?>(null) }
+    // The full check-in only opens when asked for; the morning question itself is one tap on Vandaag or in the
+    // notification.
     var checkIn by remember { mutableStateOf(false) }
-    // Open the check-in once per plan day, the first time the app is opened that day.
-    var offeredFor by rememberSaveable { mutableStateOf<String?>(null) }
     val plan = today?.plan
-    LaunchedEffect(plan?.date, plan?.checkedIn) {
-        if (plan != null && !plan.checkedIn && offeredFor != plan.date.toString() && AppClock.now() < plan.anchors.bed.minusHours(2)) {
-            offeredFor = plan.date.toString()
-            checkIn = true
-        }
-    }
 
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(Unit) {

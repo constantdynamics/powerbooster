@@ -13,7 +13,8 @@ at https://openfontlicense.org.
 ## Phosphor Icons
 
 `app/src/main/java/nl/constantdynamics/powerbooster/ui/Icons.kt` en `app/src/main/res/drawable/ph_*.xml` bevatten
-paden van iconen uit Phosphor "regular", dezelfde iconenset als Orbit.
+paden van iconen uit Phosphor "regular", dezelfde iconenset als Orbit. De gezichtjes van de slaapschaal
+(`app/src/main/res/drawable/sleep_*.xml`) gebruiken de cirkel en de ogen van Phosphor "smiley", met een eigen mond.
 
 MIT License
 
