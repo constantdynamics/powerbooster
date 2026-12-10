@@ -211,6 +211,8 @@ data class DayPlan(
     val moments: List<Moment>,
     val busy: List<BusyPeriod> = emptyList(),
     val sleep: SleepQuality? = null,
+    /** How you slept on the 5-point scale of the morning question (1 = beroerd … 5 = heerlijk), if you told. */
+    val sleepScore: Int? = null,
     /** When you went to bed the night before, if you told; with the wake time it gives the hours of sleep. */
     val lastBed: LocalDateTime? = null,
     val checkedIn: Boolean = false,

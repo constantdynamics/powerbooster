@@ -43,6 +43,8 @@ class AppContainer(private val context: Context) {
             scope.launch { Scheduler.schedule(context, plan, r.settingsNow(), r.prefsNow()) }
             scope.launch { runCatching { PowerWidget.refresh(context) } }
             tablet.requestSoon()
+            // The morning question goes once the day has started, wherever that happened: app, tablet or by itself.
+            if (plan.checkedIn) runCatching { Notifier.cancelMorning(context) }
         }
     }
 }

@@ -184,13 +184,21 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun draft(old: DayPlan, type: DayType, wake: LocalTime, sleep: SleepQuality?, inputs: Repository.DraftInputs) =
         repo.draft(old, type, wake, sleep, AppClock.now(), inputs)
 
-    fun startDay(arranged: DayPlan, sleep: SleepQuality?) = viewModelScope.launch {
-        repo.startDay(arranged, sleep)
+    fun startDay(arranged: DayPlan, sleep: SleepQuality?, score: Int?) = viewModelScope.launch {
+        repo.startDay(arranged, sleep, score)
         nl.constantdynamics.powerbooster.notify.Notifier.cancelMorning(getApplication())
         tick()
     }
 
-    fun skipCheckIn() = change { p, _ -> Planner.checkIn(p, p.sleep) }
+    /** "Hoe heb je geslapen?" in one tap on Vandaag: now is the time you got up, and the day starts. */
+    fun quickCheckIn(score: Int) = viewModelScope.launch {
+        val plan = repo.quickCheckIn(score)
+        nl.constantdynamics.powerbooster.notify.Notifier.cancelMorning(getApplication())
+        tick()
+        if (plan.checkedIn) _messages.emit(Message(texts.s(R.string.sleep_started, nl.constantdynamics.powerbooster.ui.common.hm(plan.anchors.wake))))
+    }
+
+    fun skipCheckIn() = change { p, _ -> Planner.checkIn(p, p.sleep, p.sleepScore) }
 
     // ---- Settings ----
 

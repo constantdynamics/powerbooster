@@ -77,6 +77,7 @@ import nl.constantdynamics.powerbooster.ui.common.KindBadge
 import nl.constantdynamics.powerbooster.ui.common.Pill
 import nl.constantdynamics.powerbooster.ui.common.ProgressTile
 import nl.constantdynamics.powerbooster.ui.common.SectionTitle
+import nl.constantdynamics.powerbooster.ui.checkin.SleepScale
 import nl.constantdynamics.powerbooster.ui.common.Texts
 import nl.constantdynamics.powerbooster.ui.common.WarningBox
 import nl.constantdynamics.powerbooster.ui.common.hm
@@ -136,15 +137,20 @@ fun HomeScreen(
                     prefs?.updateUrl?.let { url -> runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } }
                 }, onSettings = onSettings, onWake = { wakeSheet = true })
             }
-            item { Tiles(plan, progress, week, t) }
+            // The morning question, right at the top: one tap starts the day, and the tap is the time you got up.
             if (!plan.checkedIn) item {
                 Card(bg = c.lateBg) {
-                    Text(stringResource(R.string.home_checkin_text), style = MaterialTheme.typography.bodyLarge, color = c.ink)
-                    Button(onClick = onCheckIn, colors = ButtonDefaults.buttonColors(containerColor = c.acc, contentColor = c.onAcc)) {
-                        Text(stringResource(R.string.home_checkin_cta))
+                    Text(stringResource(R.string.home_sleep_title), style = MaterialTheme.typography.titleMedium, color = c.ink,
+                        modifier = Modifier.semantics { heading() })
+                    SleepScale(selected = null, onPick = { vm.quickCheckIn(it) })
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(R.string.home_sleep_hint), style = MaterialTheme.typography.bodySmall, color = c.muted,
+                            modifier = Modifier.weight(1f))
+                        TextButton(onClick = onCheckIn) { Text(stringResource(R.string.home_sleep_more), color = c.ink) }
                     }
                 }
             }
+            item { Tiles(plan, progress, week, t) }
             prefs?.openProposals?.firstOrNull()?.let { p ->
                 item {
                     Card {

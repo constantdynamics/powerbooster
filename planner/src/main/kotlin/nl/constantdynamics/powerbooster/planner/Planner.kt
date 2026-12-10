@@ -301,7 +301,9 @@ object Planner {
         return rebalance(next, at)
     }
 
-    fun checkIn(plan: DayPlan, sleep: SleepQuality?): DayPlan = plan.copy(sleep = sleep, checkedIn = true).bump()
+    /** The day has started: with how you slept, as a quality for the planner and as the score you gave. */
+    fun checkIn(plan: DayPlan, sleep: SleepQuality?, score: Int? = plan.sleepScore): DayPlan =
+        plan.copy(sleep = sleep, sleepScore = score, checkedIn = true).bump()
 
     private fun DayPlan.bump() = copy(revision = revision + 1)
 }

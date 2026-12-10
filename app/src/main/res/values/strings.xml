@@ -206,8 +206,10 @@
     <string name="home_moments_done">%1$s · %2$d van %3$d momenten gedaan</string>
     <string name="home_all_planned">Voor vandaag staat alles erop. Rustig aan.</string>
     <string name="home_not_today">Vandaag niet</string>
-    <string name="home_checkin_cta">Start je dag</string>
-    <string name="home_checkin_text">Bevestig even je dag, dan staat je plan klaar.</string>
+    <string name="home_sleep_title">Hoe heb je geslapen?</string>
+    <string name="home_sleep_hint">Je tik telt als je opstatijd, en je dag start meteen.</string>
+    <string name="home_sleep_more">Meer invullen</string>
+    <string name="sleep_started">Goedemorgen! Op sinds %1$s, je dag staat klaar.</string>
     <string name="mark_done_a11y">%1$s afvinken</string>
     <string name="undo_done_a11y">%1$s terugdraaien</string>
 
@@ -416,10 +418,11 @@
     <string name="set_notifications">Meldingen bij elk moment</string>
     <string name="set_popup_title">Knoppen meteen in beeld</string>
     <string name="set_popup_hint">Een melding verschijnt bovenin als pop-up, zonder geluid of trillen, met Gedaan, 15 min later en Overslaan eronder.</string>
-    <string name="set_popup_samsung">Op een Samsung staan de knoppen pas in de pop-up als je dat aanzet: Instellingen → Meldingen → Pop-upmeldingsstijl → Gedetailleerd.</string>
+    <string name="set_popup_samsung">Zie je op je Samsung alleen een klein balkje zonder knoppen? Dan staat de pop-upstijl op Kort. Kies bij Instellingen → Meldingen → Pop-upmeldingsstijl voor Gedetailleerd. Wil je Kort houden voor andere apps, zet Power Booster dan uit in de lijst met apps die kort worden weergegeven.</string>
     <string name="set_popup_other">Zie je geen pop-up? Zet in de meldingsinstellingen van Power Booster \'Weergeven als pop-up\' aan.</string>
     <string name="set_popup_open">Meldingsinstellingen openen</string>
-    <string name="set_morning">Ochtendmelding rond je wektijd</string>
+    <string name="set_morning">Ochtendvraag: hoe heb je geslapen?</string>
+    <string name="set_morning_hint">Een uur voor je wektijd staat de vraag al stil in je meldingen, op je wektijd komt hij als pop-up. Je tik telt als je opstatijd. Geen antwoord na drie uur? Dan start je dag op je geplande wektijd.</string>
     <string name="set_style">Kleuren</string>
     <string name="set_mode">Licht of donker</string>
     <string name="style_sunrise">Zonsopkomst</string>
@@ -502,11 +505,26 @@
     <string name="channel_moments">Momenten</string>
     <string name="channel_moments_desc">Een paar minuten voor elk moment.</string>
     <string name="channel_morning">Ochtend</string>
-    <string name="channel_morning_desc">Rond je wektijd, om je dag te starten.</string>
+    <string name="channel_morning_desc">Op je wektijd als pop-up: hoe heb je geslapen? Daarna: je dag staat klaar.</string>
+    <string name="channel_morning_quiet">Ochtend (stil)</string>
+    <string name="channel_morning_quiet_desc">Een uur voor je wektijd staat de ochtendvraag al stil in je meldingen, voor als je eerder op bent.</string>
     <string name="notif_title">%1$s · %2$s</string>
     <string name="notif_bundle_title">%1$s · %2$d momenten</string>
-    <string name="notif_morning_title">Goedemorgen</string>
-    <string name="notif_morning_text">Hoe heb je geslapen? Tik om je dag te starten.</string>
+    <string name="notif_morning_title">Hoe heb je geslapen?</string>
+    <string name="notif_morning_text">Tik op een gezichtje: dat is meteen je opstatijd.</string>
+    <string name="notif_morning_sub">Je tik is je opstatijd</string>
+    <string name="notif_day_ready_title">Op sinds %1$s · je dag staat klaar</string>
+    <string name="notif_day_ready_line">%1$s  %2$s</string>
+    <string name="sleep_1">Beroerd</string>
+    <string name="sleep_2">Slecht</string>
+    <string name="sleep_3">Gaat wel</string>
+    <string name="sleep_4">Lekker</string>
+    <string name="sleep_5">Heerlijk</string>
+    <string name="sleep_1_cd">Beroerd geslapen</string>
+    <string name="sleep_2_cd">Slecht geslapen</string>
+    <string name="sleep_3_cd">Gaat wel</string>
+    <string name="sleep_4_cd">Lekker geslapen</string>
+    <string name="sleep_5_cd">Heerlijk geslapen</string>
     <string name="notif_all_done">Alles gedaan</string>
     <!-- Changing times afterwards -->
     <string name="plan_wake">Wakker %1$s</string>

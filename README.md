@@ -7,7 +7,7 @@ telefoon: geen account, geen cloud, geen tracking.
 <p>
   <img src="docs/screenshots/home-sunrise.png" width="240" alt="Vandaag-scherm in de stijl Zonsopkomst">
   <img src="docs/screenshots/plan.png" width="240" alt="Dagplanning als tijdlijn">
-  <img src="docs/screenshots/checkin-2.png" width="240" alt="Ochtend-check-in">
+  <img src="docs/screenshots/home-morning.png" width="240" alt="Hoe heb je geslapen? Vijf gezichtjes bovenaan Vandaag">
 </p>
 <p>
   <img src="docs/screenshots/exercise.png" width="240" alt="Oefening met timer">
@@ -17,11 +17,16 @@ telefoon: geen account, geen cloud, geen tracking.
 
 ## Wat kan de app
 
-- **Ochtend-check-in**: hoe sliep je, wat voor dag is het (kantoor, thuis, papadag, weekend), hoe laat ben je
-  opgestaan en (als je wilt) hoe laat je ging slapen; uit je uren slaap stelt de app alvast voor hoe je nacht was.
-  Je ziet meteen het voorstel voor de dag als tijdlijn en kunt blokken verslepen voordat je op **Start mijn dag**
-  tikt. Een slechte nacht geeft nooit extra koffie, wel een wandeling in het daglicht. Later op de dag kun je de
-  check-in opnieuw doen; wat je al deed en zelf verplaatste blijft staan.
+- **Hoe heb je geslapen? Eén tik.** 's Ochtends is er maar één vraag, met vijf gezichtjes van *Beroerd* tot
+  *Heerlijk*, direct in de melding (ook ingeklapt en op je vergrendelscherm) en bovenaan Vandaag. Het moment van je
+  tik is je opstatijd (afgerond op 5 minuten) en je dag start meteen; de soort dag volgt je instellingen. Een uur
+  voor je wektijd staat de vraag al stil in je meldingen, voor als je eerder op bent; op je wektijd komt hij als
+  pop-up. Na je tik verschijnt *Op sinds 06:40 · je dag staat klaar* met je eerste momenten. Geen antwoord na drie
+  uur? Dan start je dag vanzelf op je geplande wektijd. Een slechte nacht (de eerste twee gezichtjes) geeft nooit
+  extra koffie, wel een wandeling in het daglicht.
+- **Uitgebreide check-in** als je wilt, via **Meer invullen** of later op de dag opnieuw: soort dag, opstatijd,
+  bedtijd (uit je uren slaap stelt de app alvast een gezichtje voor) en je dag als tijdlijn om blokken te verslepen
+  voordat je op **Start mijn dag** tikt. Wat je al deed en zelf verplaatste blijft staan.
 - **Papadag** (standaard woensdag): thuis met de kinderen. Naar buiten pas vanaf 14:00 (instelbaar per dagtype),
   dus de wandeling staat daarna. 's Ochtends stelt de app iets voor om samen met de kinderen te doen, zoals een
   dansfeestje, dierenloopjes of de vloer is lava. Voor die tijd stellen de keuzes niets buiten voor.
@@ -42,9 +47,12 @@ telefoon: geen account, geen cloud, geen tracking.
   verschuiven. Pas als jij ja zegt verandert er iets.
 - **Widget** voor je startscherm (klein, middel, groot) met afvinken.
 - **Meldingen** een paar minuten van tevoren, als stille pop-up (geen geluid, geen trillen) met **Gedaan**,
-  **15 min later** en **Overslaan** er meteen onder. Nooit voor je wektijd, na je bedtijd of in een drukke
-  periode, en nooit een stortvloed. Op een Samsung zie je de knoppen in de pop-up als je bij Instellingen →
-  Meldingen de pop-upstijl op *Gedetailleerd* zet; de app legt dat uit bij Instellingen → Meldingen.
+  **15 min later** en **Overslaan** er meteen onder, ook op je vergrendelscherm zonder te ontgrendelen. Nooit voor
+  je wektijd, na je bedtijd of in een drukke periode, en nooit een stortvloed.
+- **Samsung**: zie je bij een melding alleen een klein balkje zonder knoppen, dan staat de pop-upstijl op *Kort*.
+  Kies bij Instellingen → Meldingen → Pop-upmeldingsstijl voor *Gedetailleerd*, of laat *Kort* staan en zet Power
+  Booster uit in de lijst met apps die kort worden weergegeven. Daarna staan de knoppen en de gezichtjes meteen in
+  de pop-up. De app legt dat ook uit bij Instellingen → Meldingen.
 - **Instellingen** voor alle dagen tegelijk of per weekdag. Elke waarde mag 0 zijn. Je bewaart of annuleert
   bewust, en na bewaren kies je of vandaag ook wordt aangepast (wat je al hebt gedaan blijft staan).
 - **Drie stijlen**: Zonsopkomst (standaard), Citrus en Gloed, elk licht of donker of volgens je telefoon.

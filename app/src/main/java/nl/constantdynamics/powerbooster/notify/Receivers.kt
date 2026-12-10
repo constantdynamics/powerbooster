@@ -7,6 +7,7 @@ import android.content.Intent
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import nl.constantdynamics.powerbooster.container
+import nl.constantdynamics.powerbooster.planner.Morning
 import nl.constantdynamics.powerbooster.planner.Planner
 import java.time.LocalDateTime
 
@@ -32,24 +33,46 @@ class AlarmReceiver : BroadcastReceiver() {
                 val at = intent.getStringExtra(Scheduler.EXTRA_AT)?.let { runCatching { LocalDateTime.parse(it) }.getOrNull() } ?: AppClock.now()
                 if (intent.getStringExtra(Scheduler.EXTRA_DATE) == plan.date.toString()) Notifier.showReminder(context, plan, ids, at)
             }
-            Scheduler.ACTION_MORNING -> if (!plan.checkedIn) Notifier.showMorning(context)
+            Scheduler.ACTION_MORNING -> {
+                // A quiet alarm that came late (the phone was asleep) is a pop-up after all.
+                val now = AppClock.now()
+                val popup = intent.getStringExtra(Scheduler.EXTRA_STAGE) == Morning.Stage.POPUP.name || now >= plan.anchors.wake
+                Notifier.showMorning(context, plan, popup, now)
+            }
         }
         Scheduler.refresh(context)
     }
 }
 
-/** "Gedaan", "15 min later" and "Overslaan" straight from the notification, without opening the app. */
+/**
+ * "Gedaan", "15 min later" and "Overslaan" straight from the notification, without opening the app; and the answer
+ * to "Hoe heb je geslapen?", which starts the day.
+ */
 class ActionReceiver : BroadcastReceiver() {
     companion object {
         const val DONE = "nl.constantdynamics.powerbooster.DONE"
         const val LATER = "nl.constantdynamics.powerbooster.LATER"
         const val SKIP = "nl.constantdynamics.powerbooster.SKIP"
+        const val SLEEP = "nl.constantdynamics.powerbooster.SLEEP"
+        const val EXTRA_SCORE = "score"
     }
 
     override fun onReceive(context: Context, intent: Intent) = async(context) {
-        val ids = intent.getStringArrayExtra(Scheduler.EXTRA_IDS)?.toList().orEmpty()
         val date = intent.getStringExtra(Scheduler.EXTRA_DATE)
         val repo = context.container.repo
+        if (intent.action == SLEEP) {
+            val score = intent.getIntExtra(EXTRA_SCORE, 0)
+            val before = repo.ensureToday()
+            // An old notification, or the day already started (in the app, or by itself): only tidy up.
+            if (score !in Morning.SCORES || before.date.toString() != date || before.checkedIn) {
+                Notifier.cancelMorning(context)
+                return@async
+            }
+            val plan = repo.quickCheckIn(score)
+            Notifier.showDayReady(context, plan, AppClock.now())
+            return@async
+        }
+        val ids = intent.getStringArrayExtra(Scheduler.EXTRA_IDS)?.toList().orEmpty()
         repo.update { plan, now ->
             if (plan.date.toString() != date) plan
             else when (intent.action) {

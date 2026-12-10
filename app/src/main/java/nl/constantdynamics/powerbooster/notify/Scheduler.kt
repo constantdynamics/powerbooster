@@ -14,6 +14,7 @@ import androidx.work.WorkerParameters
 import nl.constantdynamics.powerbooster.container
 import nl.constantdynamics.powerbooster.data.AppPrefs
 import nl.constantdynamics.powerbooster.planner.DayPlan
+import nl.constantdynamics.powerbooster.planner.Morning
 import nl.constantdynamics.powerbooster.planner.Reminders
 import nl.constantdynamics.powerbooster.planner.Settings
 import nl.constantdynamics.powerbooster.widget.PowerWidget
@@ -33,6 +34,7 @@ object Scheduler {
     const val EXTRA_IDS = "ids"
     const val EXTRA_DATE = "date"
     const val EXTRA_AT = "at"
+    const val EXTRA_STAGE = "stage"
 
     private const val RC_REMIND = 1
     private const val RC_MORNING = 2
@@ -56,13 +58,15 @@ object Scheduler {
         }
 
         if (prefs.morningOn) {
-            // At waking time of the plan day when not started yet, else of the next day.
-            val todayWake = plan.anchors.wake
-            val next = if (!plan.checkedIn && todayWake > now) todayWake else {
-                val d = plan.date.plusDays(1)
-                d.atTime(settings.wake.on(d.dayOfWeek))
+            // "Hoe heb je geslapen?": quietly an hour before the wake time, as a pop-up at the wake time; today's while
+            // the day has not started, otherwise tomorrow's.
+            val d = plan.date.plusDays(1)
+            Morning.next(plan, d.atTime(settings.wake.on(d.dayOfWeek)), now)?.let { (at, stage) ->
+                set(context, am, at, ACTION_MORNING, RC_MORNING) {
+                    putExtra(EXTRA_DATE, at.toLocalDate().toString())
+                    putExtra(EXTRA_STAGE, stage.name)
+                }
             }
-            if (next > now) set(context, am, next, ACTION_MORNING, RC_MORNING) { putExtra(EXTRA_DATE, next.toLocalDate().toString()) }
         }
 
         // The widget changes when a moment comes close, and when a missed one moves on.

@@ -16,6 +16,7 @@ import nl.constantdynamics.powerbooster.planner.ExerciseLibrary
 import nl.constantdynamics.powerbooster.planner.ExercisePrefs
 import nl.constantdynamics.powerbooster.planner.Learner
 import nl.constantdynamics.powerbooster.planner.LogEntry
+import nl.constantdynamics.powerbooster.planner.Morning
 import nl.constantdynamics.powerbooster.planner.PlanRequest
 import nl.constantdynamics.powerbooster.planner.Planner
 import nl.constantdynamics.powerbooster.planner.Progress
@@ -102,8 +103,8 @@ class Repository(
         val date = DayResolver.planDateFor(now, settings)
         val current = _today.value?.plan
         if (current != null && current.date == date) {
-            val moved = Planner.rebalance(current, now)
-            if (moved.moments != current.moments) {
+            val moved = Morning.autoStart(Planner.rebalance(current, now), now)
+            if (moved.moments != current.moments || moved.checkedIn != current.checkedIn) {
                 save(moved)
                 _today.value = Today(moved, undo.isNotEmpty(), redo.isNotEmpty())
                 afterChange(moved)
@@ -116,9 +117,9 @@ class Repository(
         closeEarlierDays(date)
         val stored = db.plans().get(date.toString())?.let { decode(it.json) }
         val plan = if (stored != null) {
-            Planner.rebalance(stored, now).also { if (it.moments != stored.moments) save(it) }
+            Morning.autoStart(Planner.rebalance(stored, now), now).also { if (it != stored) save(it) }
         } else {
-            Planner.generate(request(date, settings, store.prefsNow(), now = now)).also { save(it) }
+            Morning.autoStart(Planner.generate(request(date, settings, store.prefsNow(), now = now)), now).also { save(it) }
         }
         _today.value = Today(plan, false, false)
         afterChange(plan)
@@ -204,9 +205,25 @@ class Repository(
     }
 
     /** Saves a plan the user arranged during the check-in, as the start of the day. */
-    suspend fun startDay(arranged: DayPlan, sleep: SleepQuality?): DayPlan = update { old, now ->
+    suspend fun startDay(arranged: DayPlan, sleep: SleepQuality?, score: Int? = null): DayPlan = update { old, now ->
         if (arranged.date != old.date) old
-        else Planner.checkIn(Planner.rebalance(arranged.copy(revision = old.revision), now), sleep)
+        else Planner.checkIn(Planner.rebalance(arranged.copy(revision = old.revision), now), sleep, score)
+    }
+
+    /**
+     * The morning question in one tap, from the notification or the card on Vandaag: how you slept, and the moment
+     * of the tap (rounded to 5 minutes) as the time you got up. The kind of day follows the settings. Does nothing
+     * when the day has already started.
+     */
+    suspend fun quickCheckIn(score: Int): DayPlan {
+        val inputs = draftInputs()
+        return update { old, now ->
+            if (old.checkedIn) old
+            else {
+                val sleep = Morning.quality(score)
+                Planner.checkIn(draft(old, old.dayType, Morning.wakeAt(old, now), sleep, now, inputs), sleep, score)
+            }
+        }
     }
 
     /** A proposal for [old]'s date with these starting points, with what is done carried over. Pure, for previews. */
@@ -227,7 +244,8 @@ class Repository(
         return Planner.rebalance(
             fresh.copy(
                 moments = fresh.moments.filter { it.id !in doneIds }.map { pinned[it.id] ?: it } + done,
-                busy = old.busy, sleep = sleep, lastBed = old.lastBed, checkedIn = old.checkedIn, revision = old.revision,
+                busy = old.busy, sleep = sleep, sleepScore = old.sleepScore, lastBed = old.lastBed, checkedIn = old.checkedIn,
+                revision = old.revision,
             ),
             now,
         )

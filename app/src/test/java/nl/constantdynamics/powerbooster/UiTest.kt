@@ -11,6 +11,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
@@ -36,6 +37,7 @@ import org.robolectric.annotation.Config
 import java.time.LocalDateTime
 import java.time.ZoneId
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalTestApi::class)
@@ -79,16 +81,35 @@ class UiTest {
     fun reset() { AppClock.source = { LocalDateTime.now() } }
 
     @Test
-    fun checkInStartsTheDay() {
+    fun oneTapOnAFaceStartsTheDay() {
+        prepare(at(6, 42), checkedIn = false)
+        val vm = MainViewModel(app)
+        show(vm)
+        waitFor { shows("Hoe heb je geslapen?") }
+        rule.onNodeWithContentDescription("Lekker geslapen").performClick()
+        waitFor { vm.today.value?.plan?.checkedIn == true }
+        val plan = vm.today.value!!.plan
+        assertEquals(at(6, 40), plan.anchors.wake, "the tap is the time you got up")
+        assertEquals(4, plan.sleepScore)
+        waitFor { shows("VOLGEND MOMENT") }
+        assertFalse(shows("Hoe heb je geslapen?"))
+    }
+
+    @Test
+    fun theFullCheckInOnlyOpensWhenAskedFor() {
         prepare(at(7, 20), checkedIn = false)
         val vm = MainViewModel(app)
         show(vm)
+        waitFor { shows("Hoe heb je geslapen?") }
+        assertFalse(shows("Hoi, lekker geslapen?"), "no check-in screen that has to be clicked away")
+        rule.onNodeWithText("Meer invullen").performClick()
         waitFor { shows("Hoi, lekker geslapen?") }
-        rule.onNodeWithText("Lekker").performClick()
+        rule.onNodeWithContentDescription("Slecht geslapen").performClick()
         rule.onNodeWithText("Volgende").performClick()
         waitFor { shows("Start mijn dag") }
         rule.onNodeWithText("Start mijn dag", substring = true).performClick()
         waitFor { vm.today.value?.plan?.checkedIn == true }
+        assertEquals(2, vm.today.value!!.plan.sleepScore)
         waitFor { shows("VOLGEND MOMENT") }
     }
 
