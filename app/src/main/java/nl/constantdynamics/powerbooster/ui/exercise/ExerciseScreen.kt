@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -42,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -78,6 +80,7 @@ fun ExerciseScreen(vm: MainViewModel, req: ExerciseRequest, onClose: () -> Unit)
     var finished by remember(ex.id) { mutableStateOf(false) }
     var easier by remember(ex.id) { mutableStateOf(false) }
     val view = LocalView.current
+    val context = LocalContext.current
     DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
 
     LaunchedEffect(running, step, ex.id) {
@@ -122,6 +125,12 @@ fun ExerciseScreen(vm: MainViewModel, req: ExerciseRequest, onClose: () -> Unit)
                 if (ex.reps != null) Pill(t.s(if (ex.perSide) R.string.reps_per_side else R.string.reps_n, ex.reps!!))
                 if (ex.officeSuitable) Pill(t.s(R.string.ex_office), Ph.briefcase)
                 if (ex.equipment != Equipment.NONE) Pill(t.s(R.string.ex_needs, t.equipment(ex.equipment)))
+            }
+            // How it goes: a short film that loops (not for breathing and eyes, nor for the children's games).
+            if (Films.has(context, ex.id)) {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    ExerciseFilm(ex.id, t.s(R.string.ex_film, ex.name), Modifier.widthIn(max = 300.dp).fillMaxWidth())
+                }
             }
             // Timer
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {

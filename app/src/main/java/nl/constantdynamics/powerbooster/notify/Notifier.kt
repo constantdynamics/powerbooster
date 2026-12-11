@@ -16,9 +16,11 @@ import nl.constantdynamics.powerbooster.MainActivity
 import nl.constantdynamics.powerbooster.R
 import nl.constantdynamics.powerbooster.container
 import nl.constantdynamics.powerbooster.planner.DayPlan
+import nl.constantdynamics.powerbooster.planner.Kind
 import nl.constantdynamics.powerbooster.planner.Morning
 import nl.constantdynamics.powerbooster.ui.common.Texts
 import nl.constantdynamics.powerbooster.ui.common.hm
+import nl.constantdynamics.powerbooster.ui.exercise.Films
 import java.time.LocalDateTime
 
 object Notifier {
@@ -91,11 +93,17 @@ object Notifier {
         else context.getString(R.string.notif_bundle_title, time, moments.size)
         val text = if (moments.size == 1) t.nudge(first, plan) else moments.joinToString(", ") { t.title(it, plan) }
         val ids2 = moments.map { it.id }
+        // One exercise with a film: its still under the text; a tap opens the exercise with the film running.
+        val still = first.exerciseId?.takeIf { moments.size == 1 && first.kind == Kind.MOVEMENT && Films.has(context, it) }
+            ?.let { Films.wide(context, it) }
         val n = NotificationCompat.Builder(context, CHANNEL_MOMENTS)
             .setSmallIcon(R.drawable.ph_lightning)
             .setContentTitle(title)
             .setContentText(text)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setStyle(
+                if (still != null) NotificationCompat.BigPictureStyle().bigPicture(still).setSummaryText(text)
+                else NotificationCompat.BigTextStyle().bigText(text),
+            )
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setDefaults(0)

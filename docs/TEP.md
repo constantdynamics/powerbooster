@@ -91,6 +91,11 @@ Verzoek (`req`), de dag zoals de telefoon hem toont, met alle teksten al in het 
 - `lead`: zoveel minuten vóór een moment telt het als "nu"; `grace`: zoveel minuten erna schuift een gemist
   moment op. Tep zet een moment in die periode naar voren (tot het is afgevinkt).
 - `choices` staan alleen bij de eerstvolgende open momenten.
+- `film` (vanaf 1.5.0): bij een open beweegmoment waarvan de oefening een filmpje heeft, waar Tep het vindt:
+  `https://github.com/constantdynamics/powerbooster/releases/download/oefenfilms-1/<oefening>.webp`. Een bewegende
+  WebP zonder achtergrond, 480 × 540, 20 beelden per seconde. Tep (vanaf 1.16.0) haalt alleen adressen onder
+  `…/powerbooster/releases/download/` op, één keer en alleen op wifi, en bewaart ze. Een nieuwe set filmpjes krijgt
+  een nieuwe tag, dus een nieuw adres (`Films.RELEASE`). Zonder dit veld toont Tep gewoon geen filmpje.
 
 Antwoord (`res`), wat er op de tablet is aangetikt en wat de telefoon nog niet heeft bevestigd:
 

@@ -69,6 +69,8 @@ data class TabletMoment(
     val bonus: Boolean = false,
     val steps: List<String> = emptyList(),
     val choices: List<TabletChoice> = emptyList(),
+    /** An open movement moment whose exercise has a film: where Tep fetches it (WebP, animated, no backdrop). */
+    val film: String? = null,
 )
 
 @Serializable

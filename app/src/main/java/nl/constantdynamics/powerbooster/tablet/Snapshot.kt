@@ -12,6 +12,7 @@ import nl.constantdynamics.powerbooster.planner.Progress
 import nl.constantdynamics.powerbooster.planner.Role
 import nl.constantdynamics.powerbooster.planner.Status
 import nl.constantdynamics.powerbooster.ui.common.Texts
+import nl.constantdynamics.powerbooster.ui.exercise.Films
 import java.time.LocalDateTime
 
 /** The day as Tep shows it, built from the plan with the same words as the app. */
@@ -21,7 +22,7 @@ object Snapshot {
 
     fun of(
         plan: DayPlan, texts: Texts, library: ExerciseLibrary, prefs: ExercisePrefs, now: LocalDateTime,
-        lead: Int, weekPercent: Int?,
+        lead: Int, weekPercent: Int?, films: Set<String> = emptySet(),
     ): TabletDay {
         val upcoming = plan.moments.filter { it.isOpen && it.time != null }.sortedBy { it.time }.take(CHOICES_FOR).map { it.id }.toSet()
         val moments = plan.moments
@@ -47,6 +48,7 @@ object Snapshot {
                         .filter { it.type != ChoiceType.PLANNED }
                         .map { c -> TabletChoice(c.id, texts.choice(c), texts.countsAs(c).orEmpty(), choiceIcon(c, m.kind)) }
                     else emptyList(),
+                    film = m.exerciseId?.takeIf { m.isOpen && m.kind == Kind.MOVEMENT && it in films }?.let { Films.tepUrl(it) },
                 )
             }
         val p = Progress.of(plan)
