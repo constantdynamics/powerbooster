@@ -30,6 +30,10 @@ object Notifier {
     /** The channels before version 1.2.0; a channel's importance cannot be raised, so they are replaced. */
     private val OLD_CHANNELS = listOf("moments", "morning")
     const val ID_MOMENT = 1001
+    /** What a reminder is about, kept in the notification itself: see [dropClosed]. */
+    private const val SHOWN_DATE = "pb.shown.date"
+    private const val SHOWN_IDS = "pb.shown.ids"
+    private const val SHOWN_TIMES = "pb.shown.times"
     const val ID_MORNING = 1002
     const val ID_DAY_READY = 1003
 
@@ -108,8 +112,43 @@ object Notifier {
             .addAction(R.drawable.ph_clock, context.getString(R.string.btn_later_15), action(context, ActionReceiver.LATER, 12, plan, ids2))
             .addAction(R.drawable.ph_skip, context.getString(R.string.btn_skip), action(context, ActionReceiver.SKIP, 13, plan, ids2))
             .setTimeoutAfter(90L * 60 * 1000)
+            .addExtras(android.os.Bundle().apply {
+                putString(SHOWN_DATE, plan.date.toString())
+                putStringArray(SHOWN_IDS, ids2.toTypedArray())
+                putStringArray(SHOWN_TIMES, moments.map { it.time.toString() }.toTypedArray())
+            })
             .build()
         runCatching { NotificationManagerCompat.from(context).notify(ID_MOMENT, n) }
+    }
+
+    /**
+     * After every change of the plan: a reminder for moments that are done (or skipped, or moved to another time)
+     * goes away without a sound, wherever that happened: on Tep, in the app or by itself. A reminder for several
+     * moments keeps the ones still due. Reminders from before 1.4.0 carry no ids and stay as they are.
+     */
+    fun dropClosed(context: Context, plan: DayPlan) {
+        val nm = context.getSystemService(NotificationManager::class.java) ?: return
+        val shown = runCatching { nm.activeNotifications }.getOrNull()?.firstOrNull { it.id == ID_MOMENT } ?: return
+        val x = shown.notification.extras
+        val ids = x.getStringArray(SHOWN_IDS)?.toList() ?: return
+        val times = x.getStringArray(SHOWN_TIMES)?.toList().orEmpty()
+        val keep = stillDue(plan, x.getString(SHOWN_DATE), ids, times)
+        when {
+            keep.isEmpty() -> cancelMoment(context)
+            keep.size < ids.size -> {
+                val at = java.time.Instant.ofEpochMilli(shown.notification.`when`).atZone(java.time.ZoneId.systemDefault()).toLocalDateTime()
+                showReminder(context, plan, keep, at)
+            }
+        }
+    }
+
+    /** Of the moments a reminder showed (with the times it showed them for), those that still need it. */
+    internal fun stillDue(plan: DayPlan, date: String?, ids: List<String>, times: List<String>): List<String> {
+        if (date != plan.date.toString()) return emptyList()
+        return ids.filterIndexed { i, id ->
+            val m = plan.moment(id)
+            m != null && m.isOpen && m.time?.toString() == times.getOrNull(i)
+        }
     }
 
     /** One tap on a face: how you slept, and the moment of the tap is the time you got up. */

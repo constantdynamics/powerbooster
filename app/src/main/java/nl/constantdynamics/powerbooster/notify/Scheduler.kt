@@ -5,7 +5,10 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.os.Build
+import android.os.PowerManager
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
@@ -31,6 +34,7 @@ object Scheduler {
     const val ACTION_REMIND = "nl.constantdynamics.powerbooster.REMIND"
     const val ACTION_MORNING = "nl.constantdynamics.powerbooster.MORNING"
     const val ACTION_TICK = "nl.constantdynamics.powerbooster.TICK"
+    const val ACTION_TABLET = "nl.constantdynamics.powerbooster.TABLET"
     const val EXTRA_IDS = "ids"
     const val EXTRA_DATE = "date"
     const val EXTRA_AT = "at"
@@ -39,12 +43,14 @@ object Scheduler {
     private const val RC_REMIND = 1
     private const val RC_MORNING = 2
     private const val RC_TICK = 3
+    private const val RC_TABLET = 4
 
     fun schedule(context: Context, plan: DayPlan, settings: Settings, prefs: AppPrefs, now: LocalDateTime = AppClock.now()) {
         val am = context.getSystemService(AlarmManager::class.java) ?: return
         cancel(context, am, ACTION_REMIND, RC_REMIND)
         cancel(context, am, ACTION_MORNING, RC_MORNING)
         cancel(context, am, ACTION_TICK, RC_TICK)
+        cancel(context, am, ACTION_TABLET, RC_TABLET)
         if (!prefs.onboardingDone) return
 
         if (prefs.notificationsOn) {
@@ -72,17 +78,41 @@ object Scheduler {
         // The widget changes when a moment comes close, and when a missed one moves on.
         val lead = settings.notifyLeadMin.toLong()
         val grace = plan.rules.missGraceMin.toLong() + 1
-        // With a tablet: while a moment is at hand, ask Tep every 3 minutes whether it was ticked off there.
-        val atHand = prefs.tablet != null && plan.moments.any {
-            it.isOpen && it.time != null && now >= it.time!!.minusMinutes(lead) && now <= it.time!!.plusMinutes(grace)
-        }
         val tick = plan.moments.filter { it.isOpen && it.time != null }
             .flatMap { listOf(it.time!!.minusMinutes(lead), it.time!!.plusMinutes(grace)) }
             .plus(plan.anchors.bed.plusMinutes(61))
-            .plus(listOfNotNull(if (atHand) now.plusMinutes(3) else null))
             .filter { it > now }
             .minOrNull()
         if (tick != null) set(context, am, tick, ACTION_TICK, RC_TICK, exact = false) {}
+
+        // With a tablet: while a moment is at hand, keep asking Tep whether it was ticked off there, so the reminder
+        // goes soon after a tap on the tablet (see tabletEverySec).
+        val atHand = prefs.tablet != null && plan.moments.any {
+            it.isOpen && it.time != null && now >= it.time!!.minusMinutes(lead) && now <= it.time!!.plusMinutes(grace)
+        }
+        if (atHand) {
+            val awake = runCatching { context.getSystemService(PowerManager::class.java)?.isInteractive }.getOrNull() == true
+            val wifi = runCatching { onWifi(context) }.getOrDefault(false)
+            // Screen on: a plain exact alarm (one "while idle" fires at most about once a minute).
+            set(context, am, now.plusSeconds(tabletEverySec(awake, wifi)), ACTION_TABLET, RC_TABLET, whileIdle = !awake) {}
+        }
+    }
+
+    /**
+     * How soon to ask Tep again while a moment is at hand (Power Booster 1.4.0): every 10 seconds while the screen is
+     * on and the phone is on wifi, every minute while the screen is off (a sleeping phone may wait longer), and every
+     * 3 minutes away from wifi, where Tep cannot be reached anyway.
+     */
+    internal fun tabletEverySec(awake: Boolean, wifi: Boolean): Long = when {
+        !wifi -> 180
+        awake -> 10
+        else -> 60
+    }
+
+    private fun onWifi(context: Context): Boolean {
+        val cm = context.getSystemService(ConnectivityManager::class.java) ?: return false
+        val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return false
+        return caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) || caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)
     }
 
     private fun intent(context: Context, action: String) = Intent(context, AlarmReceiver::class.java).setAction(action)
@@ -94,14 +124,17 @@ object Scheduler {
 
     private fun set(
         context: Context, am: AlarmManager, at: LocalDateTime, action: String, rc: Int, exact: Boolean = true,
-        extras: Intent.() -> Unit,
+        whileIdle: Boolean = true, extras: Intent.() -> Unit,
     ) {
         val pi = PendingIntent.getBroadcast(context, rc, intent(context, action).apply(extras),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val millis = at.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
         val canExact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms()
-        if (exact && canExact) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, millis, pi)
-        else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, millis, pi)
+        when {
+            exact && canExact && !whileIdle -> am.setExact(AlarmManager.RTC_WAKEUP, millis, pi)
+            exact && canExact -> am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, millis, pi)
+            else -> am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, millis, pi)
+        }
     }
 
     /** A safety net: every 15 minutes the plan follows the clock and the widget is refreshed, even if an alarm was lost. */
