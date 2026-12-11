@@ -114,8 +114,12 @@ Tep toont een tik meteen zelf (optimistisch) tot de volgende dag van de telefoon
 ## Wanneer de telefoon synct
 
 Na elke wijziging in het plan (binnen een seconde), elke minuut zolang Power Booster open is, vlak voor elke
-herinnering, elke 3 minuten zolang er een moment "nu" is, en verder elk kwartier op de achtergrond. Een tik
-op de tablet komt dus meestal binnen een paar minuten op de telefoon.
+herinnering, en verder elk kwartier op de achtergrond. Zolang er een moment "nu" is (vanaf Power Booster 1.4.0):
+elke 10 seconden met het scherm aan, elke minuut met het scherm uit (een slapende telefoon kan langer wachten)
+en elke 3 minuten buiten wifi. Die snelle rondes proberen alleen het adres dat het laatst werkte; zoeken in het
+netwerk doen de andere. Een tik op de tablet staat dus binnen een paar seconden op de telefoon zolang het scherm
+aan is. Een herinnering voor wat daarna gedaan, overgeslagen of verschoven is, verdwijnt zonder geluid; een
+herinnering voor meerdere momenten houdt de rest.
 
 ## Testwaarden
 

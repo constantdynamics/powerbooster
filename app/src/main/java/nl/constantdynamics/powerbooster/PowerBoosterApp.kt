@@ -45,6 +45,8 @@ class AppContainer(private val context: Context) {
             tablet.requestSoon()
             // The morning question goes once the day has started, wherever that happened: app, tablet or by itself.
             if (plan.checkedIn) runCatching { Notifier.cancelMorning(context) }
+            // So does a reminder for what was ticked off or moved, for example on Tep.
+            runCatching { Notifier.dropClosed(context, plan) }
         }
     }
 }

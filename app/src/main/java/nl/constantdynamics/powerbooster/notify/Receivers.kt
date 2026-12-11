@@ -22,9 +22,10 @@ private fun BroadcastReceiver.async(context: Context, block: suspend () -> Unit)
 class AlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) = async(context) {
         val repo = context.container.repo
-        // First hear from Tep: what was ticked off on the tablet needs no reminder on the phone.
+        // First hear from Tep: what was ticked off on the tablet needs no reminder on the phone. The quick asks while a
+        // moment is at hand only try the address that worked; the others also look for Tep in the network.
         if (intent.action != Scheduler.ACTION_MORNING && repo.prefsNow().tablet != null) {
-            withTimeoutOrNull(6_000) { context.container.tablet.sync() }
+            withTimeoutOrNull(6_000) { context.container.tablet.sync(allowDiscovery = intent.action != Scheduler.ACTION_TABLET) }
         }
         val plan = repo.ensureToday()
         when (intent.action) {

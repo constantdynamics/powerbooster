@@ -109,10 +109,13 @@ Daarna gaat het vanzelf:
 
 - Je telefoon stuurt je dag naar de tablet na elke wijziging, elke minuut zolang de app open is, vlak voor elke
   herinnering en verder elk kwartier.
-- Een moment springt op de tablet naar voren vanaf een paar minuten ervoor (net als je herinnering) tot je het
-  afvinkt.
-- Wat je op de tablet aantikt, komt bij de volgende keer bijwerken op je telefoon; meestal binnen een paar
-  minuten. **Nu bijwerken** in de instellingen doet het meteen.
+- Een moment staat op de tablet als kleine banner linksboven, vanaf een paar minuten ervoor (net als je
+  herinnering) tot je het afvinkt (vanaf Tep 1.13.0).
+- Wat je op de tablet aantikt, staat vanaf Power Booster 1.4.0 binnen een paar seconden op je telefoon zolang je
+  scherm aan staat, en binnen een minuut of een paar als je telefoon slaapt. Zolang er een moment "nu" is, vraagt
+  je telefoon de tablet daarvoor elke 10 seconden (scherm aan) of elke minuut (scherm uit) of er iets is
+  aangetikt; buiten je wifi elke 3 minuten. Je herinnering verdwijnt dan vanzelf, zonder geluid. Dat gebeurt ook
+  als je het moment in de app zelf afvinkt of verschuift. **Nu bijwerken** in de instellingen doet het meteen.
 
 Vindt je telefoon de tablet niet (sommige routers houden dat tegen)? In Tep staat in de instellingen bij Power
 Booster het adres, zoals `192.168.1.23:47474`. Typ dat op je telefoon in bij **Tablet (Tep)** → *Adres van de
