@@ -4,19 +4,16 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
-import android.graphics.drawable.AnimatedImageDrawable
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.os.Build
 import android.provider.Settings
-import android.widget.ImageView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
@@ -26,7 +23,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -79,30 +75,15 @@ object Films {
     }.getOrNull()
 }
 
-/** The film of [id], looping, in a rounded frame of the film's own shape. */
+/** The film of [id], looping from the moment it shows, in a rounded frame of the film's own shape. */
 @Composable
 fun ExerciseFilm(id: String, description: String, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val drawable by produceState<Drawable?>(null, id) { value = withContext(Dispatchers.IO) { Films.load(context, id) } }
-    DisposableEffect(drawable) {
-        onDispose { if (Build.VERSION.SDK_INT >= 28) (drawable as? AnimatedImageDrawable)?.stop() }
-    }
     Box(
         modifier.aspectRatio(Films.ASPECT).clip(RoundedCornerShape(20.dp)).background(Color(0xFF1A1310))
             .semantics { contentDescription = description },
     ) {
-        val d = drawable
-        if (d != null) {
-            AndroidView(
-                factory = { ImageView(it).apply { scaleType = ImageView.ScaleType.FIT_CENTER; importantForAccessibility = ImageView.IMPORTANT_FOR_ACCESSIBILITY_NO } },
-                update = { iv ->
-                    if (iv.drawable !== d) {
-                        iv.setImageDrawable(d)
-                        if (Build.VERSION.SDK_INT >= 28) (d as? AnimatedImageDrawable)?.start()
-                    }
-                },
-                modifier = Modifier.fillMaxSize(),
-            )
-        }
+        drawable?.let { FilmImage(it, Modifier.fillMaxSize()) }
     }
 }
