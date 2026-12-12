@@ -188,7 +188,7 @@ fun TimeDialog(initial: LocalTime, title: String = stringResource(R.string.pick_
     )
 }
 
-/** A field that shows a time and opens the picker. */
+/** A field that shows a time and opens the picker. A [note] goes under the label, so the time keeps its place. */
 @Composable
 fun TimeField(label: String, value: LocalTime, onChange: (LocalTime) -> Unit, modifier: Modifier = Modifier, note: String? = null) {
     val c = Pb.colors
@@ -199,8 +199,10 @@ fun TimeField(label: String, value: LocalTime, onChange: (LocalTime) -> Unit, mo
             .semantics(mergeDescendants = true) {},
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, style = MaterialTheme.typography.bodyLarge, color = c.ink, modifier = Modifier.weight(1f))
-        if (note != null) Text(note, style = MaterialTheme.typography.bodySmall, color = c.muted, modifier = Modifier.padding(end = 8.dp))
+        Column(Modifier.weight(1f).padding(end = 12.dp)) {
+            Text(label, style = MaterialTheme.typography.bodyLarge, color = c.ink)
+            if (note != null) Text(note, style = MaterialTheme.typography.bodySmall, color = c.muted, modifier = Modifier.padding(top = 2.dp))
+        }
         Text(
             hm(value), style = MaterialTheme.typography.titleMedium, color = c.ink,
             modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(c.surf2).padding(horizontal = 12.dp, vertical = 6.dp),
