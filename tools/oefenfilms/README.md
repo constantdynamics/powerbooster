@@ -24,14 +24,20 @@ Nodig: Python 3.11 of nieuwer met `pip install -r requirements.txt`, en `ffmpeg`
 ```bash
 python3 anim.py                 # alle 62 (een paar uur), of: python3 anim.py rups bruggetje
 python3 anim.py --collect       # in de app zetten, en Tep's versies in release/
+python3 anim.py --tep rups      # alleen Tep's versie, meteen in release/rups.webp
 ```
+
+De release voor Tep maakt GitHub zelf (`.github/workflows/android.yml`): staat de tag uit `Films.RELEASE` nog niet
+als release op GitHub, dan maakt de bouwstraat na een wijziging op de standaardbranch alle filmpjes voor Tep
+naast elkaar (`--tep`, één taak per oefening, samen zo'n 20 minuten) en zet ze in die pre-release. In een pull
+request maakt hij er één, als controle dat het nog werkt.
 
 Om een houding te bekijken zonder alles te renderen: `python3 preview.py <id> 0 1.2 2.5` (een paar momenten naast
 elkaar in `test/<id>.png`) of `python3 sheet.py test/vel.png rups:0,1.6 bruggetje:0,1.8` (meer oefeningen onder
 elkaar).
 
-Een nieuwe set voor Tep krijgt een nieuwe tag (`oefenfilms-2`): zet die in `Films.RELEASE` in de app, dan haalt Tep
-de nieuwe op en blijven de oude niet hangen. De release is een *pre-release*, zodat de update-knop van de app hem
+Een nieuwe set voor Tep krijgt een nieuwe tag (`oefenfilms-2`): zet die in `Films.RELEASE` in de app, dan maakt de
+bouwstraat die release, haalt Tep de nieuwe op en blijven de oude niet hangen. De release is een *pre-release*, zodat de update-knop van de app hem
 niet voor een nieuwe versie aanziet.
 
 ## Hoe het werkt

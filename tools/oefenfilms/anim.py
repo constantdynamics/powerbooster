@@ -9,6 +9,7 @@
     python3 anim.py [id ...]           render (all when no id is given) into out/<id>/
     python3 anim.py --stills [id ...]  only the two stills
     python3 anim.py --collect          copy into the app (app/src/main/assets/oefenfilms) and release/ (for Tep)
+    python3 anim.py --tep [id ...]     only Tep's film, straight into release/<id>.webp (what CI does for the release)
 """
 import json
 import os
@@ -57,7 +58,7 @@ def stills(ex_id):
     webp(on_stage(wide, stage(WIDE_H, WIDE_W)), os.path.join(out, f'{ex_id}-wide.webp'))
 
 
-def film(ex_id):
+def film(ex_id, tep_only=False):
     spec = EX[ex_id]()
     out = os.path.join(OUT, ex_id)
     shutil.rmtree(out, ignore_errors=True)  # no frames left over from a longer film
@@ -79,16 +80,22 @@ def film(ex_id):
 
     for k in range(n):
         img = render_at(k / FPS)
-        Image.fromarray(on_stage(img, bg)).save(os.path.join(out, f's{k:03d}.png'))
+        if not tep_only:
+            Image.fromarray(on_stage(img, bg)).save(os.path.join(out, f's{k:03d}.png'))
         Image.fromarray(transparent(img), 'RGBA').save(os.path.join(out, f't{k:03d}.png'))
     print(f'{ex_id}: {n} frames, {len(cache)} rendered, {time.time() - t0:.0f}s', flush=True)
 
     def ff(*args):
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(FPS)] + list(args), check=True)
-    ff('-i', os.path.join(out, 's%03d.png'), '-c:v', 'libwebp_anim', '-lossless', '0', '-q:v', '80', '-loop', '0',
-       os.path.join(out, f'{ex_id}.webp'))
     ff('-i', os.path.join(out, 't%03d.png'), '-c:v', 'libwebp_anim', '-lossless', '0', '-q:v', '80', '-loop', '0',
        '-pix_fmt', 'yuva420p', os.path.join(out, f'{ex_id}-tep.webp'))
+    if tep_only:
+        os.makedirs(RELEASE, exist_ok=True)
+        shutil.copy(os.path.join(out, f'{ex_id}-tep.webp'), os.path.join(RELEASE, f'{ex_id}.webp'))
+        shutil.rmtree(out)
+        return
+    ff('-i', os.path.join(out, 's%03d.png'), '-c:v', 'libwebp_anim', '-lossless', '0', '-q:v', '80', '-loop', '0',
+       os.path.join(out, f'{ex_id}.webp'))
     ff('-i', os.path.join(out, 's%03d.png'), '-vf', 'split[a][b];[a]palettegen=stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a',
        '-loop', '0', os.path.join(out, f'{ex_id}.gif'))
     for f in os.listdir(out):
@@ -121,6 +128,9 @@ if __name__ == '__main__':
     elif args[:1] == ['--stills']:
         for ex_id in (args[1:] or list(EX)):
             stills(ex_id)
+    elif args[:1] == ['--tep']:
+        for ex_id in (args[1:] or list(EX)):
+            film(ex_id, tep_only=True)
     else:
         for ex_id in (args or list(EX)):
             film(ex_id)

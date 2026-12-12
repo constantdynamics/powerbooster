@@ -205,7 +205,8 @@ Schermafbeeldingen opnieuw maken (komen in `app/build/screenshots/`):
 
 Een nieuwe versie uitbrengen: verhoog `pbVersionName` in `app/build.gradle.kts` en zet de wijziging op de
 standaardbranch. GitHub Actions draait de tests, bouwt beide APK's en maakt een release `vX.Y.Z` met de APK. De
-app vindt die release via het update-pijltje.
+app vindt die release via het update-pijltje. Ontbreekt de pre-release met Tep's filmpjes (`oefenfilms-N`), dan
+maakt GitHub Actions die ook (zie `tools/oefenfilms/README.md`).
 
 ### Ondertekenen
 
