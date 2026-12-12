@@ -87,3 +87,111 @@ jobs:
           fi
           NOTES="Installeer powerbooster-$VERSION.apk op je telefoon (zie README)."
           gh release create "v$VERSION" "out/powerbooster-$VERSION.apk" --target "$GITHUB_SHA" --title "Power Booster $VERSION" --notes "$NOTES"
+
+  # Tep's films: transparent, in the pre-release named in Films.RELEASE (oefenfilms-N). On the default branch they are
+  # made once per tag, side by side, and published; in a pull request one is made, as a check that it still works.
+  films-plan:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.plan.outputs.tag }}
+      ids: ${{ steps.plan.outputs.ids }}
+      count: ${{ steps.plan.outputs.count }}
+      publish: ${{ steps.plan.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PUBLISH: ${{ (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch) || github.event_name == 'workflow_dispatch' }}
+        run: |
+          TAG=$(sed -n 's|.*/releases/download/\(oefenfilms-[0-9]*\)/.*|\1|p' app/src/main/java/nl/constantdynamics/powerbooster/ui/exercise/Films.kt)
+          [ -n "$TAG" ] || { echo "::error::No oefenfilms-N tag in Films.RELEASE"; exit 1; }
+          ALL=$(ls app/src/main/assets/oefenfilms/*.webp | xargs -n1 basename | sed 's/\.webp$//' | grep -v -e '-still$' -e '-wide$')
+          if [ "$PUBLISH" = "true" ]; then
+            if gh release view "$TAG" >/dev/null 2>&1; then IDS=""; echo "Release $TAG already exists."; else IDS="$ALL"; fi
+          elif [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            IDS=$(echo "$ALL" | grep -x spreidsprongen || echo "$ALL" | head -1)
+          else
+            IDS=""
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "publish=$PUBLISH" >> "$GITHUB_OUTPUT"
+          echo "count=$(echo "$ALL" | grep -c .)" >> "$GITHUB_OUTPUT"
+          echo "ids=$(printf '%s\n' $IDS | jq -R . | jq -sc 'map(select(length > 0))')" >> "$GITHUB_OUTPUT"
+
+  films-render:
+    needs: films-plan
+    if: needs.films-plan.outputs.ids != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        id: ${{ fromJSON(needs.films-plan.outputs.ids) }}
+    env:
+      ID: ${{ matrix.id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: tools/oefenfilms/requirements.txt
+
+      - name: Tools
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q ffmpeg; }
+          pip install -r tools/oefenfilms/requirements.txt
+
+      - name: Film for Tep
+        run: python3 tools/oefenfilms/anim.py --tep "$ID"
+
+      - name: Check it (animated, 480 x 540, see-through around the figure)
+        run: |
+          python3 - "tools/oefenfilms/release/$ID.webp" <<'PY'
+          import sys
+          from PIL import Image
+          im = Image.open(sys.argv[1])
+          assert im.format == 'WEBP' and im.is_animated and im.size == (480, 540), (im.format, im.size)
+          im.seek(im.n_frames // 2)
+          lo, hi = im.convert('RGBA').getchannel('A').getextrema()
+          assert lo == 0 and hi == 255, (lo, hi)
+          print(sys.argv[1], im.n_frames, 'frames')
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tep-film-${{ matrix.id }}
+          path: tools/oefenfilms/release/${{ matrix.id }}.webp
+          retention-days: 3
+
+  films-release:
+    needs: [films-plan, films-render]
+    if: needs.films-plan.outputs.publish == 'true' && needs.films-plan.outputs.ids != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tep-film-*
+          path: films
+          merge-multiple: true
+
+      - name: Publish (a pre-release, so the app's update check passes it by)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.films-plan.outputs.tag }}
+          COUNT: ${{ needs.films-plan.outputs.count }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; nothing to do."
+            exit 0
+          fi
+          N=$(ls films/*.webp | wc -l)
+          [ "$N" = "$COUNT" ] || { echo "::error::$N films for Tep, expected $COUNT"; exit 1; }
+          NOTES="De filmpjes van de beweegoefeningen zonder achtergrond, voor Tep. Tep haalt ze één keer op via wifi. Dit is geen versie van de app; gemaakt met tools/oefenfilms."
+          gh release create "$TAG" films/*.webp --target "$GITHUB_SHA" --prerelease --latest=false --title "Oefenfilms voor Tep ($TAG)" --notes "$NOTES"

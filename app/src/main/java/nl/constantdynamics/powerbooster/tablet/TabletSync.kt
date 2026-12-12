@@ -17,6 +17,7 @@ import nl.constantdynamics.powerbooster.data.Repository
 import nl.constantdynamics.powerbooster.data.TabletLink
 import nl.constantdynamics.powerbooster.planner.ExerciseLibrary
 import nl.constantdynamics.powerbooster.ui.common.Texts
+import nl.constantdynamics.powerbooster.ui.exercise.Films
 
 enum class TabletResult { OK, NOT_LINKED, NOT_FOUND, UNKNOWN_ROOM, FAILED }
 
@@ -99,7 +100,7 @@ class TabletSync(
         val plan = r.ensureToday()
         val settings = r.settingsNow()
         val ex = r.exercisePrefsNow()
-        val day = Snapshot.of(plan, Texts(context.resources, lib), lib, ex, AppClock.now(), settings.notifyLeadMin, r.weekPercent(plan))
+        val day = Snapshot.of(plan, Texts(context.resources, lib), lib, ex, AppClock.now(), settings.notifyLeadMin, r.weekPercent(plan), Films.ids(context))
 
         val tried = LinkedHashSet<String>()
         var unknownRoom = false

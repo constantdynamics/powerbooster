@@ -16,6 +16,7 @@ import nl.constantdynamics.powerbooster.data.Repository
 import nl.constantdynamics.powerbooster.data.Store
 import nl.constantdynamics.powerbooster.planner.Settings
 import nl.constantdynamics.powerbooster.planner.Status
+import nl.constantdynamics.powerbooster.ui.exercise.Films
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -105,6 +106,14 @@ class TabletSyncTest {
         assertTrue(coffee.title.isNotBlank() && coffee.why.isNotBlank())
         assertTrue(day.moments.first { it.status == "open" }.choices.isNotEmpty() || day.moments.none { it.kind == "movement" })
         assertEquals("192.168.1.20:47474", repo.prefsNow().tablet!!.lastAddress)
+        // An open movement moment whose exercise has a film tells Tep where to fetch it; the rest have none.
+        val films = Films.ids(ctx)
+        val plan0 = repo.ensureToday()
+        day.moments.forEach { m ->
+            val ex = plan0.moment(m.id)?.exerciseId
+            val expected = ex?.takeIf { m.kind == "movement" && m.status == "open" && it in films }?.let { Films.tepUrl(it) }
+            assertEquals(expected, m.film, m.id)
+        }
 
         // Ticked off on the tablet: the phone applies it once, and tells Tep it did.
         tep.outbox["t1"] = TabletAction("t1", "done", "coffee-1", "2026-12-08", at = 1)

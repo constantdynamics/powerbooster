@@ -60,6 +60,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val _weekPercent = MutableStateFlow<Int?>(null)
     val weekPercent: StateFlow<Int?> = _weekPercent
 
+    /** A moment to open, from a tap on its reminder (MainActivity.EXTRA_MOMENT). */
+    val openMoment = MutableStateFlow<String?>(null)
+
     private val _messages = MutableSharedFlow<Message>(extraBufferCapacity = 4)
     val messages = _messages.asSharedFlow()
 

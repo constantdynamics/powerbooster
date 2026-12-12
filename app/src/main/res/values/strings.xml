@@ -323,6 +323,7 @@
     <string name="ex_resume">Verder</string>
     <string name="ex_restart">Opnieuw</string>
     <string name="ex_easier">Makkelijker</string>
+    <string name="ex_film">Filmpje van de oefening %1$s</string>
     <string name="ex_safety">Let op</string>
     <string name="ex_swap">Andere oefening</string>
     <string name="ex_favorite">Favoriet</string>

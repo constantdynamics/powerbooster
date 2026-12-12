@@ -42,6 +42,7 @@ import kotlinx.coroutines.launch
 import nl.constantdynamics.powerbooster.data.AppPrefs
 import nl.constantdynamics.powerbooster.data.Mode
 import nl.constantdynamics.powerbooster.data.Style
+import nl.constantdynamics.powerbooster.planner.Kind
 import nl.constantdynamics.powerbooster.ui.ExerciseRequest
 import nl.constantdynamics.powerbooster.ui.Ph
 import nl.constantdynamics.powerbooster.ui.checkin.CheckInScreen
@@ -61,6 +62,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) takeMoment(intent)
         setContent {
             val prefs by vm.prefs.collectAsState()
             PowerBoosterTheme(prefs?.style ?: Style.SUNRISE, prefs?.mode ?: Mode.SYSTEM) {
@@ -83,7 +85,15 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        takeMoment(intent)
         vm.tick()
+    }
+
+    /** A tap on a reminder: its moment opens (an exercise with its film), once. */
+    private fun takeMoment(intent: Intent?) {
+        val id = intent?.getStringExtra(EXTRA_MOMENT) ?: return
+        intent.removeExtra(EXTRA_MOMENT)
+        vm.openMoment.value = id
     }
 }
 
@@ -103,6 +113,21 @@ fun AppRoot(vm: MainViewModel, prefs: AppPrefs) {
     // notification.
     var checkIn by remember { mutableStateOf(false) }
     val plan = today?.plan
+
+    // From a reminder: a movement moment with an exercise opens that exercise.
+    val openMoment by vm.openMoment.collectAsState()
+    LaunchedEffect(openMoment, plan != null) {
+        val id = openMoment ?: return@LaunchedEffect
+        val p = plan ?: return@LaunchedEffect
+        vm.openMoment.value = null
+        val m = p.moment(id) ?: return@LaunchedEffect
+        val ex = m.exerciseId
+        if (m.isOpen && m.kind == Kind.MOVEMENT && ex != null && vm.library[ex] != null) {
+            settings = false
+            checkIn = false
+            exercise = ExerciseRequest(ex, momentId = id)
+        }
+    }
 
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(Unit) {

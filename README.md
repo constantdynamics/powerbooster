@@ -43,6 +43,11 @@ telefoon: geen account, geen cloud, geen tracking.
 - **Energizer**: de knop rechtsonder geeft drie snelle opkikkers voor een mentale, fysieke of dorstige dip.
 - **Ruim 70 oefeningen** en 8 activiteiten met de kinderen, met stappen, timer, een makkelijkere variant en veiligheidstips. Favorieten komen vaker
   terug, uitgesloten oefeningen nooit. Op kantoordagen alleen oefeningen die je onopvallend aan je bureau doet.
+- **Filmpjes bij de oefeningen** (vanaf 1.5.0): bij elke beweegoefening doet een figuur hem bovenaan het
+  oefenscherm voor, steeds opnieuw. Oefeningen per kant doen eerst de ene en dan de andere kant. Onder de
+  herinnering staat een plaatje van de oefening; tik erop en de oefening opent met het filmpje. Staan animaties op
+  je telefoon uit (Toegankelijkheid), dan staat er een stilstaand plaatje. Niet bij ademhaling en ogen. De
+  filmpjes zitten in de app zelf (zie [tools/oefenfilms](tools/oefenfilms)).
 - **Leren van je gewoontes**: sla je iets vaak over of doe je het steeds later, dan stelt de app voor om het te
   verschuiven. Pas als jij ja zegt verandert er iets.
 - **Widget** voor je startscherm (klein, middel, groot) met afvinken.
@@ -111,6 +116,9 @@ Daarna gaat het vanzelf:
   herinnering en verder elk kwartier.
 - Een moment staat op de tablet als kleine banner linksboven, vanaf een paar minuten ervoor (net als je
   herinnering) tot je het afvinkt (vanaf Tep 1.13.0).
+- Een oefening met een filmpje staat op de tablet groot naast de stappen zolang hij aan de beurt is, en in de
+  uitgeklapte banner (vanaf Tep 1.16.0). Tep haalt elk filmpje één keer op van de GitHub-release van deze app,
+  alleen op wifi; van jou gaat daarbij niets mee.
 - Wat je op de tablet aantikt, staat vanaf Power Booster 1.4.0 binnen een paar seconden op je telefoon zolang je
   scherm aan staat, en binnen een minuut of een paar als je telefoon slaapt. Zolang er een moment "nu" is, vraagt
   je telefoon de tablet daarvoor elke 10 seconden (scherm aan) of elke minuut (scherm uit) of er iets is
@@ -172,6 +180,7 @@ De planner is een losse Kotlin-module zonder Android (`planner/`), zodat de rege
 ```
 planner/   pure Kotlin: dagplan maken, verschuiven, waarschuwingen, inhalen, leren, oefeningen (nl.json)
 app/       de Android-app: schermen, opslag, meldingen, widget, en tablet/ voor de koppeling met Tep
+tools/oefenfilms/  de filmpjes bij de oefeningen (Python): hoe ze gemaakt worden staat in de README daar
 ```
 
 Benodigd: JDK 17 en de Android SDK (compileSdk 36). Zet `sdk.dir` in `local.properties`.
@@ -196,7 +205,8 @@ Schermafbeeldingen opnieuw maken (komen in `app/build/screenshots/`):
 
 Een nieuwe versie uitbrengen: verhoog `pbVersionName` in `app/build.gradle.kts` en zet de wijziging op de
 standaardbranch. GitHub Actions draait de tests, bouwt beide APK's en maakt een release `vX.Y.Z` met de APK. De
-app vindt die release via het update-pijltje.
+app vindt die release via het update-pijltje. Ontbreekt de pre-release met Tep's filmpjes (`oefenfilms-N`), dan
+maakt GitHub Actions die ook (zie `tools/oefenfilms/README.md`).
 
 ### Ondertekenen
 
@@ -231,3 +241,4 @@ keyPassword=...
 ## Bronnen van derden
 
 Het lettertype Outfit (SIL Open Font License) en iconen van Phosphor (MIT). Zie [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).
+De filmpjes bij de oefeningen zijn voor deze app gemaakt, zonder beelden van anderen.
