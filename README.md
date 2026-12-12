@@ -44,7 +44,7 @@ telefoon: geen account, geen cloud, geen tracking.
 - **Ruim 70 oefeningen** en 8 activiteiten met de kinderen, met stappen, timer, een makkelijkere variant en veiligheidstips. Favorieten komen vaker
   terug, uitgesloten oefeningen nooit. Op kantoordagen alleen oefeningen die je onopvallend aan je bureau doet.
 - **Filmpjes bij de oefeningen** (vanaf 1.5.0): bij elke beweegoefening doet een figuur hem bovenaan het
-  oefenscherm voor, steeds opnieuw. Oefeningen per kant doen eerst de ene en dan de andere kant. Onder de
+  oefenscherm voor, steeds opnieuw; het beweegt meteen als je de oefening opent (vanaf 1.5.1). Oefeningen per kant doen eerst de ene en dan de andere kant. Onder de
   herinnering staat een plaatje van de oefening; tik erop en de oefening opent met het filmpje. Staan animaties op
   je telefoon uit (Toegankelijkheid), dan staat er een stilstaand plaatje. Niet bij ademhaling en ogen. De
   filmpjes zitten in de app zelf (zie [tools/oefenfilms](tools/oefenfilms)).
